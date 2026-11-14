@@ -8,7 +8,12 @@ interface FormData {
   epost: string
   telefon: string
   melding: string
+  // Honningfelle for roboter, skjult for mennesker
+  nettadresse: string
 }
+
+// Samme grenser som i api/contact.ts
+const MAKS_LENGDE = { navn: 100, bedrift: 150, epost: 254, telefon: 40, melding: 5000 }
 
 interface FormErrors {
   navn?: string
@@ -49,7 +54,18 @@ const initialForm: FormData = {
   bedrift: '',
   epost: '',
   telefon: '',
-  melding: 'Hei, ønsker møte angående AI-integrering i min bedrift.',
+  melding: '',
+  nettadresse: '',
+}
+
+function mailtoMedMelding(form: FormData) {
+  const tekst = [
+    form.melding,
+    '',
+    `${form.navn}${form.bedrift ? `, ${form.bedrift}` : ''}`,
+    form.telefon,
+  ].filter((linje, i) => i < 3 || linje).join('\n')
+  return `mailto:torstein@anleggtech.no?subject=${encodeURIComponent('Henvendelse fra anleggtech.no')}&body=${encodeURIComponent(tekst)}`
 }
 
 export default function Contact() {
@@ -59,6 +75,7 @@ export default function Contact() {
   const [touched, setTouched] = useState<Partial<Record<keyof FormData, boolean>>>({})
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [sendFeil, setSendFeil] = useState<string | null>(null)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -84,17 +101,21 @@ export default function Contact() {
     if (Object.keys(errs).length > 0) return
 
     setSubmitting(true)
+    setSendFeil(null)
     fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),
     })
       .then((res) => {
-        if (!res.ok) throw new Error('Feil ved sending')
+        if (res.status === 429) throw new Error('Du har sendt flere henvendelser på kort tid. Vent litt, eller send meldingen som e-post.')
+        if (!res.ok) throw new Error('Meldingen ble ikke sendt. Den står fortsatt i skjemaet, så du kan prøve igjen eller sende den som e-post.')
         setSubmitted(true)
       })
-      .catch(() => {
-        alert('Noe gikk galt. Prøv igjen eller send e-post direkte til torstein@anleggtech.no')
+      .catch((error: unknown) => {
+        setSendFeil(error instanceof Error && error.message !== 'Failed to fetch'
+          ? error.message
+          : 'Meldingen ble ikke sendt. Den står fortsatt i skjemaet, så du kan prøve igjen eller sende den som e-post.')
       })
       .finally(() => {
         setSubmitting(false)
@@ -103,6 +124,7 @@ export default function Contact() {
 
   const handleReset = () => {
     setSubmitted(false)
+    setSendFeil(null)
     setForm(initialForm)
     setErrors({})
     setTouched({})
@@ -171,6 +193,7 @@ export default function Contact() {
                 <Field
                   label="Navn"
                   name="navn"
+                  maxLength={MAKS_LENGDE.navn}
                   type="text"
                   required
                   placeholder="Ola Nordmann"
@@ -182,6 +205,7 @@ export default function Contact() {
                 <Field
                   label="Bedrift"
                   name="bedrift"
+                  maxLength={MAKS_LENGDE.bedrift}
                   type="text"
                   placeholder="Bedriften din AS"
                   value={form.bedrift}
@@ -194,6 +218,7 @@ export default function Contact() {
                 <Field
                   label="E-post"
                   name="epost"
+                  maxLength={MAKS_LENGDE.epost}
                   type="email"
                   required
                   placeholder="ola@bedriften.no"
@@ -205,6 +230,7 @@ export default function Contact() {
                 <Field
                   label="Telefon"
                   name="telefon"
+                  maxLength={MAKS_LENGDE.telefon}
                   type="tel"
                   placeholder="900 00 000"
                   value={form.telefon}
@@ -227,6 +253,7 @@ export default function Contact() {
                   value={form.melding}
                   onChange={handleChange}
                   onBlur={handleBlur}
+                  maxLength={MAKS_LENGDE.melding}
                   required
                   aria-describedby={touched.melding && errors.melding ? 'melding-error' : undefined}
                 />
@@ -235,6 +262,19 @@ export default function Contact() {
                     {errors.melding}
                   </span>
                 )}
+              </div>
+
+              <div className={styles.honningfelle} aria-hidden="true">
+                <label htmlFor="field-nettadresse">La dette feltet stå tomt</label>
+                <input
+                  id="field-nettadresse"
+                  name="nettadresse"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.nettadresse}
+                  onChange={handleChange}
+                />
               </div>
 
               <button
@@ -256,6 +296,15 @@ export default function Contact() {
                   </>
                 )}
               </button>
+
+              {sendFeil && (
+                <div className={styles.sendFeil} role="alert">
+                  <p>{sendFeil}</p>
+                  <a href={mailtoMedMelding(form)} className={styles.sendFeilLenke}>
+                    Send meldingen som e-post til torstein@anleggtech.no
+                  </a>
+                </div>
+              )}
             </form>
           )}
         </div>
@@ -270,13 +319,14 @@ interface FieldProps {
   type?: string
   placeholder?: string
   required?: boolean
+  maxLength?: number
   value: string
   error?: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   onBlur: (e: React.FocusEvent<HTMLInputElement>) => void
 }
 
-function Field({ label, name, type = 'text', placeholder, required, value, error, onChange, onBlur }: FieldProps) {
+function Field({ label, name, type = 'text', placeholder, required, maxLength, value, error, onChange, onBlur }: FieldProps) {
   const id = `field-${name}`
   const errorId = `${id}-error`
 
@@ -294,6 +344,7 @@ function Field({ label, name, type = 'text', placeholder, required, value, error
         value={value}
         onChange={onChange}
         onBlur={onBlur}
+        maxLength={maxLength}
         className={`${styles.input} ${error ? styles.inputError : ''}`}
         aria-describedby={error ? errorId : undefined}
         aria-invalid={error ? 'true' : undefined}
