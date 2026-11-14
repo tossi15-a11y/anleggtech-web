@@ -253,7 +253,7 @@ export default function Mini5planner() {
             </div>
             <p className={styles.heroSubnote}>
               Gratis å laste ned og bruke. Filene ligger også på{' '}
-              <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.
+              <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('GitHub', { sprak: 'nb' })}>GitHub</a>.
             </p>
             <figure className={media.demo}>
               <video
@@ -510,7 +510,7 @@ export default function Mini5planner() {
               Punktskyen er ikke grunnlag for stikning.
             </p>
             <p className={styles.ctaLead}>Pris etter omfang. Du får tilbud på e-post.</p>
-            <a href={PROCESSING_MAILTO} className={styles.ctaButton}>
+            <a href={PROCESSING_MAILTO} className={styles.ctaButton} onClick={() => track('Få tilbud', { sprak: 'nb' })}>
               Få tilbud
               <Arrow />
             </a>

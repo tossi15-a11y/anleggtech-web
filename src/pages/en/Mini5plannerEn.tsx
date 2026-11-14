@@ -387,7 +387,7 @@ export default function Mini5plannerEn() {
             </div>
             <p className={styles.heroSubnote}>
               Free to download and use. The installers are also on{' '}
-              <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.
+              <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('GitHub', { sprak: 'en' })}>GitHub</a>.
             </p>
             <figure className={media.demo}>
               <video
@@ -678,7 +678,7 @@ export default function Mini5plannerEn() {
               for setting out.
             </p>
             <p className={styles.ctaLead}>Priced by scope. You get a quote by email.</p>
-            <a href={PROCESSING_MAILTO} className={styles.ctaButton}>
+            <a href={PROCESSING_MAILTO} className={styles.ctaButton} onClick={() => track('Få tilbud', { sprak: 'en' })}>
               Get a quote
               <Arrow />
             </a>

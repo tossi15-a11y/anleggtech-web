@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { track } from '@vercel/analytics'
 import Navbar from '../components/Navbar'
 import Seo from '../components/Seo'
 import Footer from '../components/Footer'
@@ -86,6 +87,7 @@ const notertTiers: PricingTier[] = [
     cta: {
       label: 'Søk om pilot',
       href: PILOT_URL,
+      event: 'Notert pilot',
     },
   },
   {
@@ -145,7 +147,7 @@ export default function NotertPage() {
           publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: 'https://www.anleggtech.no' },
         }}
       />
-      <Navbar cta={{ label: 'Søk om pilot', href: PILOT_URL }} />
+      <Navbar cta={{ label: 'Søk om pilot', href: PILOT_URL, event: 'Notert pilot' }} />
       <main className={styles.main}>
         <section className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
@@ -173,6 +175,7 @@ export default function NotertPage() {
                 className={styles.ctaPrimary}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => track('Notert pilot', { kilde: 'topp' })}
               >
                 Søk om gratis pilot
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

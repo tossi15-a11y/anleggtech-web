@@ -1,3 +1,4 @@
+import { track } from '@vercel/analytics'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import styles from './Pricing.module.css'
 
@@ -10,7 +11,8 @@ export type PricingTier = {
   description: string
   features: string[]
   highlighted?: boolean
-  cta: { label: string; href: string }
+  // `event` teller klikket i Vercel Analytics, med kilde «pris»
+  cta: { label: string; href: string; event?: string }
   badge?: string
 }
 
@@ -67,7 +69,11 @@ export default function Pricing({
                   </li>
                 ))}
               </ul>
-              <a href={tier.cta.href} className={styles.tierCta}>
+              <a
+                href={tier.cta.href}
+                className={styles.tierCta}
+                onClick={tier.cta.event ? () => track(tier.cta.event!, { kilde: 'pris' }) : undefined}
+              >
                 {tier.cta.label}
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

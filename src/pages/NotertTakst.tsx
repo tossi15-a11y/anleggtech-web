@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { track } from '@vercel/analytics'
 import Navbar from '../components/Navbar'
 import Seo from '../components/Seo'
 import Footer from '../components/Footer'
@@ -86,6 +87,7 @@ const takstTiers: PricingTier[] = [
     cta: {
       label: 'Søk om betatilgang',
       href: BETA_MAILTO,
+      event: 'Notert Takst beta',
     },
   },
   {
@@ -143,7 +145,7 @@ export default function NotertTakstPage() {
           publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: 'https://www.anleggtech.no' },
         }}
       />
-      <Navbar cta={{ label: 'Søk om betatilgang', href: BETA_MAILTO }} />
+      <Navbar cta={{ label: 'Søk om betatilgang', href: BETA_MAILTO, event: 'Notert Takst beta' }} />
       <main className={styles.main}>
         <section className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
@@ -166,7 +168,7 @@ export default function NotertTakstPage() {
               til TG2/TG3. Lyden lagres ikke, bare teksten.
             </p>
             <div className={styles.heroCtas}>
-              <a href={BETA_MAILTO} className={styles.ctaPrimary}>
+              <a href={BETA_MAILTO} className={styles.ctaPrimary} onClick={() => track('Notert Takst beta', { kilde: 'topp' })}>
                 Søk om betatilgang
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
@@ -180,6 +182,7 @@ export default function NotertTakstPage() {
                 className={styles.ctaSecondary}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => track('Notert Takst innlogging')}
               >
                 Logg inn (betabrukere)
               </a>

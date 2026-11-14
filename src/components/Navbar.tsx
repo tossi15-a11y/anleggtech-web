@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { track } from '@vercel/analytics'
 import { EN_PATH } from '../lib/mini5planner'
 import styles from './Navbar.module.css'
 
@@ -31,7 +32,8 @@ const NAV = {
 }
 
 // Produktsidene gir sin egen hovedknapp: et anker på siden (#…) eller en lenke ut (https:, mailto:)
-export type NavbarCta = { label: string; href: string }
+// `event` teller klikket i Vercel Analytics, med kilde «meny»
+export type NavbarCta = { label: string; href: string; event?: string }
 
 export default function Navbar({
   lang = 'nb',
@@ -142,7 +144,10 @@ export default function Navbar({
                   <a
                     href={cta.href}
                     className={styles.ctaBtn}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={() => {
+                      setMenuOpen(false)
+                      if (cta.event) track(cta.event, { kilde: 'meny' })
+                    }}
                     {...(cta.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
                     {cta.label}

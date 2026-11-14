@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { track } from '@vercel/analytics'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import styles from './Contact.module.css'
 
@@ -110,6 +111,7 @@ export default function Contact() {
       .then((res) => {
         if (res.status === 429) throw new Error('Du har sendt flere henvendelser på kort tid. Vent litt, eller send meldingen som e-post.')
         if (!res.ok) throw new Error('Meldingen ble ikke sendt. Den står fortsatt i skjemaet, så du kan prøve igjen eller sende den som e-post.')
+        track('Kontakt sendt')
         setSubmitted(true)
       })
       .catch((error: unknown) => {
