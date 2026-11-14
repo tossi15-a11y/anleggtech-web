@@ -1,11 +1,17 @@
 import { createContext, useContext, useEffect } from 'react'
 
 export const BASE_URL = 'https://www.anleggtech.no'
-const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`
 
 export type SeoLang = 'nb' | 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'pl' | 'ja'
 
 export type SeoAlternate = { hreflang: string; path: string }
+
+// Delebilde for Facebook, LinkedIn og Messenger. Stien er relativ til nettstedet.
+export type SeoImage = { path: string; width: number; height: number }
+
+export const DEFAULT_IMAGE: SeoImage = { path: '/og-image.jpg', width: 1200, height: 630 }
+export const M5P_IMAGE_NB: SeoImage = { path: '/images/mini5planner/no-1-enkelt-rutenett.jpg', width: 1400, height: 872 }
+export const M5P_IMAGE_EN: SeoImage = { path: '/images/mini5planner/mini5planner-grid-mission-en.jpg', width: 1400, height: 872 }
 
 export type SeoProps = {
   title: string
@@ -15,6 +21,9 @@ export type SeoProps = {
   lang?: SeoLang
   alternates?: SeoAlternate[]
   type?: 'website' | 'article'
+  image?: SeoImage
+  // For 404-siden: ingen canonical, og søkemotorene skal ikke indeksere den
+  noindex?: boolean
 }
 
 export const OG_LOCALE: Record<SeoLang, string> = {
@@ -36,7 +45,7 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
 }
 
 export default function Seo(props: SeoProps) {
-  const { title, description, path, jsonLd, lang = 'nb', alternates, type = 'website' } = props
+  const { title, description, path, jsonLd, lang = 'nb', alternates, type = 'website', image = DEFAULT_IMAGE, noindex = false } = props
   const collector = useContext(SeoCollector)
   if (collector) collector.head = props
 
@@ -51,17 +60,25 @@ export default function Seo(props: SeoProps) {
     setMeta('property', 'og:url', url)
     setMeta('property', 'og:type', type)
     setMeta('property', 'og:locale', OG_LOCALE[lang])
-    setMeta('property', 'og:image', DEFAULT_OG_IMAGE)
+    setMeta('property', 'og:image', `${BASE_URL}${image.path}`)
+    setMeta('property', 'og:image:width', String(image.width))
+    setMeta('property', 'og:image:height', String(image.height))
+    setMeta('name', 'twitter:image', `${BASE_URL}${image.path}`)
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', description)
+    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow')
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (!canonical) {
-      canonical = document.createElement('link')
-      canonical.setAttribute('rel', 'canonical')
-      document.head.appendChild(canonical)
+    if (noindex) {
+      canonical?.remove()
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.setAttribute('rel', 'canonical')
+        document.head.appendChild(canonical)
+      }
+      canonical.setAttribute('href', url)
     }
-    canonical.setAttribute('href', url)
 
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove())
     for (const alt of alternates ?? []) {
@@ -85,7 +102,7 @@ export default function Seo(props: SeoProps) {
     return () => {
       if (ldScript) ldScript.remove()
     }
-  }, [title, description, path, jsonLd, lang, alternates, type])
+  }, [title, description, path, jsonLd, lang, alternates, type, image, noindex])
 
   return null
 }

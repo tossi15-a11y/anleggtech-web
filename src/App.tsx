@@ -32,6 +32,7 @@ import GuideSiteDocumentationComparison from './pages/en/GuideSiteDocumentationC
 import GuideInsta360Tour from './pages/en/GuideInsta360Tour'
 import GuideOpenSpaceAlternative from './pages/en/GuideOpenSpaceAlternative'
 import GuidePhoneVideoTour from './pages/en/GuidePhoneVideoTour'
+import NotFound from './pages/NotFound'
 import {
   EN_PATH,
   GUIDE_AIR_3S_PATH,
@@ -73,7 +74,8 @@ function Home() {
   )
 }
 
-// Appen lenker til /programvare/mini5planner#pro og #prosessering
+// Appen lenker til /programvare/mini5planner#pro og #prosessering.
+// Omdirigeringene her står også i vercel.json, så de virker uten JavaScript.
 function Mini5plannerRedirect() {
   const { search, hash } = useLocation()
   return <Navigate to={{ pathname: '/mini5planner', search, hash }} replace />
@@ -118,6 +120,7 @@ export function AppRoutes() {
         <Route path={SV_GUIDE_PHONE_PATH} element={<GuidePhoneVideoTour />} />
         <Route path={`${SV_EN_PATH}/guides`} element={<Navigate to={`${SV_EN_PATH}#guides`} replace />} />
         <Route path="/en" element={<Navigate to={EN_PATH} replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <CookieBanner />
       <Analytics beforeSend={(event) => (analyseAvslatt() ? null : event)} />

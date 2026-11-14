@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Navbar from '../components/Navbar'
-import Seo from '../components/Seo'
+import Seo, { M5P_IMAGE_NB } from '../components/Seo'
 import Footer from '../components/Footer'
 import LangSwitch from '../components/LangSwitch'
 import { Arrow, Check } from '../components/Icons'
@@ -203,6 +203,7 @@ export default function Mini5planner() {
         path={NB_PATH}
         jsonLd={jsonLd}
         alternates={LANDING_ALTERNATES}
+        image={M5P_IMAGE_NB}
       />
       <Navbar cta={{ label: 'Last ned', href: '#last-ned' }} />
       <main className={styles.main}>

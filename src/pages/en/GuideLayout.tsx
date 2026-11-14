@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Navbar from '../../components/Navbar'
-import Seo, { BASE_URL } from '../../components/Seo'
+import Seo, { BASE_URL, M5P_IMAGE_EN, type SeoImage } from '../../components/Seo'
 import Footer from '../../components/Footer'
 import { Arrow } from '../../components/Icons'
 import { DOWNLOAD_MAC_URL, DOWNLOAD_WINDOWS_URL, EN_PATH } from '../../lib/mini5planner'
@@ -30,6 +30,8 @@ type ProductInfo = {
   downloads: { label: string; href: string; onClick: () => void }[]
   moreLabel: string
   trademark: string
+  // Delebilde; uten dette brukes og-image.jpg
+  image?: SeoImage
 }
 
 const PRODUCTS: Record<GuideProduct, ProductInfo> = {
@@ -46,6 +48,7 @@ const PRODUCTS: Record<GuideProduct, ProductInfo> = {
     moreLabel: 'More about Mini5Planner and Pro',
     trademark:
       'Mini5Planner is an independent product by AnleggTech AS. It is not affiliated with, endorsed by or sponsored by DJI. DJI, DJI Fly, DJI Mini and Mavic are trademarks of SZ DJI Technology Co., Ltd.',
+    image: M5P_IMAGE_EN,
   },
   siteview360: {
     name: 'SiteView360',
@@ -120,6 +123,7 @@ export default function GuideLayout({ path, title, description, lead, datePublis
         path={path}
         lang="en"
         type="article"
+        image={info.image}
         jsonLd={guideJsonLd(path, title, description, datePublished, info)}
       />
       <Navbar lang="en" basePath={info.path} />

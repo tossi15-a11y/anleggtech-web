@@ -1,9 +1,19 @@
 {
+  "redirects": [
+    { "source": "/programvare/mini5planner", "destination": "/mini5planner", "permanent": true },
+    { "source": "/en", "destination": "/en/mini5planner", "permanent": true },
+    { "source": "/en/mini5planner/guides", "destination": "/en/mini5planner#guides", "permanent": true },
+    { "source": "/en/siteview360/guides", "destination": "/en/siteview360#guides", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/portal/personvern", "destination": "/portal/personvern.html" },
     { "source": "/portal/privacy", "destination": "/portal/personvern.html" },
     { "source": "/portal/vilkar", "destination": "/portal/vilkar.html" },
     { "source": "/portal/terms", "destination": "/portal/vilkar.html" },
+    { "source": "/nettsider", "destination": "/nettsider/index.html" },
+    { "source": "/notert", "destination": "/notert/index.html" },
+    { "source": "/notert-takst", "destination": "/notert-takst/index.html" },
+    { "source": "/personvern", "destination": "/personvern/index.html" },
     { "source": "/mini5planner", "destination": "/mini5planner/index.html" },
     { "source": "/en/mini5planner", "destination": "/en/mini5planner/index.html" },
     { "source": "/de/mini5planner", "destination": "/de/mini5planner/index.html" },
@@ -27,7 +37,6 @@
     { "source": "/en/siteview360/guides/360-site-documentation-tools-compared", "destination": "/en/siteview360/guides/360-site-documentation-tools-compared/index.html" },
     { "source": "/en/siteview360/guides/insta360-x5-x4-video-to-virtual-tour", "destination": "/en/siteview360/guides/insta360-x5-x4-video-to-virtual-tour/index.html" },
     { "source": "/en/siteview360/guides/openspace-holobuilder-alternative-small-contractors", "destination": "/en/siteview360/guides/openspace-holobuilder-alternative-small-contractors/index.html" },
-    { "source": "/en/siteview360/guides/construction-site-virtual-tour-phone-video", "destination": "/en/siteview360/guides/construction-site-virtual-tour-phone-video/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/en/siteview360/guides/construction-site-virtual-tour-phone-video", "destination": "/en/siteview360/guides/construction-site-virtual-tour-phone-video/index.html" }
   ]
 }

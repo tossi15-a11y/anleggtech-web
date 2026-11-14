@@ -136,6 +136,7 @@ export default function Nettsider() {
         description="Profesjonell nettside for håndverkere, entreprenører og småbedrifter. Vi bygger en gratis demo med din bedrift — du ser den live før du bestemmer deg. Drift inkludert."
         path="/nettsider"
         jsonLd={jsonLd}
+        image={{ path: '/mockups/asane-desktop.jpeg', width: 1280, height: 820 }}
       />
       <Navbar cta={{ label: 'Få en gratis demo', href: MAILTO }} />
       <main className={styles.main}>

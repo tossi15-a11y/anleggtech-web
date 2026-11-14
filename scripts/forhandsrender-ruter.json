@@ -1,4 +1,10 @@
 [
+  "/",
+  "/nettsider",
+  "/notert",
+  "/notert-takst",
+  "/programvare",
+  "/personvern",
   "/mini5planner",
   "/en/mini5planner",
   "/de/mini5planner",
@@ -16,7 +22,6 @@
   "/en/mini5planner/guides/air-3s-mapping-mission",
   "/en/mini5planner/guides/mini-5-pro-terrain-follow-mapping",
   "/en/mini5planner/guides/split-mapping-mission-multiple-batteries",
-  "/programvare",
   "/en/siteview360",
   "/en/siteview360/guides/document-construction-site-360-camera",
   "/en/siteview360/guides/360-site-documentation-tools-compared",

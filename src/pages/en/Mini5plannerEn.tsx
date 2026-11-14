@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Navbar from '../../components/Navbar'
-import Seo, { BASE_URL } from '../../components/Seo'
+import Seo, { BASE_URL, M5P_IMAGE_EN } from '../../components/Seo'
 import Footer from '../../components/Footer'
 import LangSwitch from '../../components/LangSwitch'
 import { Arrow, Check } from '../../components/Icons'
@@ -340,6 +340,7 @@ export default function Mini5plannerEn() {
         lang="en"
         alternates={LANDING_ALTERNATES}
         jsonLd={jsonLd}
+        image={M5P_IMAGE_EN}
       />
       <Navbar lang="en" />
       <main className={styles.main}>

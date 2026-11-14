@@ -3,7 +3,7 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { AppRoutes } from './App'
-import { BASE_URL, OG_LOCALE, SeoCollector, type SeoProps } from './components/Seo'
+import { BASE_URL, DEFAULT_IMAGE, OG_LOCALE, SeoCollector, type SeoProps } from './components/Seo'
 
 export function render(url: string): { html: string; head: SeoProps | undefined } {
   const collector: { head?: SeoProps } = {}
@@ -39,6 +39,7 @@ function metaPattern(attr: 'name' | 'property', key: string) {
 export function applyHead(template: string, head: SeoProps, appHtml: string) {
   const lang = head.lang ?? 'nb'
   const url = `${BASE_URL}${head.path}`
+  const image = head.image ?? DEFAULT_IMAGE
   const meta: [attr: 'name' | 'property', key: string, content: string][] = [
     ['name', 'description', head.description],
     ['property', 'og:title', head.title],
@@ -46,13 +47,20 @@ export function applyHead(template: string, head: SeoProps, appHtml: string) {
     ['property', 'og:type', head.type ?? 'website'],
     ['property', 'og:url', url],
     ['property', 'og:locale', OG_LOCALE[lang]],
+    ['property', 'og:image', `${BASE_URL}${image.path}`],
+    ['property', 'og:image:width', String(image.width)],
+    ['property', 'og:image:height', String(image.height)],
+    ['name', 'twitter:image', `${BASE_URL}${image.path}`],
     ['name', 'twitter:title', head.title],
     ['name', 'twitter:description', head.description],
+    ['name', 'robots', head.noindex ? 'noindex, follow' : 'index, follow'],
   ]
 
   let html = replaceOnce(template, /<html lang="[^"]*">/, `<html lang="${lang}">`, '<html lang>')
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeText(head.title)}</title>`, '<title>')
-  html = replaceOnce(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${escapeAttr(url)}" />`, 'canonical')
+  html = head.noindex
+    ? replaceOnce(html, /\s*<link rel="canonical" href="[^"]*" \/>/, '', 'canonical')
+    : replaceOnce(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${escapeAttr(url)}" />`, 'canonical')
   for (const [attr, key, content] of meta) {
     html = replaceOnce(html, metaPattern(attr, key), `<meta ${attr}="${key}" content="${escapeAttr(content)}" />`, key)
   }
