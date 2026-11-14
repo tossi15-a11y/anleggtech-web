@@ -1,173 +1,73 @@
-# AnleggTech AS – Nettside
+# AnleggTech AS – nettside
 
-Profesjonell nettside for AnleggTech AS, bygget med React 18, Vite og TypeScript.
+Firmasiden til AnleggTech AS på www.anleggtech.no, og salgsflaten for Notert, Notert Takst,
+Mini5Planner (norsk og engelsk, med guider) og nettsider.
 
-## Tech stack
+## Teknikk
 
-- **React 18** + **TypeScript**
-- **Vite** – rask bygge- og dev-server
-- **CSS Modules** – scoped styling uten ekstra avhengigheter
-- Ingen UI-rammeverk – alt CSS er skreddersydd
+- React 18, TypeScript, Vite og React Router. CSS Modules, ingen UI-rammeverk
+- Alle sider forhåndsrendres til statisk HTML ved bygging (se under)
+- Vercel-funksjoner i `api/`: `contact.ts` (kontaktskjemaet, sender e-post med Resend) og
+  `mini5planner-last-ned.ts` (sender nedlastingsknappene videre til GitHub-releasen)
+- Vercel Web Analytics med egne hendelser (`track(...)`): Nedlasting, Kjøp Pro, Kontakt sendt,
+  Notert pilot, Notert Takst beta, GitHub, Få tilbud. «Kun nødvendige» i banneret stopper alt
+  (`beforeSend` i `src/App.tsx`)
 
-## Kom i gang (utvikling)
-
-### Forutsetninger
-
-- Node.js 18+
-- npm eller pnpm
-
-### Installer avhengigheter
+## Kommandoer
 
 ```bash
-npm install
+npm run dev       # utviklingsserver på http://localhost:5173 (uten forhåndsrendring)
+npm test          # node --test scripts/*.test.mjs
+npm run build     # typesjekk, klientbygg, SSR-bygg og forhåndsrendring til dist/
+npm run preview   # serverer dist/ med de samme omskrivingene som vercel.json
+npm run quality   # test + build, som i CI
 ```
 
-### Start dev-server
+CI (`.github/workflows`) kjører `npm ci`, `npm run quality` og `npm audit --audit-level=high`.
 
-```bash
-npm run dev
-```
-
-Åpne [http://localhost:5173](http://localhost:5173) i nettleseren.
-
-### Bygg for produksjon
-
-```bash
-npm run build
-```
-
-Produksjonsfiler havner i `dist/`-mappen.
-
-### Forhåndsvis produksjonsbuild
-
-```bash
-npm run preview
-```
-
----
-
-## Deploy til Vercel
-
-### Alternativ 1: Via Vercel CLI
-
-```bash
-# Installer Vercel CLI globalt
-npm install -g vercel
-
-# Deploy (første gang – følg instruksjonene)
-vercel
-
-# Deploy til produksjon
-vercel --prod
-```
-
-### Alternativ 2: Via Vercel Dashboard
-
-1. Gå til [vercel.com](https://vercel.com) og logg inn
-2. Klikk **"Add New → Project"**
-3. Importer dette repo fra GitHub/GitLab/Bitbucket
-4. Vercel oppdager automatisk at det er et Vite-prosjekt
-5. Behold standardinnstillinger og klikk **"Deploy"**
-
-### Vercel-innstillinger (automatisk)
-
-- **Framework Preset:** Vite
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist`
-- **Install Command:** `npm install`
-
-`vercel.json` i roten håndterer SPA-routing slik at alle ruter peker til `index.html`.
-
----
-
-## Prosjektstruktur
-
-```
-anleggtech-web/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   ├── Navbar.tsx + Navbar.module.css
-│   │   ├── Hero.tsx + Hero.module.css
-│   │   ├── Services.tsx + Services.module.css
-│   │   ├── Products.tsx + Products.module.css
-│   │   ├── AISection.tsx + AISection.module.css
-│   │   ├── Contact.tsx + Contact.module.css
-│   │   └── Footer.tsx + Footer.module.css
-│   ├── hooks/
-│   │   └── useScrollAnimation.ts
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css
-├── index.html
-├── package.json
-├── vite.config.ts
-├── tsconfig.json
-└── vercel.json
-```
-
-## Forhåndsrendering
+## Forhåndsrendering og 404
 
 `npm run build` renderer rutene i `scripts/forhandsrender-ruter.json` til `dist/<rute>/index.html`
-(`src/entry-server.tsx` bygges med `vite build --ssr`, og `scripts/forhandsrender.mjs` fyller
-`index.html` med innholdet, tittel, beskrivelse, canonical, `hreflang` og JSON-LD fra `<Seo>`).
-Da ser søkemotorer og KI-crawlere som ikke kjører JavaScript hele siden. Alle andre ruter får
-SPA-skallet `dist/index.html` som før.
+(forsiden til `dist/index.html`). `src/entry-server.tsx` bygges med `vite build --ssr`, og
+`scripts/forhandsrender.mjs` fyller `index.html` med innholdet og med title, description,
+canonical, delebilde, `hreflang` og JSON-LD fra `<Seo>` på hver side. I nettleseren tar React
+over HTML-en med `hydrateRoot` (`src/main.tsx`).
 
-Ny forhåndsrendret rute: legg den i `scripts/forhandsrender-ruter.json`, i `vercel.json`
-(rett før `/(.*)`) og i `public/sitemap.xml`. `npm test` feiler hvis en av dem mangler.
-`npm run preview` bruker de samme omskrivingene som `vercel.json`.
+Ukjente adresser treffer 404-siden (`src/pages/NotFound.tsx`), som skrives til `dist/404.html`
+med `noindex`. `vercel.json` har ingen fang-alt-omskriving, så Vercel sender den med status 404.
 
-## Seksjoner
+Ny side:
+1. Rute i `src/App.tsx` med `<Seo>` og én `<h1>`
+2. Ruten i `scripts/forhandsrender-ruter.json`
+3. Omskriving i `vercel.json` (`/ruten` → `/ruten/index.html`)
+4. `<url>` i `public/sitemap.xml`
 
-| ID | Seksjon | Beskrivelse |
-|---|---|---|
-| `#hero` | Hero | Full-height landing med tagline og CTA |
-| `#tjenester` | Tjenester | 4 tjenestekort med fade-in |
-| `#produkter` | Produkter | Showcase av lediglass.no og massemarkedet.no |
-| `#ai` | AI-assistent | Forklaring av AI-tilbudet med demo-chat |
-| `#kontakt` | Kontakt | Skjema med validering og suksessmelding |
+`npm test` feiler hvis en rute i `App.tsx` verken er forhåndsrendret eller omdirigert, eller
+hvis den mangler i `vercel.json` eller sitemap. Omdirigeringer står i `redirects` i
+`vercel.json` (og som `<Navigate>` i `App.tsx`).
 
-## Tilpasning
+## vercel.json
 
-### Bytt farger
+- `redirects`: gamle adresser (`/programvare/mini5planner`, `/en`, `/en/mini5planner/guides`)
+- `rewrites`: hver forhåndsrendret rute og `/portal/*`
+- `headers`: sikkerhetshoder på alt, ett års buffer for `/assets/*`, `noindex` på
+  `anleggtech-web.vercel.app`. CSP-en som håndheves, styrer bare innramming, `base-uri`,
+  `object-src` og skjemaer. Den fulle policyen ligger i `Content-Security-Policy-Report-Only`
+  til konsollen er sett ren på produksjon
+- `trailingSlash: false`
 
-Alle farger er definert som CSS-variabler i `src/index.css`:
+## Miljøvariabler (Vercel)
 
-```css
-:root {
-  --blue: #4a9eff;       /* Primæraksent */
-  --amber: #f5a623;      /* CTA-farge */
-  --bg-primary: #0d0f14; /* Bakgrunn */
-}
-```
+- `RESEND_API_KEY` – påkrevd for kontaktskjemaet
+- `GITHUB_TOKEN` – valgfri. Windows-nedlastingen slår opp filnavnet i GitHub-API-et, som uten
+  token tillater 60 kall i timen per IP. Mac bruker en fast `releases/latest/download`-adresse
 
-### Bytt kontaktinfo
+## Ny versjon av Mini5Planner
 
-Oppdater e-postadresser i `src/components/Contact.tsx` og `src/components/Footer.tsx`.
+Oppdater `M5P_VERSION`, `M5P_RELEASE_DATE` og `M5P_SIZE_MB` i `src/lib/mini5planner.ts`
+(versjon, dato og filstørrelser vises ved nedlastingsknappene og i JSON-LD), og `lastmod`
+for Mini5Planner-sidene i `public/sitemap.xml`.
 
-### Aktiver backend-integrasjon for kontaktskjema
+## Deploy
 
-I `Contact.tsx`, erstatt `setTimeout`-logikken med et faktisk API-kall:
-
-```typescript
-// Erstatt dette:
-setTimeout(() => {
-  setSubmitting(false)
-  setSubmitted(true)
-}, 800)
-
-// Med for eksempel:
-const res = await fetch('/api/contact', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(form),
-})
-if (res.ok) setSubmitted(true)
-setSubmitting(false)
-```
-
----
-
-*Bygget av AnleggTech AS – teknologi for anleggsbransjen*
+Vercel-prosjektet `anleggtech-web` bygger med `npm run build` og publiserer `dist/`.
