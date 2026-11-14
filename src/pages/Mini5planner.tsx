@@ -179,7 +179,7 @@ const drones = [
   { name: 'DJI Air 3S', sensor: '1" CMOS', class: 'C1' },
   { name: 'DJI Mavic 3', sensor: '4/3" CMOS', class: 'C2' },
   { name: 'DJI Mavic 3 Pro', sensor: '4/3" Hasselblad', class: 'C2' },
-  { name: 'DJI Mavic 4 Pro', sensor: '4/3" 100 MP', class: 'C2' },
+  { name: 'DJI Mavic 4 Pro', sensor: '4/3" CMOS, regnes som 25 MP', class: 'C2' },
   { name: 'DJI Mavic 3 Enterprise', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
   { name: 'DJI Mavic 3 Multispectral', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
   { name: 'DJI Matrice 4E', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },

@@ -152,8 +152,9 @@ export default function GuideSkippedPhotos() {
         Every camera has its own save time. We have only measured the Mini 5 Pro with
         50 MP photos, not its other photo modes and not other drones. If you fly a Mini 4
         Pro, an Air 3 or 3S or a Mavic, check the timestamps from your first mapping
-        flight the same way. Mini5Planner uses an estimated 2 seconds for those drones until
-        you calibrate them from your own photos.
+        flight the same way. Mini5Planner uses 5.2 seconds for the Air 3S, which has a 50 MP
+        camera of the same size as the Mini 5 Pro, and an estimated 2 seconds for the other
+        drones, until you calibrate them from your own photos.
       </p>
 
       <h2>How Mini5Planner handles it</h2>
@@ -161,7 +162,7 @@ export default function GuideSkippedPhotos() {
         <li>
           It works out the distance between photos from the camera, altitude and overlap,
           and caps the mission speed at that distance divided by the camera’s save time
-          (5.2 s for the Mini 5 Pro), rounded down to the nearest 0.1 m/s.
+          (5.2 s for the Mini 5 Pro and the Air 3S), rounded down to the nearest 0.1 m/s.
         </li>
         <li>
           The speed written to the KMZ is the speed the drone can actually fly, and the

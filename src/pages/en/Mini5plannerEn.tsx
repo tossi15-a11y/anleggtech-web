@@ -218,7 +218,7 @@ const drones = [
   { name: 'DJI Air 3S', sensor: '1" CMOS', class: 'C1' },
   { name: 'DJI Mavic 3', sensor: '4/3" CMOS', class: 'C2' },
   { name: 'DJI Mavic 3 Pro', sensor: '4/3" Hasselblad', class: 'C2' },
-  { name: 'DJI Mavic 4 Pro', sensor: '4/3" 100 MP', class: 'C2' },
+  { name: 'DJI Mavic 4 Pro', sensor: '4/3" CMOS, planned at 25 MP', class: 'C2' },
   { name: 'DJI Mavic 3 Enterprise', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
   { name: 'DJI Mavic 3 Multispectral', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
   { name: 'DJI Matrice 4E', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
@@ -452,8 +452,10 @@ export default function Mini5plannerEn() {
               <ul className={`${styles.useCasePoints} ${own.blockList}`}>
                 <li>
                   <Check />
-                  Measured on the Mini 5 Pro (5.2 s per 50 MP photo). The other drone
-                  profiles use an estimated 2 s.
+                  Measured on the Mini 5 Pro (5.2 s per 50 MP photo). The Air 3S profile
+                  uses the same 5.2 s because it has a 50 MP camera of the same size, but
+                  that has not been measured. The other DJI Fly profiles use an estimated
+                  2 s, and the three Enterprise profiles 0.5 to 0.7 s.
                 </li>
                 <li>
                   <Check />

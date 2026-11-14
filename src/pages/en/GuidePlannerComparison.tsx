@@ -39,7 +39,7 @@ const planners: Planner[] = [
     openSource: 'No',
     suits:
       'You map with a Mini 5 Pro and want a desktop app that sets the speed so the camera keeps up, and checks the overlap after the flight. Address search and the power line layer cover Norway only.',
-    sources: [{ label: 'Mini5Planner', url: EN_PATH, note: 'app version 1.3.7' }],
+    sources: [{ label: 'Mini5Planner', url: EN_PATH, note: 'app version 1.3.8' }],
   },
   {
     name: 'Litchi Hub',
