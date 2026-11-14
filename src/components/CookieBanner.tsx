@@ -39,13 +39,15 @@ export default function CookieBanner() {
       <div className={styles.inner}>
         {english ? (
           <p className={styles.text}>
-            We use cookies to improve your experience. By using anleggtech.no you accept our{' '}
+            We don’t use cookies. We count visits anonymously with Vercel Web Analytics. Choose
+            “Necessary only” if you don’t want to be counted. See our{' '}
             <Link to="/personvern" className={styles.link} hrefLang="nb">privacy policy</Link> (in Norwegian).
           </p>
         ) : (
           <p className={styles.text}>
-            Vi bruker informasjonskapsler for å forbedre brukeropplevelsen. Ved å bruke anleggtech.no godtar du vår{' '}
-            <Link to="/personvern" className={styles.link}>personvernerklæring</Link>.
+            Vi bruker ingen informasjonskapsler. Vi teller besøk anonymt med Vercel Web Analytics.
+            Velg «Kun nødvendige» hvis du ikke vil telles. Les mer i{' '}
+            <Link to="/personvern" className={styles.link}>personvernerklæringen</Link>.
           </p>
         )}
         <div className={styles.actions}>

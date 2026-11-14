@@ -68,6 +68,11 @@ export default function Privacy() {
                 informasjon enn det som er nødvendig for å besvare din henvendelse.
               </p>
               <p>
+                Når du besøker nettstedet, mottar vår driftsleverandør IP-adressen din og
+                opplysninger om nettleseren, slik alle nettsteder gjør. Sender du skjemaet, bruker
+                vi IP-adressen i noen minutter til å bremse misbruk av skjemaet. Den lagres ikke.
+              </p>
+              <p>
                 <strong>Programvare (Mini5Planner og SiteView360).</strong> Kjøper du Pro, tar
                 Stripe imot betalingen, og vi får e-postadressen din for å sende lisensnøkkelen.
                 Når du starter prøveperioden eller aktiverer Pro, sender appen lisensnøkkelen og et
@@ -85,6 +90,8 @@ export default function Privacy() {
               <ul>
                 <li>Besvare henvendelser sendt via kontaktskjemaet</li>
                 <li>Oppfølging av forespørsler om tjenester og produkter</li>
+                <li>Telle besøk og klikk samlet, uten å vite hvem du er (se punkt 7)</li>
+                <li>Beskytte kontaktskjemaet mot søppelpost og misbruk</li>
                 <li>Levere og håndheve lisenser for programvaren vår (prøveperiode og antall maskiner)</li>
               </ul>
               <p>
@@ -102,15 +109,14 @@ export default function Privacy() {
               <ul>
                 <li>
                   <strong>Berettiget interesse</strong> (artikkel 6 nr. 1 bokstav f) — for å
-                  kunne besvare henvendelser fra potensielle kunder og samarbeidspartnere.
+                  kunne besvare henvendelser fra potensielle kunder og samarbeidspartnere, for
+                  å beskytte skjemaet mot misbruk, og for å telle besøk samlet og uten
+                  informasjonskapsler. Du kan protestere mot tellingen ved å velge «Kun
+                  nødvendige» i banneret.
                 </li>
                 <li>
                   <strong>Avtale</strong> (artikkel 6 nr. 1 bokstav b) — for å levere lisensen du har
                   kjøpt, og berettiget interesse i å hindre misbruk av lisenser og prøveperioder.
-                </li>
-                <li>
-                  <strong>Samtykke</strong> (artikkel 6 nr. 1 bokstav a) — dersom du har gitt
-                  samtykke til bruk av analysecookies via samtykkebanneret.
                 </li>
               </ul>
             </section>
@@ -128,9 +134,20 @@ export default function Privacy() {
               <h2>6. Deling av personopplysninger</h2>
               <p>
                 Vi selger eller deler ikke personopplysningene dine med tredjeparter, med
-                unntak av tekniske tjenesteleverandører som hjelper oss å drifte nettstedet
-                (f.eks. hosting-tjenester). Disse behandler data utelukkende på vegne av
-                AnleggTech AS og er bundet av databehandleravtaler.
+                unntak av tjenesteleverandørene som drifter nettstedet:
+              </p>
+              <ul>
+                <li><strong>Vercel</strong> — drift av nettstedet, kontaktskjemaet, besøksstatistikken og lisensserveren.</li>
+                <li><strong>Resend</strong> — sender meldingen fra kontaktskjemaet til oss og lisensnøkkelen til deg på e-post.</li>
+                <li><strong>Google Fonts</strong> — skrifttypen lastes fra Googles servere, som da mottar IP-adressen din.</li>
+                <li><strong>Supabase</strong> — referanseprosjektene på forsiden hentes derfra.</li>
+                <li><strong>GitHub</strong> — nedlastingene av Mini5Planner og SiteView360 ligger der, og GitHub mottar IP-adressen din når du laster ned.</li>
+                <li><strong>Stripe</strong> — kjøp av Mini5Planner Pro og SiteView360 Pro betales hos Stripe, som behandler betalingsopplysningene.</li>
+                <li><strong>OpenStreetMap</strong> — kartet i SiteView360-demoen henter kartbilder fra OpenStreetMaps servere, som da mottar IP-adressen din.</li>
+              </ul>
+              <p>
+                Leverandørene behandler opplysningene på vegne av AnleggTech AS, bortsett fra
+                Stripe, GitHub og OpenStreetMap, som er selvstendig ansvarlige for sin del.
               </p>
               <p>
                 Vi overfører ikke personopplysninger til land utenfor EU/EØS uten at
@@ -141,30 +158,24 @@ export default function Privacy() {
             <section className={styles.section}>
               <h2>7. Informasjonskapsler (cookies)</h2>
               <p>
-                Nettstedet benytter informasjonskapsler (cookies). Vi skiller mellom to
-                kategorier:
-              </p>
-              <ul>
-                <li>
-                  <strong>Teknisk nødvendige cookies:</strong> Disse er nødvendige for at
-                  nettstedet skal fungere korrekt. De kan ikke deaktiveres.
-                </li>
-                <li>
-                  <strong>Analysecookies:</strong> Brukes til å forstå hvordan besøkende
-                  bruker nettstedet, slik at vi kan forbedre innholdet og brukeropplevelsen.
-                  Disse settes kun dersom du godtar det via samtykkebanneret.
-                </li>
-              </ul>
-              <p>
-                Du kan trekke tilbake samtykket til analysecookies når som helst ved å
-                slette informasjonskapslene i nettleseren din.
+                Nettstedet setter ingen informasjonskapsler. Det eneste vi lagrer på enheten
+                din, er valget ditt i banneret («Kun nødvendige» eller «Godta alle»), i
+                nettleserens lokale lager under navnet <code>anleggtech_cookie_consent</code>,
+                så vi ikke spør på nytt. Du kan slette det ved å tømme nettstedsdataene i
+                nettleseren.
               </p>
               <p>
                 <strong>Besøksstatistikk:</strong> Vi bruker Vercel Web Analytics til å telle
-                sidevisninger og klikk på nedlasting og kjøp. Den setter ingen
+                sidevisninger og noen klikk: nedlasting og kjøp av Mini5Planner og SiteView360,
+                åpning av SiteView360-demoen, søknad om Notert-pilot og Notert Takst-beta,
+                innlogging i Notert Takst, GitHub-lenken, forespørsel om bearbeiding, og at
+                kontaktskjemaet er sendt (ikke hva du skrev). Den setter ingen
                 informasjonskapsler og lagrer ingenting på enheten din. Besøk telles samlet,
-                uten at vi kan se hvem du er eller følge deg til andre nettsteder. Velger du
-                «Kun nødvendige» i banneret, blir du ikke telt.
+                uten at vi kan se hvem du er eller følge deg til andre nettsteder.
+              </p>
+              <p>
+                Tellingen starter når du åpner siden, før du har svart i banneret. Velger du
+                «Kun nødvendige», blir du ikke telt videre.
               </p>
             </section>
 
