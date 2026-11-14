@@ -278,8 +278,8 @@ export default function NotertTakstPage() {
           <div className={`container ${styles.ctaInner}`}>
             <h2 className={styles.ctaHeading}>Klar for å prøve Notert Takst?</h2>
             <p className={styles.ctaLead}>
-              15-minutters demo via Microsoft Teams. Vi viser deg flyten på en ekte
-              befaring og diskuterer hvordan den passer inn i rapportskrivingen din.
+              15-minutters demo via Microsoft Teams. Vi viser hvordan en befaring blir til et
+              utkast til befaringsnotat, og diskuterer hvordan det passer inn i rapportskrivingen din.
             </p>
             <a
               href="mailto:torstein@anleggtech.no?subject=Notert%20Takst%20%E2%80%94%20demo%2Finfo&body=Hei%2C%0A%0AJeg%20vil%20gjerne%20se%20en%20demo%20av%20Notert%20Takst.%20Mitt%20firma%20er%20___%2C%20og%20jeg%20g%C3%A5r%20typisk%20___%20befaringer%20i%20uka.%0A%0A"

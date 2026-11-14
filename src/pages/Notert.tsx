@@ -11,7 +11,7 @@ const audiences = [
   {
     title: 'Anleggsledere',
     description:
-      'Slipp å skrive referat etter byggemøtet. Notert er en automatisk referent: den skriver mens dere snakker og lager et referatutkast med automatisk flagging av endringer og fristforlengelser.',
+      'Slipp å skrive referatet fra bunnen av etter byggemøtet. Notert er en automatisk referent: den skriver mens dere snakker og lager et referatutkast med automatisk flagging av endringer og fristforlengelser.',
   },
   {
     title: 'Prosjektledere',
@@ -21,7 +21,7 @@ const audiences = [
   {
     title: 'Byggherrekontakter',
     description:
-      'Få strukturerte møtereferater rett etter møtet, med tydelig flagging av kontraktsmessige forhold som krever oppfølging.',
+      'Få et strukturert referatutkast etter møtet, med tydelig flagging av kontraktsmessige forhold som krever oppfølging.',
   },
   {
     title: 'HMS-ansvarlige',
@@ -93,13 +93,13 @@ const notertTiers: PricingTier[] = [
     price: '499',
     unit: 'kr / bruker / mnd',
     priceNote: 'Under 50 kr per møte ved 10 byggemøter i måneden',
-    description: 'For anleggs- og prosjektledere som vil ha automatisk referat fra alle møter.',
+    description: 'For anleggs- og prosjektledere som vil ha et referatutkast fra hvert møte.',
     features: [
       'Ubegrenset møter',
       'Alle NS-standarder (8405–8417)',
       'HMS- og forskriftsflagging',
       'Live transkripsjon på norsk',
-      'Referatet på e-post rett etter møtet',
+      'Referatutkastet på e-post etter møtet',
       'Aksjonsliste som føres videre fra møte til møte',
     ],
     cta: {
@@ -112,7 +112,7 @@ const notertTiers: PricingTier[] = [
     price: '1 990',
     unit: 'kr / firma / mnd',
     priceNote: 'Tilsvarer 398 kr per bruker ved fem brukere',
-    description: 'For entreprenører med flere prosjektledere, felles maler og egen profil på referatene.',
+    description: 'For entreprenører med flere prosjektledere som vil ha felles fagvokabular og flaggoversikt for hele firmaet.',
     features: [
       'Alt i Standard for inntil 5 brukere',
       'Felles fagvokabular for hele firmaet',
@@ -131,7 +131,7 @@ export default function NotertPage() {
   return (
     <>
       <Seo
-        title="Notert – AI-møtereferat med NS- og HMS-flagging | AnleggTech AS"
+        title="Notert – automatisk referent med NS- og HMS-flagging | AnleggTech AS"
         description="Notert er en automatisk referent: den transkriberer byggemøter live og flagger NS 8405–8417-forhold og HMS-avvik. Lyden lagres ikke, bare teksten."
         path="/notert"
         jsonLd={{
@@ -159,7 +159,7 @@ export default function NotertPage() {
             </div>
             <span className={styles.tag}>AI-referent</span>
             <h1 className={styles.title}>
-              Møtereferater <span className={styles.accent}>som forstår byggeplassen</span>
+              En automatisk referent <span className={styles.accent}>som forstår byggeplassen</span>
             </h1>
             <p className={styles.subtitle}>
               Notert er en automatisk referent bygget for anleggsbransjen. Live transkripsjon
@@ -288,8 +288,8 @@ export default function NotertPage() {
           <div className={`container ${styles.ctaInner}`}>
             <h2 className={styles.ctaHeading}>Klar for å prøve Notert?</h2>
             <p className={styles.ctaLead}>
-              15-minutters demo via Microsoft Teams. Vi viser deg flyten på et ekte
-              byggemøte og diskuterer hvordan det passer i din arbeidshverdag.
+              15-minutters demo via Microsoft Teams. Vi viser flyten med et eksempelmøte i
+              demomiljøet og diskuterer hvordan det passer i din arbeidshverdag.
             </p>
             <a
               href="mailto:torstein@anleggtech.no?subject=Notert%20%E2%80%94%20demo%2Finfo&body=Hei%2C%0A%0AJeg%20vil%20gjerne%20se%20en%20demo%20av%20Notert.%20Mitt%20firma%20er%20___%2C%20og%20vi%20har%20typisk%20___%20byggem%C3%B8ter%20i%20uka.%0A%0A"

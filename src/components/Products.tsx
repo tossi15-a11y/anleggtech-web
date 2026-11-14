@@ -63,7 +63,7 @@ const products: Product[] = [
   {
     name: 'Notert',
     label: 'AI-referent',
-    tagline: 'Møtereferater med automatisk NS- og HMS-flagging',
+    tagline: 'Referatutkast med automatisk NS- og HMS-flagging',
     description:
       'Live transkripsjon av byggherre-, bygge- og oppstartsmøter. Lager referatutkast og flagger automatisk kontrakts­messige forhold (NS 8405–8417), HMS-avvik og forskriftspunkter. Lyden lagres ikke, bare teksten.',
     url: '/notert',
