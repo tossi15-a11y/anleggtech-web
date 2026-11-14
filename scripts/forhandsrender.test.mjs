@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import ts from 'typescript'
 
 const les = async (fil) => readFile(new URL(`../${fil}`, import.meta.url), 'utf8')
@@ -80,4 +80,16 @@ test('demoturen som SiteView360-siden viser, finnes i public/', async () => {
   const demo = side.match(/SV_DEMO_URL = '([^']+)'/)[1]
   const html = await les(`public${demo}`)
   assert.match(html, /<title>[^<]*SiteView360<\/title>/)
+})
+
+test('guidenes lastmod i sitemap.xml er lik dateModified (eller datePublished)', async () => {
+  const filer = (await readdir(new URL('../src/pages/en/', import.meta.url))).filter((f) => /^Guide.+\.tsx$/.test(f) && f !== 'GuideLayout.tsx')
+  assert.ok(filer.length >= 12, `fant bare ${filer.length} guider`)
+  for (const fil of filer) {
+    const kilde = await les(`src/pages/en/${fil}`)
+    const sti = konstanter[kilde.match(/<GuideLayout[^>]*?\spath=\{(\w+)\}/)[1]]
+    const dato = kilde.match(/dateModified="([0-9-]+)"/)?.[1] ?? kilde.match(/datePublished="([0-9-]+)"/)[1]
+    const lastmod = sitemap.match(new RegExp(`<loc>https://www\\.anleggtech\\.no${sti}</loc>\\s*<lastmod>([0-9-]+)</lastmod>`))?.[1]
+    assert.equal(lastmod, dato, `${fil}: sitemap ${lastmod}, siden ${dato}`)
+  }
 })

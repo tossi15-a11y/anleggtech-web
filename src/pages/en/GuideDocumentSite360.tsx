@@ -14,6 +14,7 @@ export default function GuideDocumentSite360() {
       title="How to document a construction site with a 360 camera"
       description="Step by step: plan the walk, record with a 360 camera, export a stitched 2:1 MP4 and a GPX track from the camera’s app, import into SiteView360, add notes and share."
       datePublished="2026-11-24"
+      dateModified="2026-11-28"
       related={svRelated('insta360', 'phone', 'openspaceAlt', 'comparison')}
       lead={
         <>

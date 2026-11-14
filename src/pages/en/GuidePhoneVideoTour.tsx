@@ -34,6 +34,7 @@ export default function GuidePhoneVideoTour() {
       title={SV_GUIDES.phone.title}
       description="Film a site walk with an ordinary phone, record a GPS track if you want the images on a map, and turn the video into a tour you step through on your own computer."
       datePublished="2026-11-28"
+      dateModified="2026-11-29"
       related={svRelated('insta360', 'documentSite', 'openspaceAlt', 'comparison')}
       lead={
         <>

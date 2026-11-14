@@ -17,6 +17,8 @@ type GuideLayoutProps = {
   description: string
   lead: ReactNode
   datePublished: string
+  // Sist innholdet i artikkelen ble endret. Står også som lastmod i public/sitemap.xml
+  dateModified?: string
   related: { path: string; title: string }[]
   children: ReactNode
   product?: GuideProduct
@@ -76,7 +78,7 @@ const PUBLISHER = {
 
 const jsonLdCache = new Map<string, Record<string, unknown>>()
 
-function guideJsonLd(path: string, title: string, description: string, datePublished: string, product: ProductInfo) {
+function guideJsonLd(path: string, title: string, description: string, datePublished: string, dateModified: string, product: ProductInfo) {
   const cached = jsonLdCache.get(path)
   if (cached) return cached
   const url = `${BASE_URL}${path}`
@@ -91,7 +93,7 @@ function guideJsonLd(path: string, title: string, description: string, datePubli
         url,
         mainEntityOfPage: url,
         datePublished,
-        dateModified: datePublished,
+        dateModified,
         author: PUBLISHER,
         publisher: PUBLISHER,
         about: { '@type': 'SoftwareApplication', name: product.name, url: `${BASE_URL}${product.path}` },
@@ -112,7 +114,7 @@ function guideJsonLd(path: string, title: string, description: string, datePubli
 
 const formatDate = (iso: string) => formatDateLang(iso, 'en')
 
-export default function GuideLayout({ path, title, description, lead, datePublished, related, children, product = 'mini5planner' }: GuideLayoutProps) {
+export default function GuideLayout({ path, title, description, lead, datePublished, dateModified = datePublished, related, children, product = 'mini5planner' }: GuideLayoutProps) {
   const info = PRODUCTS[product]
   return (
     <>
@@ -123,7 +125,7 @@ export default function GuideLayout({ path, title, description, lead, datePublis
         lang="en"
         type="article"
         image={info.image}
-        jsonLd={guideJsonLd(path, title, description, datePublished, info)}
+        jsonLd={guideJsonLd(path, title, description, datePublished, dateModified, info)}
       />
       <Navbar lang="en" basePath={info.path} />
       <main className={styles.main}>
@@ -137,6 +139,9 @@ export default function GuideLayout({ path, title, description, lead, datePublis
             <h1 className={styles.title}>{title}</h1>
             <p className={styles.meta}>
               AnleggTech AS · <time dateTime={datePublished}>{formatDate(datePublished)}</time>
+              {dateModified !== datePublished && (
+                <> · Updated <time dateTime={dateModified}>{formatDate(dateModified)}</time></>
+              )}
             </p>
             <div className={styles.lead}>{lead}</div>
           </header>

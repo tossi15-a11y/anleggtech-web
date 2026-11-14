@@ -29,6 +29,7 @@ export default function GuideTerrainFollow() {
       title="DJI Mini 5 Pro terrain follow mapping: constant height above ground"
       description="On a slope, one fixed altitude changes GSD and overlap. How terrain follow keeps a DJI Mini 5 Pro at one height above ground, and how to fly it safely."
       datePublished="2026-11-22"
+      dateModified="2026-11-23"
       related={[
         { path: GUIDE_BATTERY_SPLIT_PATH, title: 'Split a large mapping mission across multiple batteries in DJI Fly' },
         { path: GUIDE_GRID_MISSION_PATH, title: 'How to fly a grid mapping mission with a DJI Mini 5 Pro in DJI Fly' },

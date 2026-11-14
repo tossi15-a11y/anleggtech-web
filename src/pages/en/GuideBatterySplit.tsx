@@ -20,6 +20,7 @@ export default function GuideBatterySplit() {
       title="Split a large mapping mission across multiple batteries in DJI Fly"
       description="Too big for one battery? Split a DJI Fly mapping mission into legs, one KMZ per battery: how Mini5Planner sizes the legs, and how to load and fly them in turn."
       datePublished="2026-11-22"
+      dateModified="2026-11-23"
       related={[
         { path: GUIDE_TERRAIN_FOLLOW_PATH, title: 'DJI Mini 5 Pro terrain follow mapping: constant height above ground' },
         { path: GUIDE_GRID_MISSION_PATH, title: 'How to fly a grid mapping mission with a DJI Mini 5 Pro in DJI Fly' },

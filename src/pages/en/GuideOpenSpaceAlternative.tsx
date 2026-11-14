@@ -124,6 +124,7 @@ export default function GuideOpenSpaceAlternative() {
       title={SV_GUIDES.openspaceAlt.title}
       description="OpenSpace, FARO Sphere XG (HoloBuilder) and DroneDeploy Ground on price, trials, capture and sharing, from their own pages, and when a one-time desktop app is enough instead."
       datePublished="2026-11-28"
+      dateModified="2026-11-29"
       related={svRelated('comparison', 'insta360', 'phone', 'documentSite')}
       lead={
         <>

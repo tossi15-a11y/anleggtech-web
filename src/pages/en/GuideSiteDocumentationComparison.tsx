@@ -219,6 +219,7 @@ export default function GuideSiteDocumentationComparison() {
       title="Street View-style site documentation tools compared (November 2026)"
       description="SiteView360, OpenSpace, Matterport, Kuula, CloudPano, HoloBuilder (FARO Sphere XG) and Cupix: price, how they run, capture, floor plans, BIM, offline use and accounts."
       datePublished="2026-11-24"
+      dateModified="2026-11-29"
       related={svRelated('openspaceAlt', 'documentSite', 'insta360', 'phone')}
       lead={
         <>

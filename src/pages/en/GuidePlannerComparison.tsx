@@ -152,6 +152,7 @@ export default function GuidePlannerComparison() {
       title="DJI grid mapping planners compared (November 2026)"
       description="Mini5Planner, Litchi Hub, Dronelink, FlightDronePlan, Waypoint OS, MavicMapper and FlyPath: price, platform, grids, terrain following, Mini 5 Pro and DJI RC 2."
       datePublished="2026-11-10"
+      dateModified="2026-11-14"
       related={[
         { path: GUIDE_LITCHI_ALTERNATIVE_PATH, title: 'Litchi alternative for DJI Mini 5 Pro and the DJI RC 2' },
         { path: GUIDE_AIR_3S_PATH, title: 'How to plan a mapping mission for the DJI Air 3S' },

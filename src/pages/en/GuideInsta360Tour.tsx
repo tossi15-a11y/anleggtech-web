@@ -30,6 +30,7 @@ export default function GuideInsta360Tour() {
       title={SV_GUIDES.insta360.title}
       description="Record a site walk with an Insta360 X5 or X4, export a 2:1 360 MP4 and a GPX track from Insta360 Studio, and make a tour you click through on your own computer. One-time price."
       datePublished="2026-11-28"
+      dateModified="2026-11-29"
       related={svRelated('phone', 'documentSite', 'openspaceAlt', 'comparison')}
       lead={
         <>

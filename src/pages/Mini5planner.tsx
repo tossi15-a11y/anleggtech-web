@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Navbar from '../components/Navbar'
@@ -28,12 +29,69 @@ const LOGGMAPPE = '%LOCALAPPDATA%\\SquirrelTemp'
 const INSTALLASJONSLOGG_MAILTO =
   'mailto:torstein@anleggtech.no?subject=' + encodeURIComponent('Mini5Planner: Windows-installasjonen feilet')
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+// a er ren tekst til FAQPage i strukturert data; body vises på siden når svaret trenger lenker eller kode
+const faq: { q: string; a: string; id?: string; body?: ReactNode }[] = [
+  {
+    q: 'Krever det DJI RC 2?',
+    a: 'Overføringsveiviseren er laget for DJI RC 2 og viser stegene via USB-C. Andre fjernkontroller har vi ikke testet.',
+  },
+  {
+    q: 'Er det virkelig gratis?',
+    a: 'Ja. Appen er gratis å laste ned og bruke, også kommersielt, og alle 7 droner er med. Terrengfølging og batterideling krever Pro, som er et engangskjøp.',
+  },
+  {
+    q: 'Mac eller Windows?',
+    a: 'Begge støttes. Knappene øverst på siden laster ned riktig fil for Mac eller Windows.',
+  },
+  {
+    id: WINDOWS_INSTALLASJON_ID,
+    q: 'Windows sier «Installation has failed». Hva gjør jeg?',
+    a: `Det har vi sett på Windows 11, også når installasjonsfila ble kjørt som administrator. Det som løste det: høyreklikk på Setup.exe-fila du lastet ned, velg «Feilsøk kompatibilitet» (på engelsk Windows: «Troubleshoot compatibility») og følg stegene. Står det ikke i menyen, velg «Vis flere alternativer» først. Eller hopp over installasjonen: last ned zip-versjonen, pakk den ut og start Mini5Planner.exe i mappa. Den bruker de samme innstillingene og Pro-nøkkelen, og sier fra når det kommer en ny versjon. Feiler installasjonen fortsatt, send installasjonsloggen til torstein@anleggtech.no. Det er fila SquirrelSetup.log i ${LOGGMAPPE}. Lim inn den stien i adressefeltet i Filutforsker for å åpne mappa.`,
+    body: (
+      <>
+        <p>
+          Det har vi sett på Windows 11, også når installasjonsfila ble kjørt som
+          administrator. Det som løste det: høyreklikk på Setup.exe-fila du lastet ned,
+          velg «Feilsøk kompatibilitet» (på engelsk Windows: «Troubleshoot
+          compatibility») og følg stegene. Står det ikke i menyen, velg «Vis flere
+          alternativer» først.
+        </p>
+        <p>
+          Eller hopp over installasjonen:{' '}
+          <a href={DOWNLOAD_WINDOWS_ZIP_URL} className={styles.inlineLink} onClick={() => track('Nedlasting', { plattform: 'windows-zip' })}>
+            last ned zip-versjonen
+          </a>
+          , pakk den ut og start Mini5Planner.exe i mappa. Den bruker de samme
+          innstillingene og Pro-nøkkelen, og sier fra når det kommer en ny versjon.
+        </p>
+        <p>
+          Feiler installasjonen fortsatt, send installasjonsloggen til{' '}
+          <a href={INSTALLASJONSLOGG_MAILTO} className={styles.inlineLink}>torstein@anleggtech.no</a>.
+          Det er fila SquirrelSetup.log i <code className={styles.inlineCode}>{LOGGMAPPE}</code>.
+          Lim inn den stien i adressefeltet i Filutforsker for å åpne mappa.
+        </p>
+      </>
+    ),
+  },
+  {
+    q: 'Sender appen data noe sted?',
+    a: 'Nei. Planene og bildene dine blir på maskinen din. Appen henter kart, adresser, høydedata og kraftledninger, og sjekker om det finnes oppdateringer. Lisensnøkkelen sjekkes lokalt.',
+  },
+  {
+    q: 'Hvem står bak?',
+    a: 'AnleggTech AS i Bjørnafjorden. Vi lager programvare for anleggsbransjen, flyr drone selv og bearbeider bildene i Kubatur.',
+  },
+]
+
+const softwareApplication = {
   '@type': 'SoftwareApplication',
   name: 'Mini5Planner',
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'macOS, Windows',
+  operatingSystem: 'macOS 11 eller nyere, Windows 10 eller nyere (64-bit)',
+  softwareVersion: M5P_VERSION,
+  releaseNotes: CHANGELOG_URL,
+  inLanguage: 'nb',
+  url: `https://www.anleggtech.no${NB_PATH}`,
   downloadUrl: RELEASES_URL,
   offers: [
     {
@@ -54,6 +112,21 @@ const jsonLd = {
   description:
     'Gratis flyveplan-app som lager flyveruter for DJI-, PX4- og ArduPilot-droner med maler for anleggsbransjen. Pro med terrengfølging og batterideling er et engangskjøp.',
   publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: 'https://www.anleggtech.no' },
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    softwareApplication,
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
 }
 
 const audiences = [
@@ -530,68 +603,15 @@ export default function Mini5planner() {
 
             <div className={styles.howBlock}>
               <ol className={styles.howList}>
-                <li>
-                  <span className={styles.howStep}>?</span>
-                  <div>
-                    <strong>Krever det DJI RC 2?</strong>
-                    <p>Overføringsveiviseren er laget for DJI RC 2 og viser stegene via USB-C. Andre fjernkontroller har vi ikke testet.</p>
-                  </div>
-                </li>
-                <li>
-                  <span className={styles.howStep}>?</span>
-                  <div>
-                    <strong>Er det virkelig gratis?</strong>
-                    <p>Ja. Appen er gratis å laste ned og bruke, også kommersielt, og alle 7 droner er med. Terrengfølging og batterideling krever Pro, som er et engangskjøp.</p>
-                  </div>
-                </li>
-                <li>
-                  <span className={styles.howStep}>?</span>
-                  <div>
-                    <strong>Mac eller Windows?</strong>
-                    <p>Begge støttes. Knappene øverst på siden laster ned riktig fil for Mac eller Windows.</p>
-                  </div>
-                </li>
-                <li id={WINDOWS_INSTALLASJON_ID} className={styles.faqAnchor}>
-                  <span className={styles.howStep}>?</span>
-                  <div>
-                    <strong>Windows sier «Installation has failed». Hva gjør jeg?</strong>
-                    <p>
-                      Det har vi sett på Windows 11, også når installasjonsfila ble kjørt som
-                      administrator. Det som løste det: høyreklikk på Setup.exe-fila du lastet ned,
-                      velg «Feilsøk kompatibilitet» (på engelsk Windows: «Troubleshoot
-                      compatibility») og følg stegene. Står det ikke i menyen, velg «Vis flere
-                      alternativer» først.
-                    </p>
-                    <p>
-                      Eller hopp over installasjonen:{' '}
-                      <a href={DOWNLOAD_WINDOWS_ZIP_URL} className={styles.inlineLink} onClick={() => track('Nedlasting', { plattform: 'windows-zip' })}>
-                        last ned zip-versjonen
-                      </a>
-                      , pakk den ut og start Mini5Planner.exe i mappa. Den bruker de samme
-                      innstillingene og Pro-nøkkelen, og sier fra når det kommer en ny versjon.
-                    </p>
-                    <p>
-                      Feiler installasjonen fortsatt, send installasjonsloggen til{' '}
-                      <a href={INSTALLASJONSLOGG_MAILTO} className={styles.inlineLink}>torstein@anleggtech.no</a>.
-                      Det er fila SquirrelSetup.log i <code className={styles.inlineCode}>{LOGGMAPPE}</code>.
-                      Lim inn den stien i adressefeltet i Filutforsker for å åpne mappa.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <span className={styles.howStep}>?</span>
-                  <div>
-                    <strong>Sender appen data noe sted?</strong>
-                    <p>Nei. Planene og bildene dine blir på maskinen din. Appen henter kart, adresser, høydedata og kraftledninger, og sjekker om det finnes oppdateringer. Lisensnøkkelen sjekkes lokalt.</p>
-                  </div>
-                </li>
-                <li>
-                  <span className={styles.howStep}>?</span>
-                  <div>
-                    <strong>Hvem står bak?</strong>
-                    <p>AnleggTech AS i Bjørnafjorden. Vi lager programvare for anleggsbransjen, flyr drone selv og bearbeider bildene i Kubatur.</p>
-                  </div>
-                </li>
+                {faq.map((f) => (
+                  <li key={f.q} id={f.id} className={f.id ? styles.faqAnchor : undefined}>
+                    <span className={styles.howStep}>?</span>
+                    <div>
+                      <strong>{f.q}</strong>
+                      {f.body ?? <p>{f.a}</p>}
+                    </div>
+                  </li>
+                ))}
               </ol>
             </div>
           </div>
