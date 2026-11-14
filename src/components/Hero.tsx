@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styles from './Hero.module.css'
 
 const scrollTo = (href: string) => {
@@ -7,15 +7,22 @@ const scrollTo = (href: string) => {
 }
 
 const VIDEOS = ['/video/hero-city.mp4', '/video/hero-matrix.mp4']
+const POSTER = '/mockups/hero-bg.jpg'
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0)
   // Video nr. 2 monteres først etter at siden har roet seg — sparer ~1 MB på initial load
   const [secondaryReady, setSecondaryReady] = useState(false)
+  const firstVideo = useRef<HTMLVideoElement>(null)
 
+  // Videoene (1,2 + 0,9 MB) spilles bare på større skjermer uten redusert bevegelse eller
+  // datasparing. Ellers vises plakatbildet, og ingen video lastes ned.
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reducedMotion) return
+    const smallScreen = window.matchMedia('(max-width: 767px)').matches
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
+    if (reducedMotion || smallScreen || saveData) return
+    firstVideo.current?.play().catch(() => {})
     const bootId = setTimeout(() => setSecondaryReady(true), 4000)
     const id = setInterval(() => {
       setActiveIndex((i) => (i + 1) % VIDEOS.length)
@@ -35,12 +42,14 @@ export default function Hero() {
           return (
             <video
               key={src}
+              ref={i === 0 ? firstVideo : undefined}
               className={`${styles.videoLayer} ${i === activeIndex ? styles.videoActive : ''}`}
-              autoPlay
+              autoPlay={i > 0}
               muted
               loop
               playsInline
-              preload={i === 0 ? 'auto' : 'metadata'}
+              preload={i === 0 ? 'none' : 'metadata'}
+              poster={i === 0 ? POSTER : undefined}
             >
               <source src={src} type="video/mp4" />
             </video>
