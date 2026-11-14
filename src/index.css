@@ -8,7 +8,8 @@
   --border-hover: #2e3a5c;
   --text-primary: #e2e8f5;
   --text-secondary: #8892a8;
-  --text-muted: #555f77;
+  /* 4,8–5,3:1 mot bakgrunnene (var #555f77, 2,7–3,0:1) */
+  --text-muted: #7d879f;
   --blue: #4a9eff;
   --blue-dark: #2d7ee0;
   --blue-dim: rgba(74, 158, 255, 0.12);
