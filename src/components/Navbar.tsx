@@ -122,7 +122,7 @@ export default function Navbar({
             </span>
           </a>
 
-          <ul className={`${styles.links} ${menuOpen ? styles.open : ''}`}>
+          <ul id="hovedmeny" className={`${styles.links} ${menuOpen ? styles.open : ''}`}>
             {nav.links.map((link) => (
               <li key={link.href}>
                 <a
@@ -170,6 +170,7 @@ export default function Navbar({
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? nav.closeMenu : nav.openMenu}
             aria-expanded={menuOpen}
+            aria-controls="hovedmeny"
           >
             <span />
             <span />

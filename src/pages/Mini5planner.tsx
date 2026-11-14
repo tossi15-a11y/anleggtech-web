@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar'
 import Seo, { M5P_IMAGE_NB } from '../components/Seo'
 import Footer from '../components/Footer'
 import LangSwitch from '../components/LangSwitch'
+import DemoVideo from '../components/DemoVideo'
 import { Arrow, Check } from '../components/Icons'
 import {
   BUY_PRO_URL,
@@ -264,15 +265,10 @@ export default function Mini5planner() {
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('GitHub', { sprak: 'nb' })}>GitHub</a>.
             </p>
             <figure className={media.demo}>
-              <video
+              <DemoVideo
                 src="/videos/mini5planner-demo-no.mp4"
                 poster="/images/mini5planner/no-1-enkelt-rutenett.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Demo av Mini5Planner: tegner et område, bytter til kryssrutenett, velger malen Byggegrop og åpner overføringsveiviseren"
+                label="Demo av Mini5Planner: tegner et område, bytter til kryssrutenett, velger malen Byggegrop og åpner overføringsveiviseren"
               />
               <figcaption>Tegn området, velg oppdragstype eller mal, og kopier KMZ-fila over til DJI RC 2.</figcaption>
             </figure>

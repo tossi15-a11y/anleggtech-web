@@ -103,7 +103,7 @@ export default function Footer({ lang = 'nb', product = 'mini5planner' }: { lang
           </div>
 
           <div className={styles.linksGroup}>
-            <h4 className={styles.groupTitle}>{lang === 'en' ? enProduct.name : text.navigation}</h4>
+            <h2 className={styles.groupTitle}>{lang === 'en' ? enProduct.name : text.navigation}</h2>
             <ul className={styles.linkList}>
               {lang === 'en'
                 ? enLinks.map((link) => (
@@ -128,7 +128,7 @@ export default function Footer({ lang = 'nb', product = 'mini5planner' }: { lang
           </div>
 
           <div className={styles.linksGroup}>
-            <h4 className={styles.groupTitle}>{text.products}</h4>
+            <h2 className={styles.groupTitle}>{text.products}</h2>
             <ul className={styles.linkList}>
               {products.map((p) => (
                 <li key={p.href}>
@@ -155,7 +155,7 @@ export default function Footer({ lang = 'nb', product = 'mini5planner' }: { lang
           </div>
 
           <div className={styles.linksGroup}>
-            <h4 className={styles.groupTitle}>{text.legal}</h4>
+            <h2 className={styles.groupTitle}>{text.legal}</h2>
             <ul className={styles.linkList}>
               {lang === 'en' ? (
                 <li>
@@ -181,7 +181,7 @@ export default function Footer({ lang = 'nb', product = 'mini5planner' }: { lang
           </div>
 
           <div className={styles.linksGroup}>
-            <h4 className={styles.groupTitle}>{text.contact}</h4>
+            <h2 className={styles.groupTitle}>{text.contact}</h2>
             <ul className={styles.linkList}>
               <li>
                 <a href="tel:+4741155515" className={styles.link}>
@@ -210,7 +210,7 @@ export default function Footer({ lang = 'nb', product = 'mini5planner' }: { lang
 
         <div className={styles.bottom}>
           <p className={styles.copy}>
-            &copy; {year} AnleggTech AS — {text.rights}
+            &copy; <span suppressHydrationWarning>{year}</span> AnleggTech AS — {text.rights}
           </p>
           <p className={styles.madeWith}>
             {text.madeWith}

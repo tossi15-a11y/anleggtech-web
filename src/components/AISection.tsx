@@ -122,7 +122,7 @@ export default function AISection() {
             >
               <div className={styles.benefitIcon}>{benefit.icon}</div>
               <div>
-                <h4 className={styles.benefitTitle}>{benefit.title}</h4>
+                <h3 className={styles.benefitTitle}>{benefit.title}</h3>
                 <p className={styles.benefitDesc}>{benefit.desc}</p>
               </div>
             </div>

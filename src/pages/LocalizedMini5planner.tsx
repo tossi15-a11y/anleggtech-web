@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Seo, { BASE_URL } from '../components/Seo'
 import LangSwitch from '../components/LangSwitch'
+import DemoVideo from '../components/DemoVideo'
 import { Arrow, Check } from '../components/Icons'
 import {
   BUY_PRO_URL,
@@ -172,7 +173,7 @@ export default function LocalizedMini5planner({ language }: { language: Localize
             </div>
             <p className={styles.heroSubnote}>{copy.free} <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
             <figure className={media.demo}>
-              <video src="/videos/mini5planner-demo.mp4" poster="/images/mini5planner/1-single-grid.jpg" autoPlay muted loop playsInline preload="metadata" />
+              <DemoVideo src="/videos/mini5planner-demo.mp4" poster="/images/mini5planner/1-single-grid.jpg" label={copy.demoCaption} />
               <figcaption>{copy.demoCaption}</figcaption>
             </figure>
           </div>

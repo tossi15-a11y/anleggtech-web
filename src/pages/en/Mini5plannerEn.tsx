@@ -5,6 +5,7 @@ import Navbar from '../../components/Navbar'
 import Seo, { BASE_URL, M5P_IMAGE_EN } from '../../components/Seo'
 import Footer from '../../components/Footer'
 import LangSwitch from '../../components/LangSwitch'
+import DemoVideo from '../../components/DemoVideo'
 import { Arrow, Check } from '../../components/Icons'
 import {
   BUY_PRO_URL,
@@ -400,15 +401,10 @@ export default function Mini5plannerEn() {
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('GitHub', { sprak: 'en' })}>GitHub</a>.
             </p>
             <figure className={media.demo}>
-              <video
+              <DemoVideo
                 src="/videos/mini5planner-demo.mp4"
                 poster="/images/mini5planner/1-single-grid.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Mini5Planner demo: drawing an area, switching to a double grid, picking the Excavation site template and opening the transfer guide"
+                label="Mini5Planner demo: drawing an area, switching to a double grid, picking the Excavation site template and opening the transfer guide"
               />
               <figcaption>Draw the area, pick a mission type or template, then copy the KMZ to the DJI RC 2.</figcaption>
             </figure>
