@@ -3,6 +3,24 @@ export const DOWNLOAD_MAC_URL = '/api/mini5planner-last-ned?plattform=mac'
 export const DOWNLOAD_WINDOWS_URL = '/api/mini5planner-last-ned?plattform=windows'
 export const DOWNLOAD_WINDOWS_ZIP_URL = '/api/mini5planner-last-ned?plattform=windows-zip'
 export const BUY_PRO_URL = 'https://mini5planner-lisens.vercel.app/api/kjop'
+export const CHANGELOG_URL = 'https://github.com/tossi15-a11y/mini5planner-releases/releases'
+
+// Siste ferdige utgave. Oppdateres for hånd ved hver utgivelse av appen (m5p-hoyde),
+// sammen med filstørrelsene fra GitHub-releasen.
+export const M5P_VERSION = '1.3.12'
+export const M5P_RELEASE_DATE = '2026-11-29'
+export const M5P_SIZE_MB = { mac: 180, windows: 114 }
+
+const MONTHS = {
+  nb: ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+}
+
+// Formateres for hånd, så forhåndsrendringen (Node) og nettleseren gir samme tekst
+export function formatDate(iso: string, lang: 'nb' | 'en') {
+  const [y, m, d] = iso.split('-').map(Number)
+  return lang === 'nb' ? `${d}. ${MONTHS.nb[m - 1]} ${y}` : `${d} ${MONTHS.en[m - 1]} ${y}`
+}
 
 export const NB_PATH = '/mini5planner'
 export const EN_PATH = '/en/mini5planner'

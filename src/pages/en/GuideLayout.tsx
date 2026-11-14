@@ -5,7 +5,7 @@ import Navbar from '../../components/Navbar'
 import Seo, { BASE_URL, M5P_IMAGE_EN, type SeoImage } from '../../components/Seo'
 import Footer from '../../components/Footer'
 import { Arrow } from '../../components/Icons'
-import { DOWNLOAD_MAC_URL, DOWNLOAD_WINDOWS_URL, EN_PATH } from '../../lib/mini5planner'
+import { DOWNLOAD_MAC_URL, DOWNLOAD_WINDOWS_URL, EN_PATH, M5P_VERSION, formatDate as formatDateLang } from '../../lib/mini5planner'
 import { SV_EN_PATH, SV_RELEASES_URL, SV_TRADEMARK } from '../../lib/siteview360'
 import styles from './Guide.module.css'
 
@@ -32,6 +32,8 @@ type ProductInfo = {
   trademark: string
   // Delebilde; uten dette brukes og-image.jpg
   image?: SeoImage
+  // Liten tekst under nedlastingsknappene
+  note?: string
 }
 
 const PRODUCTS: Record<GuideProduct, ProductInfo> = {
@@ -49,6 +51,7 @@ const PRODUCTS: Record<GuideProduct, ProductInfo> = {
     trademark:
       'Mini5Planner is an independent product by AnleggTech AS. It is not affiliated with, endorsed by or sponsored by DJI. DJI, DJI Fly, DJI Mini and Mavic are trademarks of SZ DJI Technology Co., Ltd.',
     image: M5P_IMAGE_EN,
+    note: `Version ${M5P_VERSION}. Windows shows a SmartScreen warning the first time, because the installer is not yet code-signed: click “More info” and then “Run anyway”.`,
   },
   siteview360: {
     name: 'SiteView360',
@@ -107,11 +110,7 @@ function guideJsonLd(path: string, title: string, description: string, datePubli
   return jsonLd
 }
 
-function formatDate(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number)
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-  return `${d} ${months[m - 1]} ${y}`
-}
+const formatDate = (iso: string) => formatDateLang(iso, 'en')
 
 export default function GuideLayout({ path, title, description, lead, datePublished, related, children, product = 'mini5planner' }: GuideLayoutProps) {
   const info = PRODUCTS[product]
@@ -155,6 +154,7 @@ export default function GuideLayout({ path, title, description, lead, datePublis
                 </a>
               ))}
             </div>
+            {info.note && <p className={styles.ctaNote}>{info.note}</p>}
             <Link to={info.path} className={styles.ctaLink}>
               {info.moreLabel} <Arrow />
             </Link>

@@ -7,12 +7,17 @@ import LangSwitch from '../components/LangSwitch'
 import { Arrow, Check } from '../components/Icons'
 import {
   BUY_PRO_URL,
+  CHANGELOG_URL,
   DOWNLOAD_MAC_URL,
   DOWNLOAD_WINDOWS_URL,
   DOWNLOAD_WINDOWS_ZIP_URL,
   LANDING_ALTERNATES,
+  M5P_RELEASE_DATE,
+  M5P_SIZE_MB,
+  M5P_VERSION,
   NB_PATH,
   RELEASES_URL,
+  formatDate,
 } from '../lib/mini5planner'
 import styles from './Programvare.module.css'
 import media from './Mini5plannerMedia.module.css'
@@ -234,7 +239,7 @@ export default function Mini5planner() {
                   Last ned gratis for Mac
                   <Arrow />
                 </a>
-                <p className={styles.downloadNote}>Apple-notarisert DMG.</p>
+                <p className={styles.downloadNote}>Apple-notarisert DMG, {M5P_SIZE_MB.mac} MB. macOS 11 eller nyere, Apple silicon eller Intel.</p>
               </div>
               <div className={styles.downloadOption}>
                 <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => track('Nedlasting', { plattform: 'windows' })}>
@@ -242,6 +247,7 @@ export default function Mini5planner() {
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>
+                  Installasjonsfil, {M5P_SIZE_MB.windows} MB. Windows 10 eller nyere, 64-bit.
                   Windows viser en SmartScreen-advarsel første gang. Klikk «Mer info» og
                   deretter «Kjør likevel». Står det etterpå «Installation has failed»,{' '}
                   <a href={`#${WINDOWS_INSTALLASJON_ID}`} className={styles.inlineLink}>se hva du gjør</a>.
@@ -252,6 +258,8 @@ export default function Mini5planner() {
               </a>
             </div>
             <p className={styles.heroSubnote}>
+              Versjon {M5P_VERSION} fra {formatDate(M5P_RELEASE_DATE, 'nb')}.{' '}
+              <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer">Endringslogg</a>.
               Gratis å laste ned og bruke. Filene ligger også på{' '}
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('GitHub', { sprak: 'nb' })}>GitHub</a>.
             </p>

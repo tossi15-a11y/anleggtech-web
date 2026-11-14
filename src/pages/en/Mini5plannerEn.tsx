@@ -8,6 +8,7 @@ import LangSwitch from '../../components/LangSwitch'
 import { Arrow, Check } from '../../components/Icons'
 import {
   BUY_PRO_URL,
+  CHANGELOG_URL,
   DOWNLOAD_MAC_URL,
   DOWNLOAD_WINDOWS_URL,
   DOWNLOAD_WINDOWS_ZIP_URL,
@@ -20,7 +21,11 @@ import {
   GUIDE_SKIPPED_PHOTOS_PATH,
   GUIDE_TERRAIN_FOLLOW_PATH,
   LANDING_ALTERNATES,
+  M5P_RELEASE_DATE,
+  M5P_SIZE_MB,
+  M5P_VERSION,
   RELEASES_URL,
+  formatDate,
 } from '../../lib/mini5planner'
 import styles from '../Programvare.module.css'
 import own from './Mini5plannerEn.module.css'
@@ -106,7 +111,9 @@ const jsonLd = {
       '@type': 'SoftwareApplication',
       name: 'Mini5Planner',
       applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'macOS, Windows',
+      operatingSystem: 'macOS 11 or later, Windows 10 or later (64-bit)',
+      softwareVersion: M5P_VERSION,
+      releaseNotes: CHANGELOG_URL,
       inLanguage: 'en',
       url: `${BASE_URL}${EN_PATH}`,
       downloadUrl: RELEASES_URL,
@@ -368,7 +375,7 @@ export default function Mini5plannerEn() {
                   Download free for Mac
                   <Arrow />
                 </a>
-                <p className={styles.downloadNote}>Apple-notarized DMG.</p>
+                <p className={styles.downloadNote}>Apple-notarized DMG, {M5P_SIZE_MB.mac} MB. macOS 11 or later, Apple silicon or Intel.</p>
               </div>
               <div className={styles.downloadOption}>
                 <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => track('Nedlasting', { plattform: 'windows' })}>
@@ -376,8 +383,9 @@ export default function Mini5plannerEn() {
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>
-                  Windows shows a SmartScreen warning the first time. Click “More info”
-                  and then “Run anyway”. If it then says “Installation has failed”,{' '}
+                  Installer, {M5P_SIZE_MB.windows} MB. Windows 10 or later, 64-bit. Windows
+                  shows a SmartScreen warning the first time. Click “More info” and then
+                  “Run anyway”. If it then says “Installation has failed”,{' '}
                   <a href={`#${WINDOWS_INSTALL_ID}`} className={styles.inlineLink}>here is what to do</a>.
                 </p>
               </div>
@@ -386,6 +394,8 @@ export default function Mini5plannerEn() {
               </a>
             </div>
             <p className={styles.heroSubnote}>
+              Version {M5P_VERSION}, released {formatDate(M5P_RELEASE_DATE, 'en')}.{' '}
+              <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer">Release notes</a>.
               Free to download and use. The installers are also on{' '}
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('GitHub', { sprak: 'en' })}>GitHub</a>.
             </p>
