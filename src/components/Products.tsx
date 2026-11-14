@@ -126,7 +126,7 @@ export default function Products() {
           <h2 className="section-heading">Løsninger vi har bygget for bransjen</h2>
           <p className="section-subtext">
             Vi utvikler ikke bare for andre — vi har selv bygget digitale produkter
-            som er i daglig bruk i anleggsbransjen.
+            for anleggs- og byggebransjen.
           </p>
         </div>
 

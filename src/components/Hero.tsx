@@ -57,8 +57,8 @@ export default function Hero() {
         <div className={styles.hudDim}>Helix · Notert · Mini5 · SiteView · Aktsom</div>
       </div>
       <div className={`${styles.hudCorner} ${styles.hudBR}`} aria-hidden="true">
-        <div><span className={styles.hudKey}>UPTIME</span> <span className={styles.hudVal}>99.97%</span></div>
-        <div className={styles.hudDim}>prosessering &lt; 8 ms · 60.18° N · 5.47° E</div>
+        <div><span className={styles.hudKey}>BASE</span> <span className={styles.hudVal}>BJØRNAFJORDEN</span></div>
+        <div className={styles.hudDim}>60.18° N · 5.47° E</div>
       </div>
 
       {/* Holografisk side-panel (skjules på mobil for plassens skyld) */}
@@ -69,7 +69,7 @@ export default function Hero() {
         </div>
         <div className={styles.holoRow}><span className={styles.holoKey}>notert</span><span className={styles.holoVal}>live</span></div>
         <div className={styles.holoRow}><span className={styles.holoKey}>mini5p</span><span className={styles.holoVal}>gratis</span></div>
-        <div className={styles.holoRow}><span className={styles.holoKey}>helix</span><span className={styles.holoVal}>14 cron</span></div>
+        <div className={styles.holoRow}><span className={styles.holoKey}>helix</span><span className={styles.holoVal}>intern</span></div>
         <div className={styles.holoRow}><span className={styles.holoKey}>siteview</span><span className={styles.holoVal}>2.0 beta</span></div>
         <div className={styles.holoRow}><span className={styles.holoKey}>aktsom</span><span className={styles.holoVal}>v1.0</span></div>
         <div className={styles.holoBar} />
@@ -113,18 +113,18 @@ export default function Hero() {
 
         <div className={styles.stats}>
           <div className={styles.stat}>
-            <span className={styles.statNum}>24/7</span>
-            <span className={styles.statLabel}>AI tilgjengelig</span>
+            <span className={styles.statNum}>Gratis</span>
+            <span className={styles.statLabel}>Mini5Planner for Mac og Windows</span>
           </div>
           <div className={styles.statDivider} aria-hidden="true" />
           <div className={styles.stat}>
-            <span className={styles.statNum}>100%</span>
-            <span className={styles.statLabel}>Skreddersydd din bedrift</span>
+            <span className={styles.statNum}>7</span>
+            <span className={styles.statLabel}>DJI-droner i Mini5Planner</span>
           </div>
           <div className={styles.statDivider} aria-hidden="true" />
           <div className={styles.stat}>
-            <span className={styles.statNum}>6</span>
-            <span className={styles.statLabel}>Egne produkter for bransjen</span>
+            <span className={styles.statNum}>90 dager</span>
+            <span className={styles.statLabel}>gratis pilot på Notert</span>
           </div>
         </div>
       </div>
