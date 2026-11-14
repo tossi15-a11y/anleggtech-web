@@ -5,6 +5,8 @@ import Footer from '../components/Footer'
 import Pricing, { type PricingTier } from '../components/Pricing'
 import styles from './Programvare.module.css'
 
+const PILOT_URL = 'https://notert.anleggtech.no/pilot'
+
 const audiences = [
   {
     title: 'Anleggsledere',
@@ -83,7 +85,7 @@ const notertTiers: PricingTier[] = [
     badge: 'Pilotprogram',
     cta: {
       label: 'Søk om pilot',
-      href: 'https://notert.anleggtech.no/pilot',
+      href: PILOT_URL,
     },
   },
   {
@@ -143,7 +145,7 @@ export default function NotertPage() {
           publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: 'https://www.anleggtech.no' },
         }}
       />
-      <Navbar />
+      <Navbar cta={{ label: 'Søk om pilot', href: PILOT_URL }} />
       <main className={styles.main}>
         <section className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
@@ -167,7 +169,7 @@ export default function NotertPage() {
             </p>
             <div className={styles.heroCtas}>
               <a
-                href="https://notert.anleggtech.no/pilot"
+                href={PILOT_URL}
                 className={styles.ctaPrimary}
                 target="_blank"
                 rel="noopener noreferrer"

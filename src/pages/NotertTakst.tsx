@@ -5,6 +5,8 @@ import Footer from '../components/Footer'
 import Pricing, { type PricingTier } from '../components/Pricing'
 import styles from './Programvare.module.css'
 
+const BETA_MAILTO = 'mailto:torstein@anleggtech.no?subject=Notert%20Takst%20Beta%20%E2%80%94%20s%C3%B8knad'
+
 const audiences = [
   {
     title: 'Takstmenn (boligsalg)',
@@ -83,7 +85,7 @@ const takstTiers: PricingTier[] = [
     badge: 'Lukket beta',
     cta: {
       label: 'Søk om betatilgang',
-      href: 'mailto:torstein@anleggtech.no?subject=Notert%20Takst%20Beta%20%E2%80%94%20s%C3%B8knad',
+      href: BETA_MAILTO,
     },
   },
   {
@@ -141,7 +143,7 @@ export default function NotertTakstPage() {
           publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: 'https://www.anleggtech.no' },
         }}
       />
-      <Navbar />
+      <Navbar cta={{ label: 'Søk om betatilgang', href: BETA_MAILTO }} />
       <main className={styles.main}>
         <section className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>

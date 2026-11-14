@@ -204,10 +204,10 @@ export default function Mini5planner() {
         jsonLd={jsonLd}
         alternates={LANDING_ALTERNATES}
       />
-      <Navbar />
+      <Navbar cta={{ label: 'Last ned', href: '#last-ned' }} />
       <main className={styles.main}>
 
-        <section className={styles.hero}>
+        <section id="last-ned" className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
             <div className={`${styles.backRow} ${styles.backRowSplit}`}>
               <Link to="/programvare" className={styles.backLink}>

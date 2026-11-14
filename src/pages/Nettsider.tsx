@@ -137,7 +137,7 @@ export default function Nettsider() {
         path="/nettsider"
         jsonLd={jsonLd}
       />
-      <Navbar />
+      <Navbar cta={{ label: 'Få en gratis demo', href: MAILTO }} />
       <main className={styles.main}>
 
         <section className={`${styles.hero} ${local.heroWithBg}`}>

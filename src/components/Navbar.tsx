@@ -30,7 +30,18 @@ const NAV = {
   },
 }
 
-export default function Navbar({ lang = 'nb', basePath }: { lang?: 'nb' | 'en'; basePath?: string }) {
+// Produktsidene gir sin egen hovedknapp: et anker på siden (#…) eller en lenke ut (https:, mailto:)
+export type NavbarCta = { label: string; href: string }
+
+export default function Navbar({
+  lang = 'nb',
+  basePath,
+  cta,
+}: {
+  lang?: 'nb' | 'en'
+  basePath?: string
+  cta?: NavbarCta
+}) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
@@ -76,6 +87,12 @@ export default function Navbar({ lang = 'nb', basePath }: { lang?: 'nb' | 'en'; 
     }
   }
 
+  const scrollOnPage = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    setMenuOpen(false)
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
     setMenuOpen(false)
@@ -116,13 +133,30 @@ export default function Navbar({ lang = 'nb', basePath }: { lang?: 'nb' | 'en'; 
               </li>
             ))}
             <li>
-              <a
-                href={hrefFor(nav.cta.href)}
-                className={styles.ctaBtn}
-                onClick={(e) => scrollTo(e, nav.cta.href)}
-              >
-                {nav.cta.label}
-              </a>
+              {cta ? (
+                cta.href.startsWith('#') ? (
+                  <a href={cta.href} className={styles.ctaBtn} onClick={(e) => scrollOnPage(e, cta.href)}>
+                    {cta.label}
+                  </a>
+                ) : (
+                  <a
+                    href={cta.href}
+                    className={styles.ctaBtn}
+                    onClick={() => setMenuOpen(false)}
+                    {...(cta.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    {cta.label}
+                  </a>
+                )
+              ) : (
+                <a
+                  href={hrefFor(nav.cta.href)}
+                  className={styles.ctaBtn}
+                  onClick={(e) => scrollTo(e, nav.cta.href)}
+                >
+                  {nav.cta.label}
+                </a>
+              )}
             </li>
           </ul>
 
