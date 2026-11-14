@@ -283,7 +283,7 @@ export default function Programvare() {
               </h2>
               <p className={styles.productLead}>
                 Native Mac- og Windows-app som lager KMZ-flyveruter for 7 DJI-modeller.
-                Tegn område på kart, velg anleggsbransje-preset (Tomt / Byggegrop /
+                Tegn område på kart, velg en mal for anleggsoppdrag (Tomt / Byggegrop /
                 Grustak / Fasade / Veitrasé), eksporter rett til DJI RC 2. Appen er
                 gratis og Apple-notarisert. Pro med terrengfølging og batterideling er
                 et engangskjøp.

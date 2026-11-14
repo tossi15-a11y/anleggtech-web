@@ -57,7 +57,7 @@ const jsonLd = {
 
 const audiences = [
   {
-    title: 'Tomte-oppmålere',
+    title: 'Oppmålere',
     description:
       'Planlegg flygingen over tomta. Bildene kan bearbeides til punktsky for masseberegning.',
   },
@@ -67,7 +67,7 @@ const audiences = [
       'Dokumenter byggegroper, fyllinger og masseuttak før, under og etter. Dronen flyr ruta selv, og du følger med fra bakken.',
   },
   {
-    title: 'Drone-piloter',
+    title: 'Dronepiloter',
     description:
       'Slipp fiklingen med DJI Fly Waypoint-modus. Tegn et område, juster overlapp, eksporter KMZ til DJI RC 2 — ferdig.',
   },
@@ -455,7 +455,7 @@ export default function Mini5planner() {
                   <span className={styles.proAmount}>199 kr</span> – engangskjøp, mva inkludert
                 </p>
                 <p className={styles.proPriceSmall}>Andre valutaer: €19 / $19 / £17</p>
-                <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => track('Kjøp Pro')}>
+                <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Kjøp Pro')}>
                   Kjøp Pro
                   <Arrow />
                 </a>

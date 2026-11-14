@@ -2,6 +2,7 @@ export const RELEASES_URL = 'https://github.com/tossi15-a11y/mini5planner-releas
 export const DOWNLOAD_MAC_URL = '/api/mini5planner-last-ned?plattform=mac'
 export const DOWNLOAD_WINDOWS_URL = '/api/mini5planner-last-ned?plattform=windows'
 export const DOWNLOAD_WINDOWS_ZIP_URL = '/api/mini5planner-last-ned?plattform=windows-zip'
+// Hver GET lager en Stripe-økt. Lenken skal alltid ha rel="nofollow", så roboter ikke følger den.
 export const BUY_PRO_URL = 'https://mini5planner-lisens.vercel.app/api/kjop'
 export const CHANGELOG_URL = 'https://github.com/tossi15-a11y/mini5planner-releases/releases'
 

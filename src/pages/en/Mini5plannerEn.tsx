@@ -623,7 +623,7 @@ export default function Mini5plannerEn() {
                   <span className={styles.proAmount}>$19 / €19 / £17</span> – one-time purchase, tax included
                 </p>
                 <p className={styles.proPriceSmall}>In Norway: 199 NOK. Checkout picks the currency for your country.</p>
-                <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => track('Kjøp Pro')}>
+                <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Kjøp Pro')}>
                   Buy Pro
                   <Arrow />
                 </a>

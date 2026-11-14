@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Nedlasting og kontaktskjema er funksjoner, ikke sider
+Disallow: /api/
 
 Sitemap: https://www.anleggtech.no/sitemap.xml
