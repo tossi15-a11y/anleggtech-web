@@ -28,7 +28,7 @@ export default function Privacy() {
           <header className={styles.header}>
             <span className={styles.tag}>Juridisk</span>
             <h1 className={styles.title}>Personvernerklæring</h1>
-            <p className={styles.subtitle}>Sist oppdatert: november 2026</p>
+            <p className={styles.subtitle}>Sist oppdatert: 29. november 2026</p>
           </header>
 
           <div className={styles.content}>
@@ -110,7 +110,7 @@ export default function Privacy() {
                 </li>
                 <li>
                   <strong>Samtykke</strong> (artikkel 6 nr. 1 bokstav a) — dersom du har gitt
-                  samtykke til bruk av analysecookies via cookiesamtykkebannerert.
+                  samtykke til bruk av analysecookies via samtykkebanneret.
                 </li>
               </ul>
             </section>
@@ -232,7 +232,7 @@ export default function Privacy() {
               <h2>10. Endringer i personvernerklæringen</h2>
               <p>
                 Vi kan oppdatere denne personvernerklæringen dersom det skjer endringer i
-                how vi behandler personopplysninger, eller dersom lovgivningen endres.
+                hvordan vi behandler personopplysninger, eller dersom lovgivningen endres.
                 Vesentlige endringer vil bli varslet på nettstedet. Datoen øverst på denne
                 siden angir når erklæringen sist ble oppdatert.
               </p>
