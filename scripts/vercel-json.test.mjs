@@ -29,3 +29,14 @@ test('CSP-en som bare rapporterer, tillater fontene, Supabase og Vercel Analytic
 test('filer med hash i /assets bufres i ett år', () => {
   assert.equal(hodeFor('/assets/(.*)', 'Cache-Control'), 'public, max-age=31536000, immutable')
 })
+
+const vercel = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
+
+test('avsluttende skråstrek omdirigeres, så /mini5planner/ ikke er en kopi', () => {
+  assert.equal(vercel.trailingSlash, false)
+})
+
+test('vercel.app-adressen indekseres ikke', () => {
+  const regel = headers.find((h) => h.has?.some((c) => c.type === 'host' && c.value === 'anleggtech-web.vercel.app'))
+  assert.ok(regel?.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex'))
+})
