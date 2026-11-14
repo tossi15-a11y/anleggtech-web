@@ -10,6 +10,7 @@ const { outputText } = ts.transpileModule(source, {
 const { default: handler, nullstillCache } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 
 const FALLBACK = 'https://github.com/tossi15-a11y/mini5planner-releases/releases/latest'
+const MAC = 'https://github.com/tossi15-a11y/mini5planner-releases/releases/latest/download/Mini5Planner.dmg'
 const base = 'https://github.com/tossi15-a11y/mini5planner-releases/releases/download'
 
 function release(tag, prerelease = false) {
@@ -48,19 +49,33 @@ async function kall(t, plattform, fetchImpl) {
 
 const ok = async () => ({ ok: true, status: 200, json: async () => releases })
 
-test('mac går til Mini5Planner.dmg i siste ferdige release', async (t) => {
+test('mac går til den faste latest/download-adressen uten kall til GitHub-API-et', async (t) => {
   const { res, fetch, log } = await kall(t, 'mac', ok)
-  assert.equal(res.headers.location, `${base}/v1.3.2/Mini5Planner.dmg`)
-  assert.equal(fetch.mock.callCount(), 1)
-  assert.match(fetch.mock.calls[0].arguments[0], /api\.github\.com\/repos\/tossi15-a11y\/mini5planner-releases\/releases/)
+  assert.equal(res.headers.location, MAC)
+  assert.equal(fetch.mock.callCount(), 0)
   assert.equal(log.mock.callCount(), 1)
-  assert.equal(log.mock.calls[0].arguments[0], 'mini5planner-last-ned plattform=mac versjon=v1.3.2')
+  assert.equal(log.mock.calls[0].arguments[0], 'mini5planner-last-ned plattform=mac versjon=latest')
+})
+
+test('mac virker også når GitHub-API-et er nede', async (t) => {
+  const { res } = await kall(t, 'mac', async () => { throw new Error('nede') })
+  assert.equal(res.headers.location, MAC)
 })
 
 test('windows går til Setup.exe i siste ferdige release', async (t) => {
-  const { res, log } = await kall(t, 'windows', ok)
+  const { res, fetch, log } = await kall(t, 'windows', ok)
   assert.equal(res.headers.location, `${base}/v1.3.2/Mini5Planner-1.3.2.Setup.exe`)
+  assert.match(fetch.mock.calls[0].arguments[0], /api\.github\.com\/repos\/tossi15-a11y\/mini5planner-releases\/releases/)
+  assert.equal(fetch.mock.calls[0].arguments[1].headers.Authorization, undefined)
   assert.equal(log.mock.calls[0].arguments[0], 'mini5planner-last-ned plattform=windows versjon=v1.3.2')
+})
+
+test('GITHUB_TOKEN brukes når det er satt', async (t) => {
+  const gammel = process.env.GITHUB_TOKEN
+  process.env.GITHUB_TOKEN = 'lokal-test'
+  t.after(() => { if (gammel === undefined) delete process.env.GITHUB_TOKEN; else process.env.GITHUB_TOKEN = gammel })
+  const { fetch } = await kall(t, 'windows', ok)
+  assert.equal(fetch.mock.calls[0].arguments[1].headers.Authorization, 'Bearer lokal-test')
 })
 
 test('forhåndsutgaven hoppes over', async (t) => {
@@ -69,9 +84,9 @@ test('forhåndsutgaven hoppes over', async (t) => {
 })
 
 test('feil fra GitHub faller tilbake til releases/latest', async (t) => {
-  const { res, log } = await kall(t, 'mac', async () => ({ ok: false, status: 403, json: async () => ({}) }))
+  const { res, log } = await kall(t, 'windows', async () => ({ ok: false, status: 403, json: async () => ({}) }))
   assert.equal(res.headers.location, FALLBACK)
-  assert.equal(log.mock.calls[0].arguments[0], 'mini5planner-last-ned plattform=mac versjon=ukjent')
+  assert.equal(log.mock.calls[0].arguments[0], 'mini5planner-last-ned plattform=windows versjon=ukjent')
 })
 
 test('nettverksfeil faller tilbake til releases/latest', async (t) => {
@@ -80,7 +95,7 @@ test('nettverksfeil faller tilbake til releases/latest', async (t) => {
 })
 
 test('ingen ferdig release faller tilbake', async (t) => {
-  const { res } = await kall(t, 'mac', async () => ({ ok: true, status: 200, json: async () => [release('v1.4.0-beta.1', true)] }))
+  const { res } = await kall(t, 'windows', async () => ({ ok: true, status: 200, json: async () => [release('v1.4.0-beta.1', true)] }))
   assert.equal(res.headers.location, FALLBACK)
 })
 
@@ -97,7 +112,7 @@ test('GitHub-oppslaget gjenbrukes, men hvert kall logges', async (t) => {
   nullstillCache()
   const fetch = t.mock.method(globalThis, 'fetch', ok)
   const log = t.mock.method(console, 'log', () => {})
-  for (const plattform of ['mac', 'windows', 'mac']) await handler({ method: 'GET', query: { plattform } }, response())
+  for (const plattform of ['windows', 'mac', 'windows']) await handler({ method: 'GET', query: { plattform } }, response())
   assert.equal(fetch.mock.callCount(), 1)
   assert.equal(log.mock.callCount(), 3)
 })
