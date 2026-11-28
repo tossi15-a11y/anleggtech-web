@@ -12,6 +12,9 @@ import {
   SV_EN_PATH,
   SV_GUIDE_COMPARISON_PATH,
   SV_GUIDE_DOCUMENT_SITE_PATH,
+  SV_GUIDE_INSTA360_PATH,
+  SV_GUIDE_PHONE_PATH,
+  SV_GUIDES,
   SV_NB_PATH,
   SV_RELEASES_URL,
   SV_TRADEMARK,
@@ -31,10 +34,35 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   {
     q: 'Do I need a 360 camera?',
     a: 'No. From version 1.3.0 you can also use ordinary video from a phone. A 360 camera gives a tour where you can look in every direction at each stop. Phone video gives a tour of ordinary images you step through, without looking around. Notes, sharing and export work the same way for both.',
+    body: (
+      <p>
+        No. From version 1.3.0 you can also use ordinary video from a phone. A 360 camera
+        gives a tour where you can look in every direction at each stop. Phone video gives a
+        tour of ordinary images you step through, without looking around. Notes, sharing and
+        export work the same way for both. See{' '}
+        <Link to={SV_GUIDE_PHONE_PATH} className={shared.inline}>
+          how to make a tour from phone video
+        </Link>
+        .
+      </p>
+    ),
   },
   {
     q: 'Which 360 cameras work?',
-    a: 'SiteView360 reads the exported video file, not the camera. If the camera’s own app can export a stitched 360 video as MP4 in 2:1 (equirectangular), SiteView360 can use it. Raw .insv files from Insta360 cameras must be exported in Insta360 Studio first. Our own recordings are from an Insta360 camera, exported with Insta360 Studio.',
+    a: 'SiteView360 reads the exported video file, not the camera. If the camera’s own app can export a stitched 360 video as MP4 in 2:1 (equirectangular), SiteView360 can use it. Raw .insv files from Insta360 cameras must be exported in Insta360 Studio first. Our own recordings are from an Insta360 X4, exported with Insta360 Studio.',
+    body: (
+      <p>
+        SiteView360 reads the exported video file, not the camera. If the camera’s own app can
+        export a stitched 360 video as MP4 in 2:1 (equirectangular), SiteView360 can use it.
+        Raw .insv files from Insta360 cameras must be exported in Insta360 Studio first. Our
+        own recordings are from an Insta360 X4, exported with Insta360 Studio. The steps for
+        the X5 and X4 are in{' '}
+        <Link to={SV_GUIDE_INSTA360_PATH} className={shared.inline}>
+          How to turn Insta360 X5 or X4 video into a virtual tour
+        </Link>
+        .
+      </p>
+    ),
   },
   {
     q: 'Do I need GPS?',
@@ -71,6 +99,10 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
     a: 'No. Think about who is in the images before you share a tour. In our demo, faces were blurred before we published it.',
   },
   {
+    q: 'Can I try Pro before I buy?',
+    a: 'Yes. New users get 14 days of Pro free. The trial starts the first time you open SiteView360 (version 1.3.1 or later) without a license key, and needs no key, card or account. During the trial everything in Pro is open: unlimited tours and images, the before/after comparison, and your company name and logo. When it ends, the free edition’s limits apply again, and the tours you made stay on your computer.',
+  },
+  {
     q: 'Is Pro a subscription?',
     a: 'No. Pro is a one-time purchase: €89, $99, £79 or 990 NOK, tax included, with all 1.x updates. The license key comes by email and is checked on your computer, without going online.',
   },
@@ -88,7 +120,7 @@ const jsonLd = {
       name: 'SiteView360',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'macOS 13 or later, Windows 10 and 11 (64-bit)',
-      softwareVersion: '1.3.0',
+      softwareVersion: '1.3.1',
       inLanguage: 'en',
       url: `${BASE_URL}${SV_EN_PATH}`,
       downloadUrl: SV_RELEASES_URL,
@@ -204,9 +236,9 @@ const requirements = [
       'Windows 10 or 11, 64-bit. The installer is not code-signed yet, so Windows may show “Windows protected your PC”. Click “More info” and then “Run anyway”.',
   },
   {
-    title: '360 video',
+    title: 'Video',
     description:
-      'A stitched 360 video in MP4, 2:1 (equirectangular), exported from the camera’s own app, for example Insta360 Studio. Raw .insv files and ordinary flat video are not accepted.',
+      'From a 360 camera: a stitched 360 video in MP4, 2:1 (equirectangular), exported from the camera’s own app, for example Insta360 Studio. Raw .insv files are not accepted. From a phone: ordinary video (.mp4, .mov or .m4v), which gives a tour without look-around.',
   },
   {
     title: 'GPS track (optional)',
@@ -237,20 +269,7 @@ const proPoints = [
   'All 1.x updates',
 ]
 
-const guides = [
-  {
-    path: SV_GUIDE_DOCUMENT_SITE_PATH,
-    title: 'How to document a construction site with a 360 camera',
-    description:
-      'Step by step: plan the walk, record, export a stitched 2:1 MP4 and a GPX track from the camera’s app, import, add notes and share.',
-  },
-  {
-    path: SV_GUIDE_COMPARISON_PATH,
-    title: 'Street View-style site documentation tools compared (November 2026)',
-    description:
-      'SiteView360, OpenSpace, Matterport, Kuula, CloudPano, HoloBuilder and Cupix side by side, from each maker’s own pages.',
-  },
-]
+const guides = [SV_GUIDES.insta360, SV_GUIDES.phone, SV_GUIDES.documentSite, SV_GUIDES.openspaceAlt, SV_GUIDES.comparison]
 
 const SCREENSHOTS = [
   {
@@ -382,9 +401,10 @@ export default function Siteview360En() {
             </div>
             <p className={styles.heroSubnote}>
               Both buttons open the latest release on{' '}
-              <a href={SV_RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>. The
-              free edition makes one tour with up to 60 images. <a href="#pro">Pro</a> is a
-              one-time purchase.
+              <a href={SV_RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>. New
+              users get 14 days of <a href="#pro">Pro</a> free, with no key or account. After
+              that, the free edition makes one tour with up to 60 images, and Pro is a one-time
+              purchase.
             </p>
           </div>
         </section>
@@ -549,10 +569,12 @@ export default function Siteview360En() {
           <div className={`container ${styles.productInner}`}>
             <div className={styles.productHeader}>
               <span className={styles.productLabel}>Free and Pro</span>
-              <h2 className={styles.productHeading}>Start free. Pay once if you need more.</h2>
+              <h2 className={styles.productHeading}>Try Pro for 14 days. Pay once if you need it.</h2>
               <p className={styles.productLead}>
-                The free edition has every feature except the Pro ones, so you can try the
-                whole workflow on a real site before you buy.
+                New users get 14 days of Pro free. The trial starts the first time you open
+                SiteView360, with no key, card or account. When it ends, the free edition’s
+                limits apply again, and the tours you made stay on your computer. The free
+                edition has every feature except the Pro ones.
               </p>
             </div>
 
@@ -583,6 +605,7 @@ export default function Siteview360En() {
                   <span className={styles.proAmount}>€89 / $99 / £79</span> – one-time purchase, tax included
                 </p>
                 <p className={styles.proPriceSmall}>In Norway: 990 NOK. Checkout picks the currency for your country.</p>
+                <p className={styles.proPriceSmall}>Try it first: the 14-day Pro trial starts the first time you open the app.</p>
                 <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => track('SiteView360 kjøp Pro')}>
                   Buy Pro
                   <Arrow />
@@ -602,7 +625,7 @@ export default function Siteview360En() {
               <span className={styles.productLabel}>System requirements</span>
               <h2 className={styles.productHeading}>What you need</h2>
               <p className={styles.productLead}>
-                SiteView360 1.3.0, released November 2026. It works from the exported 360
+                SiteView360 1.3.1, released November 2026. It works from the exported 360
                 video from a 360 camera, or from ordinary video from a phone.
               </p>
             </div>
@@ -623,8 +646,8 @@ export default function Siteview360En() {
               <span className={styles.productLabel}>Guides</span>
               <h2 className={styles.productHeading}>360 site documentation</h2>
               <p className={styles.productLead}>
-                How we record and share a site walk, and how SiteView360 compares with the
-                cloud tools.
+                How we record and share a site walk with an Insta360 camera or a phone, and
+                how SiteView360 compares with OpenSpace, HoloBuilder and other cloud tools.
               </p>
             </div>
             <div className={styles.audienceGrid}>

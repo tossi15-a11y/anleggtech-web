@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import GuideLayout from './GuideLayout'
 import Ext from './ExternalLink'
-import { SV_EN_PATH, SV_GUIDE_COMPARISON_PATH, SV_GUIDE_DOCUMENT_SITE_PATH } from '../../lib/siteview360'
+import { SV_EN_PATH, SV_GUIDE_DOCUMENT_SITE_PATH, SV_GUIDE_INSTA360_PATH, SV_GUIDE_PHONE_PATH, svRelated } from '../../lib/siteview360'
 import styles from './Guide.module.css'
 
 const INSTA360_GPS = 'https://onlinemanual.insta360.com/onex2/en-us/operating_tutorials/clips/gps'
@@ -14,9 +14,7 @@ export default function GuideDocumentSite360() {
       title="How to document a construction site with a 360 camera"
       description="Step by step: plan the walk, record with a 360 camera, export a stitched 2:1 MP4 and a GPX track from the camera’s app, import into SiteView360, add notes and share."
       datePublished="2026-11-24"
-      related={[
-        { path: SV_GUIDE_COMPARISON_PATH, title: 'Street View-style site documentation tools compared (November 2026)' },
-      ]}
+      related={svRelated('insta360', 'phone', 'openspaceAlt', 'comparison')}
       lead={
         <>
           <p>
@@ -37,9 +35,11 @@ export default function GuideDocumentSite360() {
       <ul>
         <li>
           A 360 camera whose app can export a stitched 360 video. We use an Insta360 camera
-          and Insta360 Studio. From version 1.3.0 SiteView360 also takes ordinary video
-          from a phone, but then you cannot look around at each stop, so this guide uses a
-          360 camera.
+          and Insta360 Studio; the steps for the X5 and X4 are in{' '}
+          <Link to={SV_GUIDE_INSTA360_PATH}>a separate guide</Link>. From version 1.3.0
+          SiteView360 also takes ordinary video from a phone, but then you cannot look around
+          at each stop, so this guide uses a 360 camera. For phone video, see{' '}
+          <Link to={SV_GUIDE_PHONE_PATH}>how to make a tour from phone video</Link>.
         </li>
         <li>
           The camera’s phone app, if you control the camera from your phone. With an
@@ -47,8 +47,8 @@ export default function GuideDocumentSite360() {
         </li>
         <li>
           A Mac with macOS 13 or later, or a 64-bit Windows 10 or 11 PC, with{' '}
-          <Link to={SV_EN_PATH}>SiteView360</Link>. The free edition makes one tour with up to
-          60 images.
+          <Link to={SV_EN_PATH}>SiteView360</Link>. New users get 14 days of Pro free. After
+          that, the free edition makes one tour with up to 60 images.
         </li>
         <li>Optional: a GPS track of the walk as a GPX file.</li>
       </ul>
@@ -62,7 +62,7 @@ export default function GuideDocumentSite360() {
       <p>
         Think about the length. SiteView360 takes out one image every 5 seconds unless you
         choose otherwise, so the free edition’s 60 images are about five minutes of walking.
-        Pro has no limit.
+        Pro, and the 14-day Pro trial, have no limit.
       </p>
       <p>
         If you will come back to show progress or compare before and after, start in the
@@ -81,7 +81,10 @@ export default function GuideDocumentSite360() {
       <ul>
         <li>
           Hold the camera above head height, for example on a pole. It then sees over cars
-          and fences, and you take up less of the image.
+          and fences, and you take up less of the image. SiteView360 covers the area
+          straight below the camera with a round patch, which hides the pole and the person
+          holding it when the camera is above your head. The patch only covers what is right
+          below the camera, so it hides little if you hold the camera in front of you.
         </li>
         <li>
           Walk at a steady pace. At about one metre per second, 5 seconds between images
@@ -171,7 +174,9 @@ export default function GuideDocumentSite360() {
       <p>
         Open the tour and drag to look around. Click the arrow in the image to go to the next
         or previous place. The view keeps pointing the same way from one image to the next,
-        so you can follow a wall or a ditch along the route. The timeline at the bottom jumps
+        so you can follow a wall or a ditch along the route. With a GPS track, nearby
+        images in other directions get their own arrows, and a double-click in the image
+        goes to the image nearest the direction you clicked. The timeline at the bottom jumps
         to any point in the walk, and with a GPS track the minimap shows the route and where
         you are.
       </p>
@@ -220,8 +225,8 @@ export default function GuideDocumentSite360() {
       <p>
         On the next visit, record a new tour and add it to the same project, so one project
         holds the site before, during and after the work. The free edition has room for one
-        tour; Pro has no limit and shows two tours side by side for a before/after
-        comparison. The map page shows all your projects.
+        tour; Pro (and the 14-day trial) has no limit and shows two tours side by side for a
+        before/after comparison. The map page shows all your projects.
       </p>
 
       <h2>Good to know</h2>

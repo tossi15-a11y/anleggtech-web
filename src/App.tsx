@@ -29,6 +29,9 @@ import GuideBatterySplit from './pages/en/GuideBatterySplit'
 import Siteview360En from './pages/en/Siteview360En'
 import GuideDocumentSite360 from './pages/en/GuideDocumentSite360'
 import GuideSiteDocumentationComparison from './pages/en/GuideSiteDocumentationComparison'
+import GuideInsta360Tour from './pages/en/GuideInsta360Tour'
+import GuideOpenSpaceAlternative from './pages/en/GuideOpenSpaceAlternative'
+import GuidePhoneVideoTour from './pages/en/GuidePhoneVideoTour'
 import {
   EN_PATH,
   GUIDE_AIR_3S_PATH,
@@ -39,7 +42,14 @@ import {
   GUIDE_SKIPPED_PHOTOS_PATH,
   GUIDE_TERRAIN_FOLLOW_PATH,
 } from './lib/mini5planner'
-import { SV_EN_PATH, SV_GUIDE_COMPARISON_PATH, SV_GUIDE_DOCUMENT_SITE_PATH } from './lib/siteview360'
+import {
+  SV_EN_PATH,
+  SV_GUIDE_COMPARISON_PATH,
+  SV_GUIDE_DOCUMENT_SITE_PATH,
+  SV_GUIDE_INSTA360_PATH,
+  SV_GUIDE_OPENSPACE_ALT_PATH,
+  SV_GUIDE_PHONE_PATH,
+} from './lib/siteview360'
 
 function Home() {
   return (
@@ -103,6 +113,9 @@ export function AppRoutes() {
         <Route path={SV_EN_PATH} element={<Siteview360En />} />
         <Route path={SV_GUIDE_DOCUMENT_SITE_PATH} element={<GuideDocumentSite360 />} />
         <Route path={SV_GUIDE_COMPARISON_PATH} element={<GuideSiteDocumentationComparison />} />
+        <Route path={SV_GUIDE_INSTA360_PATH} element={<GuideInsta360Tour />} />
+        <Route path={SV_GUIDE_OPENSPACE_ALT_PATH} element={<GuideOpenSpaceAlternative />} />
+        <Route path={SV_GUIDE_PHONE_PATH} element={<GuidePhoneVideoTour />} />
         <Route path={`${SV_EN_PATH}/guides`} element={<Navigate to={`${SV_EN_PATH}#guides`} replace />} />
         <Route path="/en" element={<Navigate to={EN_PATH} replace />} />
       </Routes>

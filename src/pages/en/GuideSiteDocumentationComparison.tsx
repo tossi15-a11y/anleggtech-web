@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import GuideLayout from './GuideLayout'
 import Ext from './ExternalLink'
-import { SV_EN_PATH, SV_GUIDE_COMPARISON_PATH, SV_GUIDE_DOCUMENT_SITE_PATH } from '../../lib/siteview360'
+import { SV_EN_PATH, SV_GUIDE_COMPARISON_PATH, SV_GUIDE_DOCUMENT_SITE_PATH, SV_GUIDE_OPENSPACE_ALT_PATH, svRelated } from '../../lib/siteview360'
 import styles from './Guide.module.css'
 
 type Source = { label: string; url: string; quote?: string }
@@ -24,7 +24,7 @@ const READ = '24 November 2026'
 const tools: Tool[] = [
   {
     name: 'SiteView360',
-    price: 'Free edition: one tour, up to 60 images. Pro €89 / $99 / £79 one-time, tax included',
+    price: 'Free edition: one tour, up to 60 images. 14-day Pro trial for new users. Pro €89 / $99 / £79 one-time, tax included',
     runs: 'Desktop app for Mac and Windows. Data stays on your computer',
     capture: 'Stitched 360 video (MP4, 2:1) exported from the 360 camera’s app, or ordinary video from a phone (no look-around)',
     placement: 'On a map from a GPS track (GPX). No floor plans',
@@ -219,7 +219,7 @@ export default function GuideSiteDocumentationComparison() {
       title="Street View-style site documentation tools compared (November 2026)"
       description="SiteView360, OpenSpace, Matterport, Kuula, CloudPano, HoloBuilder (FARO Sphere XG) and Cupix: price, how they run, capture, floor plans, BIM, offline use and accounts."
       datePublished="2026-11-24"
-      related={[{ path: SV_GUIDE_DOCUMENT_SITE_PATH, title: 'How to document a construction site with a 360 camera' }]}
+      related={svRelated('openspaceAlt', 'documentSite', 'insta360', 'phone')}
       lead={
         <>
           <p>
@@ -288,6 +288,11 @@ export default function GuideSiteDocumentationComparison() {
         without an internet connection. It suits a contractor who wants a record of a site to
         keep, send to a client or attach to a claim, and who does not need a
         platform for the whole project team.
+      </p>
+      <p>
+        If you are weighing OpenSpace or HoloBuilder against something smaller, we read
+        their pricing and trial pages again on 28 November 2026 for{' '}
+        <Link to={SV_GUIDE_OPENSPACE_ALT_PATH}>OpenSpace and HoloBuilder alternatives for small contractors</Link>.
       </p>
 
       <h2>Who each tool suits</h2>

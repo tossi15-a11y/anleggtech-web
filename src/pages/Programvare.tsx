@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar'
 import Seo from '../components/Seo'
 import Footer from '../components/Footer'
 import Pricing, { type PricingTier } from '../components/Pricing'
-import { SV_ALTERNATES, SV_DEMO_URL, SV_EN_PATH } from '../lib/siteview360'
+import { SV_ALTERNATES, SV_DEMO_URL, SV_EN_PATH, SV_GUIDES } from '../lib/siteview360'
 import styles from './Programvare.module.css'
 
 const siteviewTiers: PricingTier[] = [
@@ -11,11 +11,12 @@ const siteviewTiers: PricingTier[] = [
     name: 'Gratis',
     price: '0',
     unit: 'kr',
-    description: 'Prøv hele arbeidsflyten på et ekte prosjekt før du bestemmer deg.',
+    description: 'Prøv hele arbeidsflyten på et ekte prosjekt før du bestemmer deg. De første 14 dagene har du Pro gratis.',
     features: [
-      'Én tur med inntil 60 bilder',
+      'De første 14 dagene: alt i Pro, uten nøkkel eller konto',
+      'Deretter én tur med inntil 60 bilder',
       'Kart, merknader og PDF-rapport',
-      'Deling med lenke og eksport til HTML',
+      'Deling med QR-kode på samme nett og eksport til HTML',
       'Merket «Made with SiteView360»',
       'Alt lagres på din egen maskin',
     ],
@@ -66,7 +67,7 @@ const audiences = [
   {
     title: 'Utbyggere og prosjektledere',
     description:
-      'Hold byggherre og kunder oppdatert uten at de må reise til byggeplassen. Send navigerbar 360°-lenke i stedet.',
+      'Hold byggherre og kunder oppdatert uten at de må reise til byggeplassen. Vis dem turen i nettleseren i stedet.',
   },
 ]
 
@@ -75,7 +76,7 @@ const useCases = [
     title: 'Før-dokumentasjon',
     tagline: 'Beviset på hvordan det var',
     description:
-      'Spill inn 360° gjennom hele området før prosjektstart. Du får en navigerbar Street View-opplevelse som viser nøyaktig hvordan det så ut — uangripelig dokumentasjon ved tvister, reklamasjoner eller forsikringssaker.',
+      'Spill inn 360° gjennom hele området før prosjektstart. Du får en navigerbar Street View-opplevelse som viser hvordan det så ut den dagen — dokumentasjon du kan vise til ved tvister, reklamasjoner eller forsikringssaker.',
     points: [
       'Tilstandsdokumentasjon før graving, sprengning eller riving',
       'Beskytter mot uberettigede krav fra naboer eller byggherre',
@@ -86,7 +87,7 @@ const useCases = [
     title: 'Progresjonsrapportering til kunde',
     tagline: 'Kunden slipper å reise ut',
     description:
-      'Har du kunder med lang reisevei? Send dem en lenke og la dem gå rundt på byggeplassen virtuelt. Spill inn ny runde hver uke eller måned — kunden ser progresjonen uten å bruke en hel arbeidsdag på reise.',
+      'Har du kunder med lang reisevei? La dem gå rundt på byggeplassen i nettleseren i stedet. Spill inn ny runde hver uke eller måned — kunden ser progresjonen uten å bruke en hel arbeidsdag på reise.',
     points: [
       'Periodisk dokumentasjon viser fremdrift over tid',
       'Reduserer behovet for fysiske byggeplassmøter',
@@ -97,7 +98,7 @@ const useCases = [
     title: 'Sluttdokumentasjon',
     tagline: 'Et komplett arkiv av hele prosjektet',
     description:
-      'Når prosjektet er ferdig har du en fullstendig visuell tidslinje fra start til slutt. Lever en delbar lenke til byggherre eller bruk det selv som referanse i salgsmøter med neste kunde.',
+      'Når prosjektet er ferdig har du en fullstendig visuell tidslinje fra start til slutt. Lever turen til byggherre som HTML-mappe eller PDF-rapport, eller bruk den selv som referanse i salgsmøter med neste kunde.',
     points: [
       'Profesjonell sluttleveranse som skiller deg fra konkurrentene',
       'Markedsføringsmateriale: vis fram tidligere prosjekter',
@@ -169,6 +170,15 @@ export default function Programvare() {
                 Demoturen er eksportert fra SiteView360: 13 bilder fra en kort runde i en hage,
                 med kart. Den åpnes i en ny fane, og brukerflaten er på engelsk.
               </p>
+              <p className={styles.heroSubnote}>
+                Veiledninger (på engelsk):{' '}
+                {[SV_GUIDES.insta360, SV_GUIDES.phone, SV_GUIDES.openspaceAlt].map((g, i) => (
+                  <span key={g.path}>
+                    {i > 0 && ' · '}
+                    <Link to={g.path} hrefLang="en" lang="en">{g.title}</Link>
+                  </span>
+                ))}
+              </p>
             </div>
 
             <div className={styles.useCases}>
@@ -214,21 +224,21 @@ export default function Programvare() {
                   <span className={styles.howStep}>1</span>
                   <div>
                     <strong>Film med 360-kamera eller telefonen</strong>
-                    <p>Gå gjennom prosjektet mens du filmer. Med 360-kamera kan du se deg rundt i hvert bilde etterpå, med telefon får du vanlige bilder langs ruten. Tar typisk 5–15 minutter for et helt anleggsområde.</p>
+                    <p>Gå gjennom prosjektet mens du filmer. Med 360-kamera kan du se deg rundt i hvert bilde etterpå, med telefon får du vanlige bilder langs ruten. Med et GPS-spor (GPX) havner bildene på kartet.</p>
                   </div>
                 </li>
                 <li>
                   <span className={styles.howStep}>2</span>
                   <div>
                     <strong>Last inn i SiteView360</strong>
-                    <p>Programvaren behandler videoen og bygger en navigerbar Street View-lignende opplevelse av området.</p>
+                    <p>Programmet tar ut ett bilde med jevne mellomrom (standard hvert 5. sekund) og bygger en tur du kan klikke deg gjennom. Alt skjer på din egen maskin, og ingenting lastes opp.</p>
                   </div>
                 </li>
                 <li>
                   <span className={styles.howStep}>3</span>
                   <div>
                     <strong>Del med kunden</strong>
-                    <p>Send en lenke. Kunden navigerer rundt på prosjektet i nettleseren — uansett hvor i landet de er.</p>
+                    <p>Vis turen med QR-kode på telefoner som er på samme nett som maskinen, eksporter den som en HTML-mappe du kan legge på eget nettsted og sende lenke til, eller lag en PDF-rapport. Turen åpnes i nettleseren, uten app og konto.</p>
                   </div>
                 </li>
               </ol>
@@ -239,9 +249,9 @@ export default function Programvare() {
 
         <Pricing
           heading="Priser for SiteView360"
-          lead="Start gratis. Kjøp Pro én gang når du trenger mer — programmet kjører på Mac og Windows."
+          lead="Nye brukere får prøve Pro gratis i 14 dager. Etterpå kan du fortsette gratis eller kjøpe Pro én gang. Programmet kjører på Mac og Windows."
           tiers={siteviewTiers}
-          footnote="Pro betales én gang. Prisen er inkludert mva. Ingen abonnement og ingen oppsigelsestid."
+          footnote="Prøven starter første gang du åpner programmet (versjon 1.3.1 eller nyere) og krever verken nøkkel, kort eller konto. Når den er over, gjelder gratisgrensene igjen, og turene du har laget, blir liggende på maskinen. Pro betales én gang. Prisen er inkludert mva. Ingen abonnement og ingen oppsigelsestid."
           accentColor="#22d3ee"
         />
 

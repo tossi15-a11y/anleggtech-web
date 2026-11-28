@@ -52,7 +52,7 @@ const PRODUCTS: Record<GuideProduct, ProductInfo> = {
     path: SV_EN_PATH,
     ctaTitle: 'Turn your next site walk into a tour with SiteView360',
     ctaText:
-      'For Mac and Windows. Import the 360 video from your camera and click through the site image by image. Everything stays on your computer. The free edition makes one tour with up to 60 images.',
+      'For Mac and Windows. Import video from a 360 camera or a phone and click through the site image by image. Everything stays on your computer. New users get 14 days of Pro free; after that, the free edition makes one tour with up to 60 images.',
     downloads: [
       { label: 'Download for Mac or Windows', href: SV_RELEASES_URL, onClick: () => track('SiteView360 nedlasting', { kilde: 'guide' }) },
     ],
