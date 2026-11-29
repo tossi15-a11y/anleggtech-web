@@ -77,9 +77,9 @@ const notertTiers: PricingTier[] = [
     features: [
       '90 dagers gratis bruk',
       'Alt i Standard',
-      '10 timer transkribering i måneden',
+      '3 timer transkribering i måneden, omtrent to byggemøter',
       'Ta med så mange kolleger dere vil',
-      'Dere velger abonnement i Notert når det passer',
+      'Trenger dere flere timer, starter dere abonnementet når som helst',
     ],
     highlighted: true,
     badge: 'Start her',
@@ -284,7 +284,7 @@ export default function NotertPage() {
 
         <Pricing
           heading="Enkel pris, ingen overraskelser"
-          lead="Alle starter med 90 dager gratis. Etterpå velger dere Standard eller Bedrift i Notert og betaler med kort."
+          lead="Alle starter med 90 dager gratis og 3 timer transkribering i måneden. Trenger dere flere timer, velger dere Standard eller Bedrift i Notert og betaler med kort. Det kan dere gjøre fra første dag."
           tiers={notertTiers}
           pilotNote="Trenger firmaet flere timer, eller er dere flere enn 50 brukere? Ta kontakt på torstein@anleggtech.no."
           accentColor="#f59e0b"
