@@ -30,7 +30,8 @@
     { "source": "/programvare/mini5planner", "destination": "/mini5planner", "permanent": true },
     { "source": "/en", "destination": "/en/mini5planner", "permanent": true },
     { "source": "/en/mini5planner/guides", "destination": "/en/mini5planner#guides", "permanent": true },
-    { "source": "/en/siteview360/guides", "destination": "/en/siteview360#guides", "permanent": true }
+    { "source": "/en/siteview360/guides", "destination": "/en/siteview360#guides", "permanent": true },
+    { "source": "/siteview360", "destination": "/en/siteview360", "permanent": true }
   ],
   "rewrites": [
     { "source": "/portal/personvern", "destination": "/portal/personvern.html" },

@@ -119,6 +119,7 @@ export function AppRoutes() {
         <Route path={SV_GUIDE_OPENSPACE_ALT_PATH} element={<GuideOpenSpaceAlternative />} />
         <Route path={SV_GUIDE_PHONE_PATH} element={<GuidePhoneVideoTour />} />
         <Route path={`${SV_EN_PATH}/guides`} element={<Navigate to={`${SV_EN_PATH}#guides`} replace />} />
+        <Route path="/siteview360" element={<Navigate to={SV_EN_PATH} replace />} />
         <Route path="/en" element={<Navigate to={EN_PATH} replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
