@@ -127,7 +127,7 @@ export default function Hero() {
           </div>
           <div className={styles.statDivider} aria-hidden="true" />
           <div className={styles.stat}>
-            <span className={styles.statNum}>7</span>
+            <span className={styles.statNum}>10</span>
             <span className={styles.statLabel}>DJI-droner i Mini5Planner</span>
           </div>
           <div className={styles.statDivider} aria-hidden="true" />
