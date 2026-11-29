@@ -8,10 +8,22 @@ const hodeFor = (kilde, nokkel) =>
 
 test('sikkerhetshoder på alle svar', () => {
   assert.equal(hodeFor('/(.*)', 'X-Content-Type-Options'), 'nosniff')
-  assert.equal(hodeFor('/(.*)', 'X-Frame-Options'), 'DENY')
+  assert.equal(hodeFor('/(.*)', 'X-Frame-Options'), 'SAMEORIGIN')
   assert.ok(hodeFor('/(.*)', 'Referrer-Policy'))
   assert.ok(hodeFor('/(.*)', 'Permissions-Policy'))
-  assert.match(hodeFor('/(.*)', 'Content-Security-Policy'), /frame-ancestors 'none'/)
+  assert.match(hodeFor('/(.*)', 'Content-Security-Policy'), /frame-ancestors 'self'/)
+})
+
+test('SiteView360-demoen kan vises i en iframe på eget nettsted, men ikke hos andre', async () => {
+  const side = await readFile(new URL('../src/pages/en/Siteview360En.tsx', import.meta.url), 'utf8')
+  assert.match(side, /<iframe src=\{SV_DEMO_URL\}/)
+  for (const nokkel of ['Content-Security-Policy', 'Content-Security-Policy-Report-Only']) {
+    const csp = hodeFor('/(.*)', nokkel)
+    assert.match(csp, /frame-ancestors 'self'(;|$)/, nokkel)
+    assert.doesNotMatch(csp, /frame-ancestors 'none'/, nokkel)
+  }
+  assert.doesNotMatch(hodeFor('/(.*)', 'Content-Security-Policy-Report-Only'), /frame-src 'none'/)
+  assert.notEqual(hodeFor('/(.*)', 'X-Frame-Options'), 'DENY')
 })
 
 test('den håndhevede CSP-en styrer ikke lasting av ressurser (fonter, analyse, video)', () => {
