@@ -69,23 +69,22 @@ const useCases = [
 
 const notertTiers: PricingTier[] = [
   {
-    name: 'Pilot',
+    name: 'Prøv gratis',
     price: '0',
     unit: 'kr i 90 dager',
-    priceNote: 'Dette er den eneste planen som er åpen akkurat nå',
-    description: 'For de 5 første firmaene som vil bli referansekunder.',
+    priceNote: 'Uten kort og uten binding',
+    description: 'Alle starter her. Bruk Notert i egne møter før dere bestemmer dere.',
     features: [
       '90 dagers gratis bruk',
-      'Full tilgang til alt i Standard',
-      'Tett oppfølging fra AnleggTech',
-      'Påvirker produktveikartet direkte',
-      'Krav: jevnlig bruk + ærlig feedback',
-      'Lov til å lage anonymisert case study',
+      'Alt i Standard',
+      '10 timer transkribering i måneden',
+      'Ta med så mange kolleger dere vil',
+      'Dere velger abonnement i Notert når det passer',
     ],
     highlighted: true,
-    badge: 'Pilotprogram',
+    badge: 'Start her',
     cta: {
-      label: 'Søk om pilot',
+      label: 'Prøv gratis i 90 dager',
       href: PILOT_URL,
       event: 'Notert pilot',
     },
@@ -97,7 +96,8 @@ const notertTiers: PricingTier[] = [
     priceNote: 'Under 50 kr per møte ved 10 byggemøter i måneden',
     description: 'For anleggs- og prosjektledere som vil ha et referatutkast fra hvert møte.',
     features: [
-      'Ubegrenset møter',
+      '20 timer transkribering per bruker i måneden',
+      'Timene deles i firmaet',
       'Alle NS-standarder (8405–8417)',
       'HMS- og forskriftsflagging',
       'Live transkripsjon på norsk',
@@ -105,8 +105,9 @@ const notertTiers: PricingTier[] = [
       'Aksjonsliste som føres videre fra møte til møte',
     ],
     cta: {
-      label: 'Bestill 15-min demo',
-      href: 'mailto:torstein@anleggtech.no?subject=Notert%20Standard%20%E2%80%94%20demo',
+      label: 'Prøv gratis i 90 dager',
+      href: PILOT_URL,
+      event: 'Notert pilot',
     },
   },
   {
@@ -117,14 +118,16 @@ const notertTiers: PricingTier[] = [
     description: 'For entreprenører med flere prosjektledere som vil ha felles fagvokabular og flaggoversikt for hele firmaet.',
     features: [
       'Alt i Standard for inntil 5 brukere',
+      '100 timer transkribering i måneden',
       'Felles fagvokabular for hele firmaet',
       'Felles oppgaveliste og flaggoversikt på tvers av prosjekter',
       'Referatvarsel til Slack eller Discord for teamet',
       'Prioritert support',
     ],
     cta: {
-      label: 'Ta kontakt',
-      href: 'mailto:torstein@anleggtech.no?subject=Notert%20Bedrift%20%E2%80%94%20info',
+      label: 'Prøv gratis i 90 dager',
+      href: PILOT_URL,
+      event: 'Notert pilot',
     },
   },
 ]
@@ -147,7 +150,7 @@ export default function NotertPage() {
           publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: 'https://www.anleggtech.no' },
         }}
       />
-      <Navbar cta={{ label: 'Søk om pilot', href: PILOT_URL, event: 'Notert pilot' }} />
+      <Navbar cta={{ label: 'Prøv gratis', href: PILOT_URL, event: 'Notert pilot' }} />
       <main className={styles.main}>
         <section className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
@@ -177,7 +180,7 @@ export default function NotertPage() {
                 rel="noopener noreferrer"
                 onClick={() => track('Notert pilot', { kilde: 'topp' })}
               >
-                Søk om gratis pilot
+                Prøv gratis i 90 dager
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -191,7 +194,7 @@ export default function NotertPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Last ned Android-appen
+                Last ned appen
               </a>
             </div>
           </div>
@@ -281,24 +284,29 @@ export default function NotertPage() {
 
         <Pricing
           heading="Enkel pris, ingen overraskelser"
-          lead="Ubegrenset møter i alle planer. Pilot er inngangen i dag — de betalte planene gjelder fra lansering."
+          lead="Alle starter med 90 dager gratis. Etterpå velger dere Standard eller Bedrift i Notert og betaler med kort."
           tiers={notertTiers}
-          pilotNote="Fortsatt 5 piloter tilgjengelig — AnleggTech følger personlig opp alle piloter de første 90 dagene."
+          pilotNote="Trenger firmaet flere timer, eller er dere flere enn 50 brukere? Ta kontakt på torstein@anleggtech.no."
           accentColor="#f59e0b"
+          footnote="Prisene er uten merverdiavgift. Anleggtech AS er ikke mva-registrert, så ingenting kommer i tillegg. Ingen binding: abonnementet betales månedlig med kort og kan sies opp når som helst. Timer som ikke brukes, overføres ikke til neste måned."
         />
 
         <section className={styles.cta}>
           <div className={`container ${styles.ctaInner}`}>
             <h2 className={styles.ctaHeading}>Klar for å prøve Notert?</h2>
             <p className={styles.ctaLead}>
-              15-minutters demo via Microsoft Teams. Vi viser flyten med et eksempelmøte i
-              demomiljøet og diskuterer hvordan det passer i din arbeidshverdag.
+              Start med 90 dager gratis og bruk Notert i et ekte byggemøte. Vil du heller
+              se det først?{' '}
+              <a href="mailto:torstein@anleggtech.no?subject=Notert%20%E2%80%94%20demo%2Finfo&body=Hei%2C%0A%0AJeg%20vil%20gjerne%20se%20en%20demo%20av%20Notert.%20Mitt%20firma%20er%20___%2C%20og%20vi%20har%20typisk%20___%20byggem%C3%B8ter%20i%20uka.%0A%0A">Bestill en 15-minutters demo på Teams</a>.
             </p>
             <a
-              href="mailto:torstein@anleggtech.no?subject=Notert%20%E2%80%94%20demo%2Finfo&body=Hei%2C%0A%0AJeg%20vil%20gjerne%20se%20en%20demo%20av%20Notert.%20Mitt%20firma%20er%20___%2C%20og%20vi%20har%20typisk%20___%20byggem%C3%B8ter%20i%20uka.%0A%0A"
+              href={PILOT_URL}
               className={styles.ctaButton}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('Notert pilot', { kilde: 'bunn' })}
             >
-              Bestill demo via e-post
+              Prøv gratis i 90 dager
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
