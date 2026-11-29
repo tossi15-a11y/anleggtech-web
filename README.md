@@ -1,7 +1,8 @@
 # AnleggTech AS – nettside
 
 Firmasiden til AnleggTech AS på www.anleggtech.no, og salgsflaten for Notert, Notert Takst,
-Mini5Planner (norsk og engelsk, med guider) og nettsider.
+Mini5Planner (norsk og engelsk med guider, og åtte andre språk), SiteView360 (norsk på
+/programvare, engelsk med guider og demotur) og nettsider.
 
 ## Teknikk
 
@@ -9,9 +10,10 @@ Mini5Planner (norsk og engelsk, med guider) og nettsider.
 - Alle sider forhåndsrendres til statisk HTML ved bygging (se under)
 - Vercel-funksjoner i `api/`: `contact.ts` (kontaktskjemaet, sender e-post med Resend) og
   `mini5planner-last-ned.ts` (sender nedlastingsknappene videre til GitHub-releasen)
-- Vercel Web Analytics med egne hendelser (`track(...)`): Nedlasting, Kjøp Pro, Kontakt sendt,
-  Notert pilot, Notert Takst beta, GitHub, Få tilbud. «Kun nødvendige» i banneret stopper alt
-  (`beforeSend` i `src/App.tsx`)
+- Vercel Web Analytics med egne hendelser (`track(...)`): Nedlasting, Kjøp Pro (Kjop Pro på
+  språksidene), Kontakt sendt, Notert pilot, Notert Takst beta, Notert Takst innlogging,
+  GitHub, Få tilbud, SiteView360 nedlasting, SiteView360 kjøp Pro og SiteView360 demo.
+  «Kun nødvendige» i banneret stopper alt (`beforeSend` i `src/App.tsx`)
 
 ## Kommandoer
 
@@ -48,10 +50,13 @@ hvis den mangler i `vercel.json` eller sitemap. Omdirigeringer står i `redirect
 
 ## vercel.json
 
-- `redirects`: gamle adresser (`/programvare/mini5planner`, `/en`, `/en/mini5planner/guides`)
+- `redirects`: gamle adresser (`/programvare/mini5planner`, `/en`, `/en/mini5planner/guides`,
+  `/en/siteview360/guides`)
 - `rewrites`: hver forhåndsrendret rute og `/portal/*`
 - `headers`: sikkerhetshoder på alt, ett års buffer for `/assets/*`, `noindex` på
-  `anleggtech-web.vercel.app`. CSP-en som håndheves, styrer bare innramming, `base-uri`,
+  `anleggtech-web.vercel.app`. Innramming er lov bare fra eget nettsted (`SAMEORIGIN`,
+  `frame-ancestors 'self'`), fordi /en/siteview360 viser demoturen i `public/demo/` i en
+  iframe. CSP-en som håndheves, styrer bare innramming, `base-uri`,
   `object-src` og skjemaer. Den fulle policyen ligger i `Content-Security-Policy-Report-Only`
   til konsollen er sett ren på produksjon
 - `trailingSlash: false`
@@ -59,8 +64,9 @@ hvis den mangler i `vercel.json` eller sitemap. Omdirigeringer står i `redirect
 ## Miljøvariabler (Vercel)
 
 - `RESEND_API_KEY` – påkrevd for kontaktskjemaet
-- `GITHUB_TOKEN` – valgfri. Windows-nedlastingen slår opp filnavnet i GitHub-API-et, som uten
-  token tillater 60 kall i timen per IP. Mac bruker en fast `releases/latest/download`-adresse
+- `GITHUB_TOKEN` – valgfri. Windows-nedlastingene (installasjonsfil og zip) slår opp filnavnet
+  i GitHub-API-et, som uten token tillater 60 kall i timen per IP. Mac bruker en fast
+  `releases/latest/download`-adresse
 
 ## Ny versjon av Mini5Planner
 
