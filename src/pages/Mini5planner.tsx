@@ -477,7 +477,7 @@ export default function Mini5planner() {
                   <span className={styles.howStep}>3</span>
                   <div>
                     <strong>Lim inn nøkkelen</strong>
-                    <p>Lim inn lisensnøkkelen og trykk «Aktiver». Pro-funksjonene er klare med en gang.</p>
+                    <p>Lim inn lisensnøkkelen og trykk «Aktiver». Maskinen må være på nett når du aktiverer. Etterpå virker Pro uten nett, på inntil tre maskiner per lisens.</p>
                   </div>
                 </li>
               </ol>

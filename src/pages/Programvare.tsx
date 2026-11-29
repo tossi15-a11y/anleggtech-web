@@ -37,7 +37,7 @@ const siteviewTiers: PricingTier[] = [
       'Eget firmanavn og logo på deling, eksport og rapport',
       'Egen logo på lappen som skjuler stang og fotograf i 360-bilder',
       'Alle 1.x-oppdateringer',
-      'Lisensnøkkel på e-post, virker uten nett',
+      'Lisensnøkkel på e-post. Aktiveres på nett, virker uten nett etterpå',
     ],
     highlighted: true,
     badge: 'Engangskjøp',

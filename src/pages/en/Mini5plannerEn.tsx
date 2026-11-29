@@ -642,7 +642,7 @@ export default function Mini5plannerEn() {
                   <span className={styles.howStep}>3</span>
                   <div>
                     <strong>Paste the key</strong>
-                    <p>Copy the key (or the whole email) and click “Paste”. The app finds the key and activates Pro right away. The “Activate in Mini5Planner” button on the receipt page does the same.</p>
+                    <p>Copy the key (or the whole email) and click “Paste”. The app finds the key and activates Pro right away. The “Activate in Mini5Planner” button on the receipt page does the same. The computer needs to be online to activate; after that Pro works offline, on up to three computers per license.</p>
                   </div>
                 </li>
               </ol>

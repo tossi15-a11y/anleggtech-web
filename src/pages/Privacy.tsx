@@ -28,7 +28,7 @@ export default function Privacy() {
           <header className={styles.header}>
             <span className={styles.tag}>Juridisk</span>
             <h1 className={styles.title}>Personvernerklæring</h1>
-            <p className={styles.subtitle}>Sist oppdatert: april 2025</p>
+            <p className={styles.subtitle}>Sist oppdatert: november 2026</p>
           </header>
 
           <div className={styles.content}>
@@ -67,6 +67,16 @@ export default function Privacy() {
                 Vi samler ikke inn sensitive personopplysninger, og vi ber deg ikke oppgi mer
                 informasjon enn det som er nødvendig for å besvare din henvendelse.
               </p>
+              <p>
+                <strong>Programvare (Mini5Planner og SiteView360).</strong> Kjøper du Pro, tar
+                Stripe imot betalingen, og vi får e-postadressen din for å sende lisensnøkkelen.
+                Når du starter prøveperioden eller aktiverer Pro, sender appen lisensnøkkelen og et
+                fingeravtrykk av maskinen (sha256 av maskinvare-ID-en, ikke selve ID-en) til
+                lisensserveren vår. Der lagres fingeravtrykket, en kode for kjøpet og tidspunktene
+                for første og siste aktivering, hos Vercel i Frankfurt. Det brukes bare til å gi
+                hver maskin én prøveperiode og begrense en lisens til tre maskiner. Prosjekter,
+                ruter, turer og bilder forlater aldri maskinen din.
+              </p>
             </section>
 
             <section className={styles.section}>
@@ -75,6 +85,7 @@ export default function Privacy() {
               <ul>
                 <li>Besvare henvendelser sendt via kontaktskjemaet</li>
                 <li>Oppfølging av forespørsler om tjenester og produkter</li>
+                <li>Levere og håndheve lisenser for programvaren vår (prøveperiode og antall maskiner)</li>
               </ul>
               <p>
                 Vi bruker ikke personopplysningene til automatisert beslutningstaking,
@@ -92,6 +103,10 @@ export default function Privacy() {
                 <li>
                   <strong>Berettiget interesse</strong> (artikkel 6 nr. 1 bokstav f) — for å
                   kunne besvare henvendelser fra potensielle kunder og samarbeidspartnere.
+                </li>
+                <li>
+                  <strong>Avtale</strong> (artikkel 6 nr. 1 bokstav b) — for å levere lisensen du har
+                  kjøpt, og berettiget interesse i å hindre misbruk av lisenser og prøveperioder.
                 </li>
                 <li>
                   <strong>Samtykke</strong> (artikkel 6 nr. 1 bokstav a) — dersom du har gitt

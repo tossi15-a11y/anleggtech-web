@@ -206,7 +206,7 @@ export default function GuideInsta360Tour() {
 
       <h2>Step 6: Share it</h2>
       <p>
-        SiteView360 does not host tours and uploads nothing. There is no cloud link. You
+        SiteView360 does not host tours and uploads none of your footage. There is no cloud link. You
         choose one of these:
       </p>
       <ul>

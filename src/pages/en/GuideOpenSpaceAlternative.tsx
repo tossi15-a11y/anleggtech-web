@@ -101,7 +101,7 @@ const tools: Tool[] = [
       'Video from a 360 camera (stitched MP4, 2:1, for example from Insta360 Studio) or ordinary video from a phone. GPX track optional',
     placement: 'On a map from the GPS track. No floor plans',
     sharing: 'QR code for phones on the same Wi‑Fi, HTML folder you put on your own web host, or PDF report. No cloud link',
-    offline: 'Works without internet. Only map tiles are loaded from the internet',
+    offline: 'Works without internet. Map tiles, starting the trial and activating Pro use the internet',
     sources: [{ label: 'SiteView360', url: SV_EN_PATH }],
   },
 ]

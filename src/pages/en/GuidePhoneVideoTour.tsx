@@ -181,7 +181,7 @@ export default function GuidePhoneVideoTour() {
         arrow keys. With a GPS track, the minimap shows the route and where you are.{' '}
         <strong>Note</strong> pins a note to a point in the image.
       </p>
-      <p>SiteView360 uploads nothing and has no cloud link. You share the tour as:</p>
+      <p>SiteView360 uploads none of your video or images and has no cloud link. You share the tour as:</p>
       <ul>
         <li>a QR code for phones on the same Wi‑Fi as your computer</li>
         <li>

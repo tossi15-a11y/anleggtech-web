@@ -70,7 +70,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Does anything leave my computer?',
-    a: 'No. Projects, tours and images are stored on your own computer. There is no account and no cloud, and nothing is uploaded. Shared tours and exports load nothing from the internet except the map tiles from OpenStreetMap.',
+    a: 'Your projects, tours and images do not. They are stored on your own computer, with no account and no cloud. The app only contacts the licence server to start the trial and activate Pro, and sends nothing but the licence key and a fingerprint of the computer. Shared tours and exports load nothing from the internet except the map tiles from OpenStreetMap.',
   },
   {
     q: 'How do other people see a tour?',
@@ -504,13 +504,13 @@ export default function Siteview360En() {
               <h2 className={styles.audienceHeading}>Local: no account, no cloud</h2>
               <p className={styles.audienceLead}>
                 Projects, tours and images are stored on your own computer. There is no
-                account and no cloud, and the app uploads nothing. You choose what to share
+                account and no cloud, and the app uploads none of your projects. You choose what to share
                 and with whom.
               </p>
               <ul className={`${styles.useCasePoints} ${shared.blockList}`}>
                 <li>
                   <Check />
-                  Works without an internet connection. Shared tours and exports load
+                  Works without an internet connection once the trial or Pro is activated. Shared tours and exports load
                   nothing from the internet except the map tiles from OpenStreetMap.
                 </li>
                 <li>

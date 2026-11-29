@@ -29,7 +29,7 @@ const tools: Tool[] = [
     capture: 'Stitched 360 video (MP4, 2:1) exported from the 360 camera’s app, or ordinary video from a phone (no look-around)',
     placement: 'On a map from a GPS track (GPX). No floor plans',
     compare: 'Two tours side by side (Pro). No BIM, no AI',
-    offline: 'Yes. Only map tiles need the internet',
+    offline: 'Yes. Map tiles, starting the trial and activating Pro need the internet',
     account: 'No account. Shared tours open in a browser',
     suits:
       'You want a record of a site you can click through, made on your own computer, without an account, a subscription or uploading anything. Images are placed on a map from a GPS track; there are no floor plans, no BIM, no AI and no shared workspace.',
