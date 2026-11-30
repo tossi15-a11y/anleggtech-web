@@ -1,0 +1,99 @@
+/* Vises bare på berøringsskjerm (telefon og nettbrett), der nedlasting ikke går */
+.boks {
+  display: none;
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid var(--amber);
+  border-radius: 0.9rem;
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  max-width: 32rem;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .boks {
+    display: block;
+  }
+}
+
+.tittel {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.ingress {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.rad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.felt {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border);
+  border-radius: 0.75rem;
+  color: var(--text-primary);
+}
+
+.felt:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+
+.knapp {
+  flex: 0 0 auto;
+  background: var(--amber);
+  color: #0a0a0a;
+  border: 0;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.knapp:disabled {
+  opacity: 0.6;
+}
+
+.sendt {
+  margin-top: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.melding {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #f87171;
+}
+
+.personvern {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.personvern a {
+  text-decoration: underline;
+}
+
+.skjult,
+.honning {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

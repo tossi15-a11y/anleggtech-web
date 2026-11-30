@@ -1,4 +1,5 @@
 import { track } from '@vercel/analytics'
+import { annonsekilde } from '../lib/annonsekilde'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import styles from './Pricing.module.css'
 
@@ -72,7 +73,7 @@ export default function Pricing({
               <a
                 href={tier.cta.href}
                 className={styles.tierCta}
-                onClick={tier.cta.event ? () => track(tier.cta.event!, { kilde: 'pris' }) : undefined}
+                onClick={tier.cta.event ? () => track(tier.cta.event!, { kilde: 'pris', annonse: annonsekilde() }) : undefined}
               >
                 {tier.cta.label}
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">

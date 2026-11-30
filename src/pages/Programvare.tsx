@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Seo from '../components/Seo'
 import Footer from '../components/Footer'
+import SendLenke from '../components/SendLenke'
 import Pricing, { type PricingTier } from '../components/Pricing'
 import { SV_ALTERNATES, SV_DEMO_URL, SV_EN_PATH, SV_GUIDES } from '../lib/siteview360'
 import styles from './Programvare.module.css'
@@ -23,6 +24,7 @@ const siteviewTiers: PricingTier[] = [
     cta: {
       label: 'Last ned for Mac eller Windows',
       href: 'https://github.com/tossi15-a11y/siteview360-releases/releases/latest',
+      event: 'SiteView360 nedlasting',
     },
   },
   {
@@ -44,6 +46,7 @@ const siteviewTiers: PricingTier[] = [
     cta: {
       label: 'Kjøp Pro',
       href: 'https://siteview360-lisens.vercel.app/api/kjop',
+      event: 'SiteView360 kjøp Pro',
     },
   },
 ]
@@ -155,6 +158,7 @@ export default function Programvare() {
                 ditt eget prosjekt. Kunden klikker seg fra punkt til punkt og ser akkurat
                 hvordan området så ut den dagen videoen ble spilt inn.
               </p>
+              <SendLenke sprak="nb" />
               <div className={styles.heroCtas}>
                 <a href={SV_DEMO_URL} target="_blank" rel="noopener" className={styles.ctaPrimary}>
                   Gå gjennom demoturen

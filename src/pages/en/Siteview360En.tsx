@@ -4,6 +4,8 @@ import { track } from '@vercel/analytics'
 import Navbar from '../../components/Navbar'
 import Seo, { BASE_URL } from '../../components/Seo'
 import Footer from '../../components/Footer'
+import SendLenke from '../../components/SendLenke'
+import { annonsekilde } from '../../lib/annonsekilde'
 import { Arrow, Check } from '../../components/Icons'
 import {
   SV_ALTERNATES,
@@ -27,7 +29,7 @@ import own from './Siteview360En.module.css'
 const PRO_DESCRIPTION =
   'One-time purchase: unlimited tours and images, before/after comparison, your company name and logo on shared tours, exports and reports, and all 1.x updates. Tax included.'
 
-const downloadEvent = (plattform: string) => () => track('SiteView360 nedlasting', { plattform })
+const downloadEvent = (plattform: string) => () => track('SiteView360 nedlasting', { plattform, annonse: annonsekilde() })
 
 // a er ren tekst til FAQPage i strukturert data; body vises på siden når svaret trenger lenker
 const faq: { q: string; a: string; body?: ReactNode }[] = [
@@ -303,7 +305,7 @@ function Demo() {
             onClick={(e) => {
               e.preventDefault()
               setOpen(true)
-              track('SiteView360 demo', { visning: 'innebygd' })
+              track('SiteView360 demo', { visning: 'innebygd', annonse: annonsekilde() })
             }}
           >
             <img
@@ -331,7 +333,7 @@ function Demo() {
           target="_blank"
           rel="noopener"
           className={own.demoLink}
-          onClick={() => track('SiteView360 demo', { visning: 'ny fane' })}
+          onClick={() => track('SiteView360 demo', { visning: 'ny fane', annonse: annonsekilde() })}
         >
           Open the demo in a new tab <Arrow />
         </a>
@@ -373,6 +375,7 @@ export default function Siteview360En() {
               progress to the client and keep a record at handover. It is a desktop app for
               Mac and Windows, and everything stays on your own computer.
             </p>
+            <SendLenke sprak="en" />
             <div className={`${styles.heroCtas} ${styles.downloadCtas}`}>
               <div className={styles.downloadOption}>
                 <a href={SV_RELEASES_URL} className={styles.ctaPrimary} onClick={downloadEvent('mac')}>
@@ -606,7 +609,7 @@ export default function Siteview360En() {
                 </p>
                 <p className={styles.proPriceSmall}>In Norway: 990 NOK. Checkout picks the currency for your country.</p>
                 <p className={styles.proPriceSmall}>Try it first: the 14-day Pro trial starts the first time you open the app.</p>
-                <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => track('SiteView360 kjøp Pro')}>
+                <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => track('SiteView360 kjøp Pro', { annonse: annonsekilde() })}>
                   Buy Pro
                   <Arrow />
                 </a>

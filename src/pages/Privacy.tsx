@@ -28,7 +28,7 @@ export default function Privacy() {
           <header className={styles.header}>
             <span className={styles.tag}>Juridisk</span>
             <h1 className={styles.title}>Personvernerklæring</h1>
-            <p className={styles.subtitle}>Sist oppdatert: 29. november 2026</p>
+            <p className={styles.subtitle}>Sist oppdatert: 30. november 2026</p>
           </header>
 
           <div className={styles.content}>
@@ -82,6 +82,16 @@ export default function Privacy() {
                 hver maskin én prøveperiode og begrense en lisens til tre maskiner. Prosjekter,
                 ruter, turer og bilder forlater aldri maskinen din.
               </p>
+              <p>
+                <strong>Nedlastingslenke på e-post (SiteView360).</strong> Ber du om å få
+                nedlastingslenka på e-post, sender lisensserveren én e-post til adressen via
+                Resend. Adressen legges ikke i noen liste, og du får ikke flere e-poster fra oss.
+                For at samme adresse ikke skal få mange e-poster, lagrer vi et kryptografisk
+                fingeravtrykk av adressen (HMAC, ikke selve adressen) og tidspunktet. I tillegg
+                lagres språk, land og hvilken annonse eller lenke du kom fra, uten adressen, så vi
+                kan telle forespørslene. IP-adressen brukes i inntil en time til å bremse misbruk
+                og lagres ikke.
+              </p>
             </section>
 
             <section className={styles.section}>
@@ -93,6 +103,7 @@ export default function Privacy() {
                 <li>Telle besøk og klikk samlet, uten å vite hvem du er (se punkt 7)</li>
                 <li>Beskytte kontaktskjemaet mot søppelpost og misbruk</li>
                 <li>Levere og håndheve lisenser for programvaren vår (prøveperiode og antall maskiner)</li>
+                <li>Sende nedlastingslenke på e-post når du ber om det</li>
               </ul>
               <p>
                 Vi bruker ikke personopplysningene til automatisert beslutningstaking,
@@ -138,7 +149,7 @@ export default function Privacy() {
               </p>
               <ul>
                 <li><strong>Vercel</strong> — drift av nettstedet, kontaktskjemaet, besøksstatistikken og lisensserveren.</li>
-                <li><strong>Resend</strong> — sender meldingen fra kontaktskjemaet til oss og lisensnøkkelen til deg på e-post.</li>
+                <li><strong>Resend</strong> — sender meldingen fra kontaktskjemaet til oss, og lisensnøkkelen og nedlastingslenka til deg på e-post.</li>
                 <li><strong>Google Fonts</strong> — skrifttypen lastes fra Googles servere, som da mottar IP-adressen din.</li>
                 <li><strong>Supabase</strong> — referanseprosjektene på forsiden hentes derfra.</li>
                 <li><strong>GitHub</strong> — nedlastingene av Mini5Planner og SiteView360 ligger der, og GitHub mottar IP-adressen din når du laster ned.</li>
@@ -169,7 +180,8 @@ export default function Privacy() {
                 sidevisninger og noen klikk: nedlasting og kjøp av Mini5Planner og SiteView360,
                 åpning av SiteView360-demoen, søknad om Notert-pilot og Notert Takst-beta,
                 innlogging i Notert Takst, GitHub-lenken, forespørsel om bearbeiding, og at
-                kontaktskjemaet er sendt (ikke hva du skrev). Den setter ingen
+                kontaktskjemaet er sendt (ikke hva du skrev). Kom du fra en annonse eller en lenke
+                merket med utm-felt, telles også hvilken. Den setter ingen
                 informasjonskapsler og lagrer ingenting på enheten din. Besøk telles samlet,
                 uten at vi kan se hvem du er eller følge deg til andre nettsteder.
               </p>
