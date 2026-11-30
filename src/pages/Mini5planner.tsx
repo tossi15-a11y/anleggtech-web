@@ -4,6 +4,7 @@ import { track } from '@vercel/analytics'
 import Navbar from '../components/Navbar'
 import Seo, { M5P_IMAGE_NB } from '../components/Seo'
 import Footer from '../components/Footer'
+import Trygghet from '../components/Trygghet'
 import LangSwitch from '../components/LangSwitch'
 import DemoVideo from '../components/DemoVideo'
 import { Arrow, Check } from '../components/Icons'
@@ -75,7 +76,7 @@ const faq: { q: string; a: string; id?: string; body?: ReactNode }[] = [
   },
   {
     q: 'Sender appen data noe sted?',
-    a: 'Nei. Planene og bildene dine blir på maskinen din. Appen henter kart, adresser, høydedata og kraftledninger, og sjekker om det finnes oppdateringer. Lisensnøkkelen sjekkes lokalt.',
+    a: 'Nei. Planene og bildene dine blir på maskinen din. Appen henter kart, adresser, høydedata og kraftledninger, og sjekker om det finnes oppdateringer. Lisensnøkkelen aktiveres på nett én gang, og etterpå virker Pro også uten nett.',
   },
   {
     q: 'Hvem står bak?',
@@ -531,6 +532,7 @@ export default function Mini5planner() {
                 <p className={styles.proNote}>
                   Betalingen håndteres av Stripe/Link, som også tar seg av mva.
                 </p>
+                <Trygghet lang="nb" produkt="mini5planner" />
               </div>
             </div>
 

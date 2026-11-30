@@ -1,5 +1,9 @@
 export const SV_RELEASES_URL = 'https://github.com/tossi15-a11y/siteview360-releases/releases/latest'
 export const SV_BUY_PRO_URL = 'https://siteview360-lisens.vercel.app/api/kjop'
+// Direkte til siste ferdige .dmg eller Setup-.exe (api/siteview360-last-ned.ts)
+export const SV_DOWNLOAD_MAC_URL = '/api/siteview360-last-ned?plattform=mac'
+export const SV_DOWNLOAD_WINDOWS_URL = '/api/siteview360-last-ned?plattform=windows'
+export const SV_VERSION = '1.3.2'
 
 export const SV_NB_PATH = '/programvare'
 export const SV_EN_PATH = '/en/siteview360'
@@ -62,3 +66,6 @@ export const SV_ALTERNATES = [
 
 export const SV_TRADEMARK =
   'SiteView360 is an independent product by AnleggTech AS. It is not affiliated with, endorsed by or sponsored by Google, Insta360 or any other company named on this site. Google Street View, Insta360 and other product names are trademarks of their respective owners.'
+
+export const SV_TRADEMARK_NB =
+  'SiteView360 er et selvstendig produkt fra AnleggTech AS. Det har ingen tilknytning til, og er ikke godkjent eller sponset av, Google, Insta360 eller andre selskaper som nevnes på siden. Google Street View, Insta360 og andre produktnavn er varemerker som tilhører eierne.'

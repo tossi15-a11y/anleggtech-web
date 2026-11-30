@@ -12,6 +12,7 @@ import CookieBanner, { analyseAvslatt } from './components/CookieBanner'
 import ScrollToTop from './components/ScrollToTop'
 import Seo from './components/Seo'
 import Privacy from './pages/Privacy'
+import Vilkar from './pages/Vilkar'
 import Programvare from './pages/Programvare'
 import Nettsider from './pages/Nettsider'
 import Notert from './pages/Notert'
@@ -89,6 +90,8 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/personvern" element={<Privacy />} />
+        <Route path="/vilkar" element={<Vilkar />} />
+        <Route path="/en/terms" element={<Vilkar lang="en" />} />
         <Route path="/programvare" element={<Programvare />} />
         <Route path="/nettsider" element={<Nettsider />} />
         <Route path="/notert" element={<Notert />} />

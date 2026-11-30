@@ -4,6 +4,7 @@ import { track } from '@vercel/analytics'
 import Navbar from '../../components/Navbar'
 import Seo, { BASE_URL, M5P_IMAGE_EN } from '../../components/Seo'
 import Footer from '../../components/Footer'
+import Trygghet from '../../components/Trygghet'
 import LangSwitch from '../../components/LangSwitch'
 import DemoVideo from '../../components/DemoVideo'
 import { Arrow, Check } from '../../components/Icons'
@@ -97,7 +98,7 @@ const faq: { q: string; a: string; id?: string; body?: ReactNode }[] = [
   },
   {
     q: 'Does the app send my data anywhere?',
-    a: 'No. Your plans and photos stay on your computer. The app downloads maps, addresses, elevation data and power lines, and checks for updates. The license key is checked locally.',
+    a: 'No. Your plans and photos stay on your computer. The app downloads maps, addresses, elevation data and power lines, and checks for updates. The license key is activated online once; after that, Pro also works offline.',
   },
   {
     q: 'Who makes it?',
@@ -627,6 +628,7 @@ export default function Mini5plannerEn() {
                   Payment is handled by Stripe (Link), which also takes care of VAT and
                   sales tax.
                 </p>
+                <Trygghet lang="en" produkt="mini5planner" />
               </div>
             </div>
 

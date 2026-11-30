@@ -5,12 +5,15 @@ import Navbar from '../../components/Navbar'
 import Seo, { BASE_URL } from '../../components/Seo'
 import Footer from '../../components/Footer'
 import SendLenke from '../../components/SendLenke'
+import Trygghet from '../../components/Trygghet'
 import { annonsekilde } from '../../lib/annonsekilde'
 import { Arrow, Check } from '../../components/Icons'
 import {
   SV_ALTERNATES,
   SV_BUY_PRO_URL,
   SV_DEMO_URL,
+  SV_DOWNLOAD_MAC_URL,
+  SV_DOWNLOAD_WINDOWS_URL,
   SV_EN_PATH,
   SV_GUIDE_COMPARISON_PATH,
   SV_GUIDE_DOCUMENT_SITE_PATH,
@@ -20,7 +23,9 @@ import {
   SV_NB_PATH,
   SV_RELEASES_URL,
   SV_TRADEMARK,
+  SV_VERSION,
 } from '../../lib/siteview360'
+import { TERMS_EN_PATH } from '../../lib/vilkar'
 import styles from '../Programvare.module.css'
 import shared from './Mini5plannerEn.module.css'
 import media from '../Mini5plannerMedia.module.css'
@@ -28,6 +33,8 @@ import own from './Siteview360En.module.css'
 
 const PRO_DESCRIPTION =
   'One-time purchase: unlimited tours and images, before/after comparison, your company name and logo on shared tours, exports and reports, and all 1.x updates. Tax included.'
+
+const FLOW = ['Film a quick walk', 'The tour is made automatically', 'A Street View-style tour', 'Ready as documentation']
 
 const downloadEvent = (plattform: string) => () => track('SiteView360 nedlasting', { plattform, annonse: annonsekilde() })
 
@@ -109,8 +116,20 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
     a: 'No. Pro is a one-time purchase: €89, $99, £79 or 990 NOK, tax included, with all 1.x updates. The license key comes by email. You activate it online once, on up to three computers. After that, Pro also works offline and renews the activation when you are online.',
   },
   {
+    q: 'What if I change my mind?',
+    a: 'You get a full refund if you ask within 14 days of the purchase, with no reason needed. Email torstein@anleggtech.no. The licence is blocked when the purchase is refunded. The details are in our terms of sale.',
+    body: (
+      <p>
+        You get a full refund if you ask within 14 days of the purchase, with no reason needed.
+        Email <a href="mailto:torstein@anleggtech.no?subject=Refund" className={shared.inline}>torstein@anleggtech.no</a>.
+        The licence is blocked when the purchase is refunded. The details are in our{' '}
+        <Link to={TERMS_EN_PATH} className={shared.inline}>terms of sale and licence</Link>.
+      </p>
+    ),
+  },
+  {
     q: 'Who makes it?',
-    a: 'AnleggTech AS in Bjørnafjorden, Norway. We build software for the construction industry. SiteView360 is in English and Norwegian.',
+    a: 'AnleggTech AS in Bjørnafjorden, Norway (org. no. 936 032 265). We build software for the construction industry. SiteView360 is in English and Norwegian.',
   },
 ]
 
@@ -122,10 +141,10 @@ const jsonLd = {
       name: 'SiteView360',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'macOS 13 or later, Windows 10 and 11 (64-bit)',
-      softwareVersion: '1.3.1',
+      softwareVersion: SV_VERSION,
       inLanguage: 'en',
       url: `${BASE_URL}${SV_EN_PATH}`,
-      downloadUrl: SV_RELEASES_URL,
+      downloadUrl: `${BASE_URL}${SV_EN_PATH}#download`,
       screenshot: `${BASE_URL}/images/siteview360/viewer.webp`,
       description:
         'Desktop app for Mac and Windows that turns a 360 video of a site walk into a Street View-style tour for construction site documentation. Runs locally, with no account and no cloud. Pro is a one-time purchase.',
@@ -375,27 +394,33 @@ export default function Siteview360En() {
               progress to the client and keep a record at handover. It is a desktop app for
               Mac and Windows, and everything stays on your own computer.
             </p>
+            <ol className={own.flyt} aria-label="How it works">
+              {FLOW.map((step, i) => (
+                <li key={step}>
+                  <span className={own.flytNr}>{i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
             <SendLenke sprak="en" />
             <div className={`${styles.heroCtas} ${styles.downloadCtas}`}>
               <div className={styles.downloadOption}>
-                <a href={SV_RELEASES_URL} className={styles.ctaPrimary} onClick={downloadEvent('mac')}>
+                <a href={SV_DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={downloadEvent('mac')}>
                   Download for Mac
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>
                   macOS 13 or later, Apple silicon and Intel. Signed and notarized by Apple.
-                  Pick the file that ends in universal.dmg.
                 </p>
               </div>
               <div className={styles.downloadOption}>
-                <a href={SV_RELEASES_URL} className={styles.ctaPrimary} onClick={downloadEvent('windows')}>
+                <a href={SV_DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={downloadEvent('windows')}>
                   Download for Windows
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>
-                  Windows 10 or 11, 64-bit. Pick the file that ends in .exe. The installer is
-                  not code-signed yet: if Windows says “Windows protected your PC”, click “More
-                  info” and then “Run anyway”.
+                  Windows 10 or 11, 64-bit. If Windows says “Windows protected your PC”, click
+                  “More info” and then “Run anyway”.
                 </p>
               </div>
               <a href="#demo" className={styles.ctaSecondary}>
@@ -403,11 +428,10 @@ export default function Siteview360En() {
               </a>
             </div>
             <p className={styles.heroSubnote}>
-              Both buttons open the latest release on{' '}
-              <a href={SV_RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>. New
-              users get 14 days of <a href="#pro">Pro</a> free, with no key or account. After
-              that, the free edition makes one tour with up to 60 images, and Pro is a one-time
-              purchase.
+              Free to download. New users get 14 days of <a href="#pro">Pro</a> free, with no key,
+              card or account. After that, the free edition makes one tour with up to 60 images,
+              and Pro is a one-time purchase. Release notes are on{' '}
+              <a href={SV_RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.
             </p>
           </div>
         </section>
@@ -617,6 +641,7 @@ export default function Siteview360En() {
                   Payment is handled by Stripe. The license key is sent by email and activated
                   online once, on up to three computers.
                 </p>
+                <Trygghet lang="en" produkt="siteview360" />
               </div>
             </div>
           </div>
@@ -628,7 +653,7 @@ export default function Siteview360En() {
               <span className={styles.productLabel}>System requirements</span>
               <h2 className={styles.productHeading}>What you need</h2>
               <p className={styles.productLead}>
-                SiteView360 1.3.1, released November 2026. It works from the exported 360
+                SiteView360 {SV_VERSION}, released November 2026. It works from the exported 360
                 video from a 360 camera, or from ordinary video from a phone.
               </p>
             </div>

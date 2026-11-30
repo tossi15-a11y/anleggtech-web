@@ -6,7 +6,8 @@ import Seo, { BASE_URL, M5P_IMAGE_EN, type SeoImage } from '../../components/Seo
 import Footer from '../../components/Footer'
 import { Arrow } from '../../components/Icons'
 import { DOWNLOAD_MAC_URL, DOWNLOAD_WINDOWS_URL, EN_PATH, M5P_VERSION, formatDate as formatDateLang } from '../../lib/mini5planner'
-import { SV_EN_PATH, SV_RELEASES_URL, SV_TRADEMARK } from '../../lib/siteview360'
+import { SV_DOWNLOAD_MAC_URL, SV_DOWNLOAD_WINDOWS_URL, SV_EN_PATH, SV_TRADEMARK } from '../../lib/siteview360'
+import { annonsekilde } from '../../lib/annonsekilde'
 import styles from './Guide.module.css'
 
 export type GuideProduct = 'mini5planner' | 'siteview360'
@@ -62,7 +63,8 @@ const PRODUCTS: Record<GuideProduct, ProductInfo> = {
     ctaText:
       'For Mac and Windows. Import video from a 360 camera or a phone and click through the site image by image. Everything stays on your computer. New users get 14 days of Pro free; after that, the free edition makes one tour with up to 60 images.',
     downloads: [
-      { label: 'Download for Mac or Windows', href: SV_RELEASES_URL, onClick: () => track('SiteView360 nedlasting', { kilde: 'guide' }) },
+      { label: 'Download for Mac', href: SV_DOWNLOAD_MAC_URL, onClick: () => track('SiteView360 nedlasting', { plattform: 'mac', annonse: annonsekilde() }) },
+      { label: 'Download for Windows', href: SV_DOWNLOAD_WINDOWS_URL, onClick: () => track('SiteView360 nedlasting', { plattform: 'windows', annonse: annonsekilde() }) },
     ],
     moreLabel: 'More about SiteView360, the demo and Pro',
     trademark: SV_TRADEMARK,

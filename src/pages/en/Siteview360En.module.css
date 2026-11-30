@@ -123,3 +123,67 @@
     font-size: 0.9375rem;
   }
 }
+
+/* Kjeden film → tur → dokumentasjon, rett under ingressen */
+.flyt {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.flyt li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.flyt li + li::before {
+  content: '→';
+  margin-right: 0.25rem;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.flytNr {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--amber);
+  color: #0a0a0a;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .flyt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+  }
+  .flyt li {
+    padding: 0.35rem 0.55rem 0.35rem 0.35rem;
+    font-size: 0.8125rem;
+    border-radius: 0.6rem;
+  }
+  .flyt li + li::before {
+    display: none;
+  }
+  .flytNr {
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 0.6875rem;
+  }
+}

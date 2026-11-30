@@ -1,0 +1,62 @@
+.boks {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.02);
+  text-align: left;
+}
+
+.tittel {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.tittel svg {
+  color: var(--amber);
+  flex: 0 0 auto;
+}
+
+.liste {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.liste li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.liste li svg {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  color: #22c55e;
+}
+
+.selger {
+  margin-top: 0.8rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.lenker {
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.lenker a {
+  text-decoration: underline;
+  color: var(--text-primary);
+}

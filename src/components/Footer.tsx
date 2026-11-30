@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { EN_PATH } from '../lib/mini5planner'
 import { SV_EN_PATH } from '../lib/siteview360'
+import { TERMS_EN_PATH, TERMS_NB_PATH } from '../lib/vilkar'
 import styles from './Footer.module.css'
 
 const navLinks = [
@@ -158,13 +159,25 @@ export default function Footer({ lang = 'nb', product = 'mini5planner' }: { lang
             <h2 className={styles.groupTitle}>{text.legal}</h2>
             <ul className={styles.linkList}>
               {lang === 'en' ? (
-                <li>
-                  <Link to="/personvern" className={styles.link} hrefLang="nb">
-                    Privacy and cookies (in Norwegian)
-                  </Link>
-                </li>
+                <>
+                  <li>
+                    <Link to={TERMS_EN_PATH} className={styles.link}>
+                      Terms of sale and licence
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/personvern" className={styles.link} hrefLang="nb">
+                      Privacy and cookies (in Norwegian)
+                    </Link>
+                  </li>
+                </>
               ) : (
                 <>
+                  <li>
+                    <Link to={TERMS_NB_PATH} className={styles.link}>
+                      Kjøps- og lisensvilkår
+                    </Link>
+                  </li>
                   <li>
                     <Link to="/personvern" className={styles.link}>
                       Personvernerklæring
