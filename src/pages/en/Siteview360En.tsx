@@ -106,7 +106,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Is Pro a subscription?',
-    a: 'No. Pro is a one-time purchase: €89, $99, £79 or 990 NOK, tax included, with all 1.x updates. The license key comes by email and is checked on your computer, without going online.',
+    a: 'No. Pro is a one-time purchase: €89, $99, £79 or 990 NOK, tax included, with all 1.x updates. The license key comes by email. You activate it online once, on up to three computers. After that, Pro also works offline and renews the activation when you are online.',
   },
   {
     q: 'Who makes it?',
@@ -518,7 +518,7 @@ export default function Siteview360En() {
                 </li>
                 <li>
                   <Check />
-                  The Pro license key is checked on your computer, without going online.
+                  The Pro license key is activated online once, on up to three computers. After that, Pro also works offline.
                 </li>
                 <li>
                   <Check />
@@ -614,8 +614,8 @@ export default function Siteview360En() {
                   <Arrow />
                 </a>
                 <p className={styles.proNote}>
-                  Payment is handled by Stripe. The license key is sent by email and checked
-                  on your computer, without going online.
+                  Payment is handled by Stripe. The license key is sent by email and activated
+                  online once, on up to three computers.
                 </p>
               </div>
             </div>
