@@ -285,7 +285,7 @@ export default function NotertTakstPage() {
           heading="Enkel pris, ingen overraskelser"
           lead="Alle starter med 90 dager gratis og 3 timer transkribering i måneden. Trenger du flere timer, velger du Standard eller Kontor i Notert Takst og betaler med kort. Det kan du gjøre fra første dag."
           tiers={takstTiers}
-          pilotNote="Trenger kontoret flere timer, eller er dere flere enn fem? Ta kontakt på torstein@anleggtech.no."
+          pilotNote="Trenger kontoret flere timer, eller er dere flere enn 50 brukere? Ta kontakt på torstein@anleggtech.no."
           accentColor="#3b82f6"
           footnote="Prisene er uten merverdiavgift. Anleggtech AS er ikke mva-registrert, så ingenting kommer i tillegg. Ingen binding: abonnementet betales månedlig med kort og kan sies opp når som helst. Timer som ikke brukes, overføres ikke til neste måned."
         />
