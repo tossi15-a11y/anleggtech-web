@@ -6,7 +6,7 @@ import Footer from '../components/Footer'
 import Pricing, { type PricingTier } from '../components/Pricing'
 import styles from './Programvare.module.css'
 
-const BETA_MAILTO = 'mailto:torstein@anleggtech.no?subject=Notert%20Takst%20Beta%20%E2%80%94%20s%C3%B8knad'
+const PILOT_URL = 'https://notert-takst.vercel.app/pilot'
 
 const audiences = [
   {
@@ -69,25 +69,24 @@ const useCases = [
 
 const takstTiers: PricingTier[] = [
   {
-    name: 'Beta',
+    name: 'Prøv gratis',
     price: '0',
     unit: 'kr i 90 dager',
-    priceNote: 'Dette er den eneste planen som er åpen akkurat nå',
-    description: 'Notert Takst er i lukket beta. Vi tar inn et lite antall takstmenn av gangen.',
+    priceNote: 'Uten kort og uten binding',
+    description: 'Alle starter her. Bruk Notert Takst på egne befaringer før du bestemmer deg.',
     features: [
       '90 dagers gratis bruk',
-      'Full tilgang til alt i Standard',
-      'Tett oppfølging fra AnleggTech',
-      'Påvirker produktveikartet direkte',
-      'Krav: jevnlig bruk + ærlig feedback',
-      'Lov til å lage anonymisert case study',
+      'Alt i Standard',
+      '3 timer transkribering i måneden, omtrent tre befaringer',
+      'Ta med kollegene på kontoret',
+      'Trenger du flere timer, starter du abonnementet når som helst',
     ],
     highlighted: true,
-    badge: 'Lukket beta',
+    badge: 'Start her',
     cta: {
-      label: 'Søk om betatilgang',
-      href: BETA_MAILTO,
-      event: 'Notert Takst beta',
+      label: 'Prøv gratis i 90 dager',
+      href: PILOT_URL,
+      event: 'Notert Takst pilot',
     },
   },
   {
@@ -97,7 +96,8 @@ const takstTiers: PricingTier[] = [
     priceNote: 'Under 25 kr per befaring ved 20 befaringer i måneden',
     description: 'For takstmenn som vil ha strukturert befaringsnotat fra hver eneste befaring.',
     features: [
-      'Ubegrenset befaringer',
+      '20 timer transkribering per bruker i måneden',
+      'Timene deles på kontoret',
       'Alle seks befaringstyper',
       'Flagging mot NS 3600, NS 3424 og BVN',
       'Live transkripsjon på norsk',
@@ -105,8 +105,9 @@ const takstTiers: PricingTier[] = [
       'Befaringsnotat på e-post rett etter befaringen',
     ],
     cta: {
-      label: 'Bestill 15-min demo',
-      href: 'mailto:torstein@anleggtech.no?subject=Notert%20Takst%20Standard%20%E2%80%94%20demo',
+      label: 'Prøv gratis i 90 dager',
+      href: PILOT_URL,
+      event: 'Notert Takst pilot',
     },
   },
   {
@@ -117,12 +118,14 @@ const takstTiers: PricingTier[] = [
     description: 'For takstkontor med flere takstmenn og felles fagspråk.',
     features: [
       'Alt i Standard for inntil 5 brukere',
+      '100 timer transkribering i måneden',
       'Felles fagvokabular for hele kontoret',
       'Prioritert support',
     ],
     cta: {
-      label: 'Ta kontakt',
-      href: 'mailto:torstein@anleggtech.no?subject=Notert%20Takst%20Kontor%20%E2%80%94%20info',
+      label: 'Prøv gratis i 90 dager',
+      href: PILOT_URL,
+      event: 'Notert Takst pilot',
     },
   },
 ]
@@ -145,7 +148,7 @@ export default function NotertTakstPage() {
           publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: 'https://www.anleggtech.no' },
         }}
       />
-      <Navbar cta={{ label: 'Søk om betatilgang', href: BETA_MAILTO, event: 'Notert Takst beta' }} />
+      <Navbar cta={{ label: 'Prøv gratis', href: PILOT_URL, event: 'Notert Takst pilot' }} />
       <main className={styles.main}>
         <section className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
@@ -168,8 +171,14 @@ export default function NotertTakstPage() {
               til TG2/TG3. Lyden lagres ikke, bare teksten.
             </p>
             <div className={styles.heroCtas}>
-              <a href={BETA_MAILTO} className={styles.ctaPrimary} onClick={() => track('Notert Takst beta', { kilde: 'topp' })}>
-                Søk om betatilgang
+              <a
+                href={PILOT_URL}
+                className={styles.ctaPrimary}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('Notert Takst pilot', { kilde: 'topp' })}
+              >
+                Prøv gratis i 90 dager
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -184,7 +193,7 @@ export default function NotertTakstPage() {
                 rel="noopener noreferrer"
                 onClick={() => track('Notert Takst innlogging')}
               >
-                Logg inn (betabrukere)
+                Logg inn
               </a>
             </div>
           </div>
@@ -274,24 +283,29 @@ export default function NotertTakstPage() {
 
         <Pricing
           heading="Enkel pris, ingen overraskelser"
-          lead="Ubegrenset befaringer i alle planer. Beta er inngangen i dag — de betalte planene gjelder fra lansering."
+          lead="Alle starter med 90 dager gratis og 3 timer transkribering i måneden. Trenger du flere timer, velger du Standard eller Kontor i Notert Takst og betaler med kort. Det kan du gjøre fra første dag."
           tiers={takstTiers}
-          pilotNote="Notert Takst er i lukket beta — AnleggTech følger personlig opp alle betabrukere de første 90 dagene."
+          pilotNote="Trenger kontoret flere timer, eller er dere flere enn fem? Ta kontakt på torstein@anleggtech.no."
           accentColor="#3b82f6"
+          footnote="Prisene er uten merverdiavgift. Anleggtech AS er ikke mva-registrert, så ingenting kommer i tillegg. Ingen binding: abonnementet betales månedlig med kort og kan sies opp når som helst. Timer som ikke brukes, overføres ikke til neste måned."
         />
 
         <section className={styles.cta}>
           <div className={`container ${styles.ctaInner}`}>
             <h2 className={styles.ctaHeading}>Klar for å prøve Notert Takst?</h2>
             <p className={styles.ctaLead}>
-              15-minutters demo via Microsoft Teams. Vi viser hvordan en befaring blir til et
-              utkast til befaringsnotat, og diskuterer hvordan det passer inn i rapportskrivingen din.
+              Start med 90 dager gratis og bruk Notert Takst på en ekte befaring. Vil du heller
+              se det først?{' '}
+              <a href="mailto:torstein@anleggtech.no?subject=Notert%20Takst%20%E2%80%94%20demo%2Finfo&body=Hei%2C%0A%0AJeg%20vil%20gjerne%20se%20en%20demo%20av%20Notert%20Takst.%20Mitt%20firma%20er%20___%2C%20og%20jeg%20g%C3%A5r%20typisk%20___%20befaringer%20i%20uka.%0A%0A">Bestill en 15-minutters demo på Teams</a>.
             </p>
             <a
-              href="mailto:torstein@anleggtech.no?subject=Notert%20Takst%20%E2%80%94%20demo%2Finfo&body=Hei%2C%0A%0AJeg%20vil%20gjerne%20se%20en%20demo%20av%20Notert%20Takst.%20Mitt%20firma%20er%20___%2C%20og%20jeg%20g%C3%A5r%20typisk%20___%20befaringer%20i%20uka.%0A%0A"
+              href={PILOT_URL}
               className={styles.ctaButton}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('Notert Takst pilot', { kilde: 'bunn' })}
             >
-              Bestill demo via e-post
+              Prøv gratis i 90 dager
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>

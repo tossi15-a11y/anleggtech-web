@@ -178,7 +178,7 @@ export default function Privacy() {
               <p>
                 <strong>Besøksstatistikk:</strong> Vi bruker Vercel Web Analytics til å telle
                 sidevisninger og noen klikk: nedlasting og kjøp av Mini5Planner og SiteView360,
-                åpning av SiteView360-demoen, søknad om Notert-pilot og Notert Takst-beta,
+                åpning av SiteView360-demoen, søknad om å prøve Notert og Notert Takst,
                 innlogging i Notert Takst, GitHub-lenken, forespørsel om bearbeiding, og at
                 kontaktskjemaet er sendt (ikke hva du skrev). Kom du fra en annonse eller en lenke
                 merket med utm-felt, telles også hvilken. Den setter ingen
