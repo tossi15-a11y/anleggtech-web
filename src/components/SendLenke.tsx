@@ -9,9 +9,9 @@ const ENDEPUNKT = 'https://siteview360-lisens.vercel.app/api/lenke'
 const TEKST = {
   en: {
     tittel: 'On your phone? Get the link by email',
-    ingress: 'SiteView360 runs on Mac and Windows. We send one email with the download link, so you can open it on your computer.',
+    ingress: 'SiteView360 runs on Mac and Windows. Get the download link and open it on your computer.',
     etikett: 'Your email',
-    knapp: 'Email me the link',
+    knapp: 'Send link',
     sender: 'Sending…',
     sendt: 'Sent. Check your inbox (and the spam folder) and open the link on your computer.',
     feil: 'Could not send right now. Try again in a minute.',
@@ -21,9 +21,9 @@ const TEKST = {
   },
   nb: {
     tittel: 'På mobilen? Få lenka på e-post',
-    ingress: 'SiteView360 er et program for Mac og Windows. Vi sender én e-post med nedlastingslenka, så du kan åpne den på maskinen.',
+    ingress: 'SiteView360 er et program for Mac og Windows. Få nedlastingslenka og åpne den på maskinen.',
     etikett: 'E-postadressen din',
-    knapp: 'Send meg lenka',
+    knapp: 'Send lenka',
     sender: 'Sender …',
     sendt: 'Sendt. Se i innboksen (og søppelposten), og åpne lenka på maskinen.',
     feil: 'Fikk ikke sendt nå. Prøv igjen om et minutt.',
@@ -63,7 +63,6 @@ export default function SendLenke({ sprak }: { sprak: 'en' | 'nb' }) {
   return (
     <form className={styles.boks} onSubmit={send} noValidate>
       <p className={styles.tittel}>{t.tittel}</p>
-      <p className={styles.ingress}>{t.ingress}</p>
       {tilstand === 'sendt' ? (
         <p className={styles.sendt} role="status">{t.sendt}</p>
       ) : (
@@ -100,6 +99,7 @@ export default function SendLenke({ sprak }: { sprak: 'en' | 'nb' }) {
           {tilstand === 'feil' && <p className={styles.melding} role="alert">{t.feil}</p>}
         </>
       )}
+      <p className={styles.ingress}>{t.ingress}</p>
       <p className={styles.personvern}>
         {t.personvern} <Link to="/personvern">{t.personvernLenke}</Link>
       </p>

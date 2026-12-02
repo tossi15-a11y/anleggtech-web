@@ -187,3 +187,20 @@
     font-size: 0.6875rem;
   }
 }
+
+/* Telefon: mindre luft øverst, så e-postfeltet ligger over samtykkelinja i Facebooks nettleser.
+   Dobbel klasse fordi Programvare.module.css har samme vekt */
+@media (hover: none) and (pointer: coarse) and (max-width: 640px) {
+  .heroMobil.heroMobil {
+    padding-top: 1rem;
+  }
+
+  .heroMobil .backRowMobil.backRowMobil {
+    margin-bottom: 0.75rem;
+  }
+
+  .heroMobil .tittelMobil.tittelMobil {
+    font-size: 1.75rem;
+    margin-bottom: 0.9rem;
+  }
+}

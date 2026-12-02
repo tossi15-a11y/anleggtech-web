@@ -251,18 +251,19 @@ export default function Programvare() {
       <Navbar />
       <main className={styles.main}>
 
-        <section id="siteview360" className={styles.hero}>
+        <section id="siteview360" className={`${styles.hero} ${own.heroMobil}`}>
           <div className={`container ${styles.heroInner}`}>
-            <div className={`${styles.backRow} ${styles.backRowSplit}`}>
+            <div className={`${styles.backRow} ${styles.backRowSplit} ${own.backRowMobil}`}>
               <span className={shared.maker}>Fra AnleggTech AS, Norge</span>
               <Link to={SV_EN_PATH} className={styles.backLink} hrefLang="en" lang="en">
                 In English
               </Link>
             </div>
             <span className={styles.tag}>360°-dokumentasjon av byggeplassen</span>
-            <h1 className={styles.title}>
+            <h1 className={`${styles.title} ${own.tittelMobil}`}>
               Film en rask runde over plassen. <span className={styles.accent}>Turen lages automatisk.</span>
             </h1>
+            <SendLenke sprak="nb" />
             <p className={styles.subtitle}>
               SiteView360 gjør videoen fra en gåtur om til en tur du klikker deg gjennom, som i Street
               View. Med 360-kamera ser du deg rundt i hvert bilde, og med GPS-spor ser du på kartet hvor
@@ -278,7 +279,6 @@ export default function Programvare() {
                 </li>
               ))}
             </ol>
-            <SendLenke sprak="nb" />
             <div id="last-ned" className={`${styles.heroCtas} ${styles.downloadCtas}`}>
               <div className={styles.downloadOption}>
                 <a href={SV_DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={nedlasting('mac')}>

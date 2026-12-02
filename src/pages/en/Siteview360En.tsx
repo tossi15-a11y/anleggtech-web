@@ -375,18 +375,19 @@ export default function Siteview360En() {
       <Navbar lang="en" basePath={SV_EN_PATH} />
       <main className={styles.main}>
 
-        <section id="download" className={styles.hero}>
+        <section id="download" className={`${styles.hero} ${own.heroMobil}`}>
           <div className={`container ${styles.heroInner}`}>
-            <div className={`${styles.backRow} ${styles.backRowSplit}`}>
+            <div className={`${styles.backRow} ${styles.backRowSplit} ${own.backRowMobil}`}>
               <span className={shared.maker}>By AnleggTech AS, Norway</span>
               <Link to={SV_NB_PATH} className={styles.backLink} hrefLang="nb" lang="nb">
                 På norsk
               </Link>
             </div>
             <span className={styles.tag}>360° site documentation</span>
-            <h1 className={styles.title}>
+            <h1 className={`${styles.title} ${own.tittelMobil}`}>
               Film the site with a 360 camera or your phone. <span className={styles.accent}>Get a tour you can click through.</span>
             </h1>
+            <SendLenke sprak="en" />
             <p className={styles.subtitle}>
               SiteView360 turns a video of a site walk into a Street View-style tour. You
               step from place to place, with a 360 camera you can look in every direction, and
@@ -402,7 +403,6 @@ export default function Siteview360En() {
                 </li>
               ))}
             </ol>
-            <SendLenke sprak="en" />
             <div className={`${styles.heroCtas} ${styles.downloadCtas}`}>
               <div className={styles.downloadOption}>
                 <a href={SV_DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={downloadEvent('mac')}>

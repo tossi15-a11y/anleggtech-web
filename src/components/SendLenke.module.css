@@ -1,8 +1,8 @@
 /* Vises bare på berøringsskjerm (telefon og nettbrett), der nedlasting ikke går */
 .boks {
   display: none;
-  margin-top: 1.5rem;
-  padding: 1rem 1.1rem;
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1rem;
   border: 1.5px solid var(--amber);
   border-radius: 0.9rem;
   background: var(--bg-card, rgba(255, 255, 255, 0.03));
@@ -22,7 +22,7 @@
 }
 
 .ingress {
-  margin-top: 0.3rem;
+  margin-top: 0.6rem;
   font-size: 0.875rem;
   color: var(--text-secondary);
 }
@@ -31,13 +31,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.8rem;
+  margin-top: 0.6rem;
 }
 
 .felt {
-  flex: 1 1 12rem;
+  flex: 1 1 9rem;
   min-width: 0;
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 0.8rem;
   font-size: 1rem;
   background: var(--bg-primary);
   border: 1.5px solid var(--border);
@@ -55,7 +55,7 @@
   background: var(--amber);
   color: #0a0a0a;
   border: 0;
-  padding: 0.75rem 1.2rem;
+  padding: 0.75rem 1rem;
   border-radius: 0.75rem;
   font-weight: 600;
   font-size: 0.95rem;
@@ -79,7 +79,7 @@
 }
 
 .personvern {
-  margin-top: 0.6rem;
+  margin-top: 0.4rem;
   font-size: 0.75rem;
   color: var(--text-secondary);
 }
