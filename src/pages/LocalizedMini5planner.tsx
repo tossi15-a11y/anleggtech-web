@@ -13,6 +13,7 @@ import {
   MINI5PLANNER_PATHS,
   RELEASES_URL,
   type Mini5plannerLanguage,
+  BUY_TEAM_PRO_URL,
 } from '../lib/mini5planner'
 import styles from './Programvare.module.css'
 import media from './Mini5plannerMedia.module.css'
@@ -191,7 +192,10 @@ export default function LocalizedMini5planner({ language }: { language: Localize
           <div className={`container ${styles.proInner}`}>
             <div className={styles.productHeader}><span className={styles.productLabel}>{copy.proLabel}</span><h2 className={styles.productHeading}>{copy.proHeading}</h2><p className={styles.productLead}>{copy.proText}</p></div>
             <ul className={styles.useCasePoints}>{copy.proPoints.map((point) => <li key={point}><Check />{point}</li>)}</ul>
-            <div className={styles.heroCtas}><a href={BUY_PRO_URL} className={styles.ctaPrimary} rel="nofollow" onClick={() => track('Kjop Pro', { language })}>{copy.buy}<Arrow /></a></div>
+            <div className={styles.heroCtas}>
+              <a href={BUY_PRO_URL} className={styles.ctaPrimary} rel="nofollow" onClick={() => track('Kjop Pro', { language })}>{copy.buy}<Arrow /></a>
+              <a href={BUY_TEAM_PRO_URL} className={styles.ctaSecondary} rel="nofollow" onClick={() => track('Team licenses', { language })}>Team licenses: 5, 10 or 25 computers</a>
+            </div>
             <p className={styles.heroSubnote}>{copy.lifetime}</p>
           </div>
         </section>

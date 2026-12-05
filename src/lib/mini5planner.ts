@@ -5,6 +5,7 @@ export const DOWNLOAD_WINDOWS_ZIP_URL = '/api/mini5planner-last-ned?plattform=wi
 // Hver GET lager en Stripe-økt. Lenken skal alltid ha rel="nofollow", så roboter ikke følger den.
 export const BUY_PRO_URL = 'https://mini5planner-lisens.vercel.app/api/kjop'
 export const CHANGELOG_URL = 'https://github.com/tossi15-a11y/mini5planner-releases/releases'
+export const BUY_TEAM_PRO_URL = 'https://mini5planner-lisens.vercel.app/team'
 
 // Siste ferdige utgave. Oppdateres for hånd ved hver utgivelse av appen (m5p-hoyde),
 // sammen med filstørrelsene fra GitHub-releasen.

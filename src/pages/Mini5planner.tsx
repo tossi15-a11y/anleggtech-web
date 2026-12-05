@@ -21,6 +21,7 @@ import {
   NB_PATH,
   RELEASES_URL,
   formatDate,
+  BUY_TEAM_PRO_URL,
 } from '../lib/mini5planner'
 import styles from './Programvare.module.css'
 import media from './Mini5plannerMedia.module.css'
@@ -528,6 +529,9 @@ export default function Mini5planner() {
                 <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Kjøp Pro')}>
                   Kjøp Pro
                   <Arrow />
+                </a>
+                <a href={BUY_TEAM_PRO_URL} className={styles.ctaSecondary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Se teamlisenser')}>
+                  Teamlisenser for 5, 10 eller 25 maskiner
                 </a>
                 <p className={styles.proNote}>
                   Betalingen håndteres av Stripe/Link, som også tar seg av mva.

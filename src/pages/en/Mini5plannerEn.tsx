@@ -28,6 +28,7 @@ import {
   M5P_VERSION,
   RELEASES_URL,
   formatDate,
+  BUY_TEAM_PRO_URL,
 } from '../../lib/mini5planner'
 import styles from '../Programvare.module.css'
 import own from './Mini5plannerEn.module.css'
@@ -623,6 +624,9 @@ export default function Mini5plannerEn() {
                 <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Kjøp Pro')}>
                   Buy Pro
                   <Arrow />
+                </a>
+                <a href={BUY_TEAM_PRO_URL} className={styles.ctaSecondary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('View team licenses')}>
+                  Team licenses for 5, 10 or 25 computers
                 </a>
                 <p className={styles.proNote}>
                   Payment is handled by Stripe (Link), which also takes care of VAT and
