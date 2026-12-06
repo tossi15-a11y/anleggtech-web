@@ -3,7 +3,7 @@ export const SV_BUY_PRO_URL = 'https://siteview360-lisens.vercel.app/api/kjop'
 // Direkte til siste ferdige .dmg eller Setup-.exe (api/siteview360-last-ned.ts)
 export const SV_DOWNLOAD_MAC_URL = '/api/siteview360-last-ned?plattform=mac'
 export const SV_DOWNLOAD_WINDOWS_URL = '/api/siteview360-last-ned?plattform=windows'
-export const SV_VERSION = '1.3.2'
+export const SV_VERSION = '1.3.3'
 
 export const SV_NB_PATH = '/programvare'
 export const SV_EN_PATH = '/en/siteview360'

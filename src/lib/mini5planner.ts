@@ -9,8 +9,8 @@ export const BUY_TEAM_PRO_URL = 'https://mini5planner-lisens.vercel.app/team'
 
 // Siste ferdige utgave. Oppdateres for hånd ved hver utgivelse av appen (m5p-hoyde),
 // sammen med filstørrelsene fra GitHub-releasen.
-export const M5P_VERSION = '1.3.12'
-export const M5P_RELEASE_DATE = '2026-11-29'
+export const M5P_VERSION = '1.3.13'
+export const M5P_RELEASE_DATE = '2026-12-06'
 export const M5P_SIZE_MB = { mac: 180, windows: 114 }
 
 const MONTHS = {

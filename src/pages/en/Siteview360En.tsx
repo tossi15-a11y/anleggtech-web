@@ -254,7 +254,7 @@ const requirements = [
   {
     title: 'Windows',
     description:
-      'Windows 10 or 11, 64-bit. The installer is not code-signed yet, so Windows may show “Windows protected your PC”. Click “More info” and then “Run anyway”.',
+      'Windows 10 or 11, 64-bit. The app and installer are digitally signed by Anleggtech AS.',
   },
   {
     title: 'Video',
@@ -419,8 +419,7 @@ export default function Siteview360En() {
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>
-                  Windows 10 or 11, 64-bit. If Windows says “Windows protected your PC”, click
-                  “More info” and then “Run anyway”.
+                  Windows 10 or 11, 64-bit. Digitally signed by Anleggtech AS.
                 </p>
               </div>
               <a href="#demo" className={styles.ctaSecondary}>

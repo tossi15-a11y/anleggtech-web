@@ -54,7 +54,7 @@ const PRODUCTS: Record<GuideProduct, ProductInfo> = {
     trademark:
       'Mini5Planner is an independent product by AnleggTech AS. It is not affiliated with, endorsed by or sponsored by DJI. DJI, DJI Fly, DJI Mini and Mavic are trademarks of SZ DJI Technology Co., Ltd.',
     image: M5P_IMAGE_EN,
-    note: `Version ${M5P_VERSION}. Windows shows a SmartScreen warning the first time, because the installer is not yet code-signed: click “More info” and then “Run anyway”.`,
+    note: `Version ${M5P_VERSION}. The Windows installer is digitally signed by Anleggtech AS.`,
   },
   siteview360: {
     name: 'SiteView360',

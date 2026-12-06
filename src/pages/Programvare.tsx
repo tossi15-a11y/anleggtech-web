@@ -153,7 +153,7 @@ const krav = [
   {
     title: 'Windows',
     description:
-      'Windows 10 eller 11, 64-bit. Installasjonsprogrammet er ikke kodesignert ennå, så Windows kan vise «Windows beskyttet PC-en». Trykk «Mer informasjon» og så «Kjør likevel».',
+      'Windows 10 eller 11, 64-bit. Appen og installasjonsprogrammet er digitalt signert med Anleggtech AS som utgiver.',
   },
   {
     title: 'Video',
@@ -293,8 +293,7 @@ export default function Programvare() {
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>
-                  Windows 10 eller 11, 64-bit. Sier Windows «Windows beskyttet PC-en», trykker du
-                  «Mer informasjon» og så «Kjør likevel».
+                  Windows 10 eller 11, 64-bit. Digitalt signert med Anleggtech AS som utgiver.
                 </p>
               </div>
               <a href="#demo" className={styles.ctaSecondary}>

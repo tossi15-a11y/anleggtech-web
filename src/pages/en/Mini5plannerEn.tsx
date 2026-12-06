@@ -386,9 +386,8 @@ export default function Mini5plannerEn() {
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>
-                  Installer, {M5P_SIZE_MB.windows} MB. Windows 10 or later, 64-bit. Windows
-                  shows a SmartScreen warning the first time. Click “More info” and then
-                  “Run anyway”. If it then says “Installation has failed”,{' '}
+                  Installer, {M5P_SIZE_MB.windows} MB. Windows 10 or later, 64-bit.
+                  Digitally signed by Anleggtech AS. If it says “Installation has failed”,{' '}
                   <a href={`#${WINDOWS_INSTALL_ID}`} className={styles.inlineLink}>here is what to do</a>.
                 </p>
               </div>

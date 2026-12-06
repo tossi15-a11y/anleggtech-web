@@ -324,8 +324,8 @@ export default function Mini5planner() {
                 </a>
                 <p className={styles.downloadNote}>
                   Installasjonsfil, {M5P_SIZE_MB.windows} MB. Windows 10 eller nyere, 64-bit.
-                  Windows viser en SmartScreen-advarsel første gang. Klikk «Mer info» og
-                  deretter «Kjør likevel». Står det etterpå «Installation has failed»,{' '}
+                  Digitalt signert med Anleggtech AS som utgiver.
+                  Står det «Installation has failed»,{' '}
                   <a href={`#${WINDOWS_INSTALLASJON_ID}`} className={styles.inlineLink}>se hva du gjør</a>.
                 </p>
               </div>
