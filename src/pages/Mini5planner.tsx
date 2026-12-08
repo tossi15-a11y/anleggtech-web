@@ -179,7 +179,7 @@ const useCases = [
       'WPML 1.0.2-eksport som DJI Fly forstår. Innebygd veiviser viser deg steg-for-steg hvordan du flytter KMZ-en til DJI RC 2 via USB-C — også på Mac.',
     points: [
       'WPML 1.0.2 — samme format som DJI Pilot 2 bruker',
-      '7 DJI Fly-droner og 3 DJI Enterprise-droner for DJI Pilot 2',
+      '7 DJI Fly-droner og 5 DJI Enterprise-droner for DJI Pilot 2',
       'Du får oppdateringer automatisk',
     ],
   },
@@ -264,6 +264,8 @@ const drones = [
   { name: 'DJI Mavic 3 Enterprise', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
   { name: 'DJI Mavic 3 Multispectral', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
   { name: 'DJI Matrice 4E', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
+  { name: 'DJI Matrice 4TD', sensor: '1/1.3" CMOS', class: 'DJI Pilot 2' },
+  { name: 'DJI Matrice 400 + Zenmuse H30/H30T', sensor: '1/1.3" CMOS', class: 'DJI Pilot 2' },
   { name: 'Egendefinert drone', sensor: 'Ditt kamera', class: 'PX4, ArduPilot og andre' },
 ]
 
@@ -408,7 +410,7 @@ export default function Mini5planner() {
             <div id="droner" className={styles.audienceBlock}>
               <h2 className={styles.audienceHeading}>Støttede droner</h2>
               <p className={styles.audienceLead}>
-                Sju DJI Fly-droner, tre DJI Enterprise-droner og en egendefinert drone for
+                Sju DJI Fly-droner, fem DJI Enterprise-droner og en egendefinert drone for
                 PX4, ArduPilot og andre, alle gratis. Appen kjenner kameraet og maksfarten til hver
                 drone og regner ut GSD og fotavtrykk. Farten settes etter hvor fort
                 kameraet lagrer bildene. Foreløpig er det bare målt på Mini 5 Pro.

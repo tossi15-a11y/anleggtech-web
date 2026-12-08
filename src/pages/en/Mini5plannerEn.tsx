@@ -54,7 +54,7 @@ const faq: { q: string; a: string; id?: string; body?: ReactNode }[] = [
   },
   {
     q: 'Which drones does it support?',
-    a: 'Seven DJI Fly drones (Mini 5 Pro, Mini 4 Pro, Air 3, Air 3S, Mavic 3, Mavic 3 Pro and Mavic 4 Pro), three DJI Enterprise drones for DJI Pilot 2 (Mavic 3 Enterprise, Mavic 3 Multispectral and Matrice 4E), and any other drone as a custom drone. For a custom drone you enter the camera or read it from your photos, and save the route as .plan for QGroundControl (PX4 and ArduPilot), .waypoints for Mission Planner, or GeoJSON and CSV. All of it is in the free version. Only the Mini 5 Pro profile has been measured in the field, and the ArduPilot export has been flown in ArduPilot’s simulator (SITL), not yet on a real PX4 or ArduPilot drone. The other profiles use published camera specs and an estimated photo interval, and you can calibrate them from your own photos with Calibrate / check flight.',
+    a: 'Seven DJI Fly drones (Mini 5 Pro, Mini 4 Pro, Air 3, Air 3S, Mavic 3, Mavic 3 Pro and Mavic 4 Pro), five DJI Enterprise drones for DJI Pilot 2 (Mavic 3 Enterprise, Mavic 3 Multispectral, Matrice 4E, Matrice 4TD and Matrice 400 with Zenmuse H30/H30T), and any other drone as a custom drone. For a custom drone you enter the camera or read it from your photos, and save the route as .plan for QGroundControl (PX4 and ArduPilot), .waypoints for Mission Planner, or GeoJSON and CSV. All of it is in the free version. Only the Mini 5 Pro profile has been measured in the field, and the ArduPilot export has been flown in ArduPilot’s simulator (SITL), not yet on a real PX4 or ArduPilot drone. The other profiles use published camera specs and an estimated photo interval, and you can calibrate them from your own photos with Calibrate / check flight.',
   },
   {
     q: 'Is it really free?',
@@ -181,7 +181,7 @@ const useCases = [
       'Exports WPML 1.0.2 KMZ files that DJI Fly can run. A step-by-step guide in the app shows how to copy the KMZ to the DJI RC 2 over USB-C, on Windows and on Mac.',
     points: [
       'WPML 1.0.2, the same format DJI Pilot 2 uses',
-      '7 DJI Fly drones and 3 DJI Enterprise drones for DJI Pilot 2',
+      '7 DJI Fly drones and 5 DJI Enterprise drones for DJI Pilot 2',
       'Updates install automatically',
     ],
   },
@@ -232,6 +232,8 @@ const drones = [
   { name: 'DJI Mavic 3 Enterprise', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
   { name: 'DJI Mavic 3 Multispectral', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
   { name: 'DJI Matrice 4E', sensor: '4/3" CMOS', class: 'DJI Pilot 2' },
+  { name: 'DJI Matrice 4TD', sensor: '1/1.3" CMOS', class: 'DJI Pilot 2' },
+  { name: 'DJI Matrice 400 + Zenmuse H30/H30T', sensor: '1/1.3" CMOS', class: 'DJI Pilot 2' },
   { name: 'Custom drone', sensor: 'Your camera', class: 'PX4, ArduPilot and others' },
 ]
 
@@ -462,7 +464,7 @@ export default function Mini5plannerEn() {
                   Measured on the Mini 5 Pro (5.2 s per 50 MP photo). The Air 3S profile
                   uses the same 5.2 s because it has a 50 MP camera of the same size, but
                   that has not been measured. The other DJI Fly profiles use an estimated
-                  2 s, and the three Enterprise profiles 0.5 to 0.7 s.
+                  2 s, and the Enterprise profiles 0.5 to 2 s.
                 </li>
                 <li>
                   <Check />
@@ -501,7 +503,7 @@ export default function Mini5plannerEn() {
             <div id="drones" className={styles.audienceBlock}>
               <h2 className={styles.audienceHeading}>Supported drones</h2>
               <p className={styles.audienceLead}>
-                Seven DJI Fly drones, three DJI Enterprise drones and a custom drone for PX4,
+                Seven DJI Fly drones, five DJI Enterprise drones and a custom drone for PX4,
                 ArduPilot and anything else, all free. The app knows each drone’s camera and
                 maximum speed and calculates GSD and footprint. Speed is set by how fast the camera saves
                 photos. So far that has only been measured on the Mini 5 Pro; the other
