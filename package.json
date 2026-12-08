@@ -39,6 +39,9 @@
     },
     "tsx": {
       "esbuild": "0.28.2"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.1.5"
     }
   }
 }
