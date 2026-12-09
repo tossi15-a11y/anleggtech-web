@@ -1,0 +1,34 @@
+.bilde {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bilde {
+    position: relative;
+    display: block;
+    margin: 0 0 0.9rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    aspect-ratio: 2 / 1;
+  }
+}
+
+.bilde img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.merke {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgba(13, 15, 20, 0.85);
+  color: var(--amber);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}

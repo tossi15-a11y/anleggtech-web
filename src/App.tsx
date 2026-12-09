@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import Navbar from './components/Navbar'
@@ -8,7 +9,7 @@ import AISection from './components/AISection'
 import Referanser from './components/Referanser'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import CookieBanner, { analyseAvslatt } from './components/CookieBanner'
+import CookieBanner from './components/CookieBanner'
 import ScrollToTop from './components/ScrollToTop'
 import Seo from './components/Seo'
 import Privacy from './pages/Privacy'
@@ -52,6 +53,7 @@ import {
   SV_GUIDE_OPENSPACE_ALT_PATH,
   SV_GUIDE_PHONE_PATH,
 } from './lib/siteview360'
+import { analyseAvslatt, metaSidevisning } from './lib/samtykke'
 
 function Home() {
   return (
@@ -82,11 +84,19 @@ function Mini5plannerRedirect() {
   return <Navigate to={{ pathname: '/mini5planner', search, hash }} replace />
 }
 
+// Meta-pikselen får én sidevisning per side, og bare etter «Godta alle» (se lib/samtykke.ts)
+function MetaSidevisning() {
+  const { pathname } = useLocation()
+  useEffect(() => metaSidevisning(pathname), [pathname])
+  return null
+}
+
 // Felles for nettleseren (BrowserRouter) og forhåndsrenderingen (StaticRouter i entry-server.tsx)
 export function AppRoutes() {
   return (
     <>
       <ScrollToTop />
+      <MetaSidevisning />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/personvern" element={<Privacy />} />

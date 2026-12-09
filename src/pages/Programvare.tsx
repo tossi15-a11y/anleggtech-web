@@ -5,9 +5,11 @@ import Navbar from '../components/Navbar'
 import Seo, { BASE_URL } from '../components/Seo'
 import Footer from '../components/Footer'
 import SendLenke from '../components/SendLenke'
+import TurBilde from '../components/TurBilde'
 import Trygghet from '../components/Trygghet'
 import { Arrow, Check } from '../components/Icons'
 import { annonsekilde } from '../lib/annonsekilde'
+import { metaKjop, metaNedlasting } from '../lib/samtykke'
 import {
   SV_ALTERNATES,
   SV_BUY_PRO_URL,
@@ -25,7 +27,10 @@ import shared from './en/Mini5plannerEn.module.css'
 import media from './Mini5plannerMedia.module.css'
 import own from './en/Siteview360En.module.css'
 
-const nedlasting = (plattform: string) => () => track('SiteView360 nedlasting', { plattform, annonse: annonsekilde() })
+const nedlasting = (plattform: string) => () => {
+  track('SiteView360 nedlasting', { plattform, annonse: annonsekilde() })
+  metaNedlasting('siteview360', plattform)
+}
 
 const PRO_BESKRIVELSE =
   'Engangskjøp: ubegrenset antall turer og bilder, før/etter-sammenligning, eget firmanavn og logo på deling, eksport og rapport, og alle 1.x-oppdateringer. Mva inkludert.'
@@ -249,7 +254,7 @@ export default function Programvare() {
         jsonLd={jsonLd}
       />
       <Navbar />
-      <main className={styles.main}>
+      <main className={`${styles.main} ${own.mainMobil}`}>
 
         <section id="siteview360" className={`${styles.hero} ${own.heroMobil}`}>
           <div className={`container ${styles.heroInner}`}>
@@ -259,10 +264,11 @@ export default function Programvare() {
                 In English
               </Link>
             </div>
-            <span className={styles.tag}>360°-dokumentasjon av byggeplassen</span>
+            <span className={`${styles.tag} ${own.tagMobil}`}>360°-dokumentasjon av byggeplassen</span>
             <h1 className={`${styles.title} ${own.tittelMobil}`}>
               Film en rask runde over plassen. <span className={styles.accent}>Turen lages automatisk.</span>
             </h1>
+            <TurBilde sprak="nb" />
             <SendLenke sprak="nb" />
             <p className={styles.subtitle}>
               SiteView360 gjør videoen fra en gåtur om til en tur du klikker deg gjennom, som i Street
@@ -493,7 +499,7 @@ export default function Programvare() {
                   <span className={styles.proAmount}>990 kr</span> – engangskjøp, mva inkludert
                 </p>
                 <p className={styles.proPriceSmall}>Ingen abonnement og ingen fornyelse. Lisensen gjelder på høyst tre maskiner.</p>
-                <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => track('SiteView360 kjøp Pro', { annonse: annonsekilde() })}>
+                <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => { track('SiteView360 kjøp Pro', { annonse: annonsekilde() }); metaKjop('siteview360') }}>
                   Kjøp Pro
                   <Arrow />
                 </a>

@@ -5,8 +5,10 @@ import Navbar from '../../components/Navbar'
 import Seo, { BASE_URL } from '../../components/Seo'
 import Footer from '../../components/Footer'
 import SendLenke from '../../components/SendLenke'
+import TurBilde from '../../components/TurBilde'
 import Trygghet from '../../components/Trygghet'
 import { annonsekilde } from '../../lib/annonsekilde'
+import { metaKjop, metaNedlasting } from '../../lib/samtykke'
 import { Arrow, Check } from '../../components/Icons'
 import {
   SV_ALTERNATES,
@@ -36,7 +38,10 @@ const PRO_DESCRIPTION =
 
 const FLOW = ['Film a quick walk', 'The tour is made automatically', 'A Street View-style tour', 'Ready as documentation']
 
-const downloadEvent = (plattform: string) => () => track('SiteView360 nedlasting', { plattform, annonse: annonsekilde() })
+const downloadEvent = (plattform: string) => () => {
+  track('SiteView360 nedlasting', { plattform, annonse: annonsekilde() })
+  metaNedlasting('siteview360', plattform)
+}
 
 // a er ren tekst til FAQPage i strukturert data; body vises på siden når svaret trenger lenker
 const faq: { q: string; a: string; body?: ReactNode }[] = [
@@ -373,7 +378,7 @@ export default function Siteview360En() {
         jsonLd={jsonLd}
       />
       <Navbar lang="en" basePath={SV_EN_PATH} />
-      <main className={styles.main}>
+      <main className={`${styles.main} ${own.mainMobil}`}>
 
         <section id="download" className={`${styles.hero} ${own.heroMobil}`}>
           <div className={`container ${styles.heroInner}`}>
@@ -383,10 +388,11 @@ export default function Siteview360En() {
                 På norsk
               </Link>
             </div>
-            <span className={styles.tag}>360° site documentation</span>
+            <span className={`${styles.tag} ${own.tagMobil}`}>360° site documentation</span>
             <h1 className={`${styles.title} ${own.tittelMobil}`}>
               Film the site with a 360 camera or your phone. <span className={styles.accent}>Get a tour you can click through.</span>
             </h1>
+            <TurBilde sprak="en" />
             <SendLenke sprak="en" />
             <p className={styles.subtitle}>
               SiteView360 turns a video of a site walk into a Street View-style tour. You
@@ -632,7 +638,7 @@ export default function Siteview360En() {
                 </p>
                 <p className={styles.proPriceSmall}>In Norway: 990 NOK. Checkout picks the currency for your country.</p>
                 <p className={styles.proPriceSmall}>Try it first: the 14-day Pro trial starts the first time you open the app.</p>
-                <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => track('SiteView360 kjøp Pro', { annonse: annonsekilde() })}>
+                <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => { track('SiteView360 kjøp Pro', { annonse: annonsekilde() }); metaKjop('siteview360') }}>
                   Buy Pro
                   <Arrow />
                 </a>

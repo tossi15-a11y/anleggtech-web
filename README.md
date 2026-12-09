@@ -14,6 +14,11 @@ Mini5Planner (norsk og engelsk med guider, og åtte andre språk), SiteView360 (
   språksidene), Kontakt sendt, Notert pilot, Notert Takst beta, Notert Takst innlogging,
   GitHub, Få tilbud, SiteView360 nedlasting, SiteView360 kjøp Pro og SiteView360 demo.
   «Kun nødvendige» i banneret stopper alt (`beforeSend` i `src/App.tsx`)
+- Meta-pikselen (`src/lib/samtykke.ts`) lastes bare etter «Godta alle» i banneret. Den sender
+  `PageView`, `Lead` når nedlastingslenka er sendt (`src/lib/lenkePaEpost.ts`), den egendefinerte
+  `Nedlasting` og `InitiateCheckout` ved «Kjøp Pro», med `content_category` `siteview360` eller
+  `mini5planner`. Valget endres fra bunnteksten. Testene står i `scripts/samtykke.test.mjs` og
+  `scripts/lenke-pa-epost.test.mjs`
 
 ## Kommandoer
 
@@ -62,6 +67,8 @@ hvis den mangler i `vercel.json` eller sitemap. Omdirigeringer står i `redirect
 - `trailingSlash: false`
 
 ## Miljøvariabler (Vercel)
+
+- `VITE_META_PIXEL_ID` – valgfri. Overstyrer piksel-ID-en `1190444550303764` ved bygging
 
 - `RESEND_API_KEY` – påkrevd for kontaktskjemaet
 - `GITHUB_TOKEN` – valgfri. Windows-nedlastingene (installasjonsfil og zip) slår opp filnavnet

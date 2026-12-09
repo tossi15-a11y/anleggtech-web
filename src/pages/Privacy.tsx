@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Seo from '../components/Seo'
 import Footer from '../components/Footer'
+import { visSamtykke } from '../lib/samtykke'
 import styles from './Privacy.module.css'
 
 export default function Privacy() {
@@ -28,7 +29,7 @@ export default function Privacy() {
           <header className={styles.header}>
             <span className={styles.tag}>Juridisk</span>
             <h1 className={styles.title}>Personvernerklæring</h1>
-            <p className={styles.subtitle}>Sist oppdatert: 30. november 2026</p>
+            <p className={styles.subtitle}>Sist oppdatert: 9. desember 2026</p>
           </header>
 
           <div className={styles.content}>
@@ -92,6 +93,10 @@ export default function Privacy() {
                 kan telle forespørslene. IP-adressen brukes i inntil en time til å bremse misbruk
                 og lagres ikke.
               </p>
+              <p>
+                <strong>Meta-pikselen (bare hvis du velger «Godta alle»).</strong> Da får Meta
+                opplysninger om besøket ditt, se punkt 7.
+              </p>
             </section>
 
             <section className={styles.section}>
@@ -104,6 +109,7 @@ export default function Privacy() {
                 <li>Beskytte kontaktskjemaet mot søppelpost og misbruk</li>
                 <li>Levere og håndheve lisenser for programvaren vår (prøveperiode og antall maskiner)</li>
                 <li>Sende nedlastingslenke på e-post når du ber om det</li>
+                <li>Måle og forbedre annonsene våre på Facebook og Instagram, bare hvis du har godtatt det (se punkt 7)</li>
               </ul>
               <p>
                 Vi bruker ikke personopplysningene til automatisert beslutningstaking,
@@ -129,6 +135,11 @@ export default function Privacy() {
                   <strong>Avtale</strong> (artikkel 6 nr. 1 bokstav b) — for å levere lisensen du har
                   kjøpt, og berettiget interesse i å hindre misbruk av lisenser og prøveperioder.
                 </li>
+                <li>
+                  <strong>Samtykke</strong> (artikkel 6 nr. 1 bokstav a, og ekomloven for
+                  informasjonskapslene) — for Meta-pikselen. Du gir samtykket med «Godta alle» og
+                  kan trekke det når som helst, se punkt 7.
+                </li>
               </ul>
             </section>
 
@@ -138,6 +149,11 @@ export default function Privacy() {
                 Personopplysninger fra kontaktskjemaet slettes senest <strong>12 måneder</strong> etter
                 at henvendelsen er besvart og saken er avsluttet, med mindre annet er påkrevd av
                 lovgivningen eller du har samtykket til lengre oppbevaring.
+              </p>
+              <p>
+                Informasjonskapslene fra Meta-pikselen (<code>_fbp</code> og <code>_fbc</code>)
+                varer i 90 dager, eller til du trekker samtykket. Hvor lenge Meta lagrer det Meta
+                har mottatt, står i Metas personvernerklæring.
               </p>
             </section>
 
@@ -155,10 +171,18 @@ export default function Privacy() {
                 <li><strong>GitHub</strong> — nedlastingene av Mini5Planner og SiteView360 ligger der, og GitHub mottar IP-adressen din når du laster ned.</li>
                 <li><strong>Stripe</strong> — kjøp av Mini5Planner Pro og SiteView360 Pro betales hos Stripe, som behandler betalingsopplysningene.</li>
                 <li><strong>OpenStreetMap</strong> — kartet i SiteView360-demoen henter kartbilder fra OpenStreetMaps servere, som da mottar IP-adressen din.</li>
+                <li><strong>Meta Platforms Ireland Ltd.</strong> — mottar opplysningene fra Meta-pikselen, bare hvis du har valgt «Godta alle» (se punkt 7).</li>
               </ul>
               <p>
                 Leverandørene behandler opplysningene på vegne av AnleggTech AS, bortsett fra
-                Stripe, GitHub og OpenStreetMap, som er selvstendig ansvarlige for sin del.
+                Stripe, GitHub og OpenStreetMap, som er selvstendig ansvarlige for sin del. For
+                Meta-pikselen er vi og Meta felles behandlingsansvarlige for innsamlingen på
+                nettstedet og overføringen til Meta. Hva Meta gjør med opplysningene etterpå, er
+                Metas eget ansvar og står i{' '}
+                <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  Metas personvernerklæring
+                </a>
+                . Meta kan overføre opplysningene til USA.
               </p>
               <p>
                 Vi overfører ikke personopplysninger til land utenfor EU/EØS uten at
@@ -169,11 +193,37 @@ export default function Privacy() {
             <section className={styles.section}>
               <h2>7. Informasjonskapsler (cookies)</h2>
               <p>
-                Nettstedet setter ingen informasjonskapsler. Det eneste vi lagrer på enheten
-                din, er valget ditt i banneret («Kun nødvendige» eller «Godta alle»), i
-                nettleserens lokale lager under navnet <code>anleggtech_cookie_consent</code>,
-                så vi ikke spør på nytt. Du kan slette det ved å tømme nettstedsdataene i
-                nettleseren.
+                Uten samtykke setter nettstedet ingen informasjonskapsler. Valget ditt i banneret
+                («Kun nødvendige» eller «Godta alle») lagres i nettleserens lokale lager under
+                navnet <code>anleggtech_cookie_consent</code>, så vi ikke spør på nytt. Du kan
+                slette det ved å tømme nettstedsdataene i nettleseren.
+              </p>
+              <p>
+                <strong>Meta-pikselen:</strong> Velger du «Godta alle», laster nettstedet
+                Meta-pikselen fra Meta (connect.facebook.net). Vi bruker den til å se hvilke
+                annonser på Facebook og Instagram som fører til at folk ber om nedlastingslenka,
+                laster ned eller kjøper, og til at Meta kan vise annonsene til folk som har nytte
+                av dem. Pikselen setter informasjonskapselen <code>_fbp</code> (en tilfeldig kode
+                for nettleseren) og, når du kom fra en annonse, <code>_fbc</code> (hvilket
+                annonseklikk du kom fra). Den sender til Meta hvilken side du ser på, IP-adressen
+                din, opplysninger om nettleseren og enheten, og disse hendelsene: sidevisning, at
+                du fikk nedlastingslenka på e-post (ikke adressen), klikk på nedlasting av
+                SiteView360 eller Mini5Planner, og klikk på «Kjøp Pro». Er du innlogget på
+                Facebook eller Instagram i samme nettleser, kan Meta koble besøket til kontoen din.
+              </p>
+              <p>
+                Velger du «Kun nødvendige» eller ikke svarer, lastes ikke pikselen, og ingenting
+                sendes til Meta.
+              </p>
+              <p>
+                <strong>Trekke samtykket:</strong>{' '}
+                <button type="button" className={styles.linkButton} onClick={visSamtykke}>
+                  Endre valget
+                </button>{' '}
+                (eller «Innstillinger for informasjonskapsler» nederst på siden) og velg «Kun
+                nødvendige». Da slutter pikselen å sende, og
+                informasjonskapslene <code>_fbp</code> og <code>_fbc</code> slettes. Det Meta
+                allerede har mottatt, kan du be Meta om å slette.
               </p>
               <p>
                 <strong>Besøksstatistikk:</strong> Vi bruker Vercel Web Analytics til å telle
@@ -222,6 +272,10 @@ export default function Privacy() {
                 <li>
                   <strong>Innsigelse:</strong> Du kan protestere mot behandling basert på
                   berettiget interesse.
+                </li>
+                <li>
+                  <strong>Trekke samtykke:</strong> Du kan når som helst trekke samtykket til
+                  Meta-pikselen, se punkt 7.
                 </li>
               </ul>
               <p>

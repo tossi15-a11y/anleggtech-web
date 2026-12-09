@@ -8,6 +8,7 @@ import { Arrow } from '../../components/Icons'
 import { DOWNLOAD_MAC_URL, DOWNLOAD_WINDOWS_URL, EN_PATH, M5P_VERSION, formatDate as formatDateLang } from '../../lib/mini5planner'
 import { SV_DOWNLOAD_MAC_URL, SV_DOWNLOAD_WINDOWS_URL, SV_EN_PATH, SV_TRADEMARK } from '../../lib/siteview360'
 import { annonsekilde } from '../../lib/annonsekilde'
+import { metaNedlasting } from '../../lib/samtykke'
 import styles from './Guide.module.css'
 
 export type GuideProduct = 'mini5planner' | 'siteview360'
@@ -47,8 +48,8 @@ const PRODUCTS: Record<GuideProduct, ProductInfo> = {
     ctaText:
       'Free for Mac and Windows. Draw the area, pick a template and export a KMZ for DJI Fly. The speed is set so the camera keeps up.',
     downloads: [
-      { label: 'Download for Mac', href: DOWNLOAD_MAC_URL, onClick: () => track('Nedlasting', { plattform: 'mac' }) },
-      { label: 'Download for Windows', href: DOWNLOAD_WINDOWS_URL, onClick: () => track('Nedlasting', { plattform: 'windows' }) },
+      { label: 'Download for Mac', href: DOWNLOAD_MAC_URL, onClick: () => { track('Nedlasting', { plattform: 'mac' }); metaNedlasting('mini5planner', 'mac') } },
+      { label: 'Download for Windows', href: DOWNLOAD_WINDOWS_URL, onClick: () => { track('Nedlasting', { plattform: 'windows' }); metaNedlasting('mini5planner', 'windows') } },
     ],
     moreLabel: 'More about Mini5Planner and Pro',
     trademark:
@@ -63,8 +64,8 @@ const PRODUCTS: Record<GuideProduct, ProductInfo> = {
     ctaText:
       'For Mac and Windows. Import video from a 360 camera or a phone and click through the site image by image. Everything stays on your computer. New users get 14 days of Pro free; after that, the free edition makes one tour with up to 60 images.',
     downloads: [
-      { label: 'Download for Mac', href: SV_DOWNLOAD_MAC_URL, onClick: () => track('SiteView360 nedlasting', { plattform: 'mac', annonse: annonsekilde() }) },
-      { label: 'Download for Windows', href: SV_DOWNLOAD_WINDOWS_URL, onClick: () => track('SiteView360 nedlasting', { plattform: 'windows', annonse: annonsekilde() }) },
+      { label: 'Download for Mac', href: SV_DOWNLOAD_MAC_URL, onClick: () => { track('SiteView360 nedlasting', { plattform: 'mac', annonse: annonsekilde() }); metaNedlasting('siteview360', 'mac') } },
+      { label: 'Download for Windows', href: SV_DOWNLOAD_WINDOWS_URL, onClick: () => { track('SiteView360 nedlasting', { plattform: 'windows', annonse: annonsekilde() }); metaNedlasting('siteview360', 'windows') } },
     ],
     moreLabel: 'More about SiteView360, the demo and Pro',
     trademark: SV_TRADEMARK,

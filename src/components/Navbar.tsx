@@ -56,6 +56,8 @@ export default function Navbar({
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
+    // Siden kan åpnes allerede nedskrollet (anker i adressen), før lytteren finnes
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])

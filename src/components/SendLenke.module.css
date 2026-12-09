@@ -97,3 +97,87 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Fast knapp nederst på berøringsskjerm når feltet er ute av syne. Skjules mens
+   samtykkebanneret er åpent (CookieBanner setter data-samtykke-apent på <html>) */
+.fast {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .fast {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1500;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(13, 15, 20, 0.94);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 250ms ease, visibility 0s linear 250ms;
+  }
+
+  .fastVis {
+    transform: none;
+    visibility: visible;
+    transition: transform 250ms ease;
+  }
+
+  :global(html[data-samtykke-apent]) .fast {
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+
+  .boks {
+    margin-bottom: 1.25rem;
+    padding: 0.7rem 0.9rem 0.8rem;
+  }
+
+  .tittel {
+    font-size: 0.95rem;
+  }
+
+  .rad {
+    margin-top: 0.45rem;
+  }
+
+  .felt,
+  .knapp {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .ingress {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .personvern {
+    line-height: 1.4;
+  }
+}
+
+.fastKnapp {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--amber);
+  color: #0a0a0a;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fast {
+    transition: none;
+  }
+}

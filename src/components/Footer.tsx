@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { EN_PATH } from '../lib/mini5planner'
 import { SV_EN_PATH } from '../lib/siteview360'
 import { TERMS_EN_PATH, TERMS_NB_PATH } from '../lib/vilkar'
+import { visSamtykke } from '../lib/samtykke'
 import styles from './Footer.module.css'
 
 const navLinks = [
@@ -170,6 +171,11 @@ export default function Footer({ lang = 'nb', product = 'mini5planner' }: { lang
                       Privacy and cookies (in Norwegian)
                     </Link>
                   </li>
+                  <li>
+                    <button type="button" className={`${styles.link} ${styles.linkButton}`} onClick={visSamtykke}>
+                      Cookie settings
+                    </button>
+                  </li>
                 </>
               ) : (
                 <>
@@ -184,9 +190,9 @@ export default function Footer({ lang = 'nb', product = 'mini5planner' }: { lang
                     </Link>
                   </li>
                   <li>
-                    <Link to="/personvern" className={styles.link}>
-                      Informasjonskapsler
-                    </Link>
+                    <button type="button" className={`${styles.link} ${styles.linkButton}`} onClick={visSamtykke}>
+                      Innstillinger for informasjonskapsler
+                    </button>
                   </li>
                 </>
               )}

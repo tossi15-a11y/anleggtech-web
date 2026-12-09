@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
+import { metaKjop, metaNedlasting } from '../../lib/samtykke'
 import Navbar from '../../components/Navbar'
 import Seo, { BASE_URL, M5P_IMAGE_EN } from '../../components/Seo'
 import Footer from '../../components/Footer'
@@ -78,7 +79,7 @@ const faq: { q: string; a: string; id?: string; body?: ReactNode }[] = [
         </p>
         <p>
           Or skip the installer:{' '}
-          <a href={DOWNLOAD_WINDOWS_ZIP_URL} className={styles.inlineLink} onClick={() => track('Nedlasting', { plattform: 'windows-zip' })}>
+          <a href={DOWNLOAD_WINDOWS_ZIP_URL} className={styles.inlineLink} onClick={() => { track('Nedlasting', { plattform: 'windows-zip' }); metaNedlasting('mini5planner', 'windows-zip') }}>
             download the zip version
           </a>
           , unzip it and start Mini5Planner.exe in the folder. It uses the same settings and Pro
@@ -376,14 +377,14 @@ export default function Mini5plannerEn() {
             </p>
             <div className={`${styles.heroCtas} ${styles.downloadCtas}`}>
               <div className={styles.downloadOption}>
-                <a href={DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={() => track('Nedlasting', { plattform: 'mac' })}>
+                <a href={DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={() => { track('Nedlasting', { plattform: 'mac' }); metaNedlasting('mini5planner', 'mac') }}>
                   Download free for Mac
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>Apple-notarized DMG, {M5P_SIZE_MB.mac} MB. macOS 11 or later, Apple silicon or Intel.</p>
               </div>
               <div className={styles.downloadOption}>
-                <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => track('Nedlasting', { plattform: 'windows' })}>
+                <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => { track('Nedlasting', { plattform: 'windows' }); metaNedlasting('mini5planner', 'windows') }}>
                   Download free for Windows
                   <Arrow />
                 </a>
@@ -622,7 +623,7 @@ export default function Mini5plannerEn() {
                   <span className={styles.proAmount}>$19 / €19 / £17</span> – one computer, one-time purchase, tax included
                 </p>
                 <p className={styles.proPriceSmall}>In Norway: 199 NOK. Checkout picks the currency for your country.</p>
-                <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Kjøp Pro')}>
+                <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => { track('Kjøp Pro'); metaKjop('mini5planner') }}>
                   Buy Pro
                   <Arrow />
                 </a>

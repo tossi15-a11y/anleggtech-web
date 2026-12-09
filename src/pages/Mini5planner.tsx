@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
+import { metaKjop, metaNedlasting } from '../lib/samtykke'
 import Navbar from '../components/Navbar'
 import Seo, { M5P_IMAGE_NB } from '../components/Seo'
 import Footer from '../components/Footer'
@@ -60,7 +61,7 @@ const faq: { q: string; a: string; id?: string; body?: ReactNode }[] = [
         </p>
         <p>
           Eller hopp over installasjonen:{' '}
-          <a href={DOWNLOAD_WINDOWS_ZIP_URL} className={styles.inlineLink} onClick={() => track('Nedlasting', { plattform: 'windows-zip' })}>
+          <a href={DOWNLOAD_WINDOWS_ZIP_URL} className={styles.inlineLink} onClick={() => { track('Nedlasting', { plattform: 'windows-zip' }); metaNedlasting('mini5planner', 'windows-zip') }}>
             last ned zip-versjonen
           </a>
           , pakk den ut og start Mini5Planner.exe i mappa. Den bruker de samme
@@ -313,14 +314,14 @@ export default function Mini5planner() {
             </p>
             <div className={`${styles.heroCtas} ${styles.downloadCtas}`}>
               <div className={styles.downloadOption}>
-                <a href={DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={() => track('Nedlasting', { plattform: 'mac' })}>
+                <a href={DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={() => { track('Nedlasting', { plattform: 'mac' }); metaNedlasting('mini5planner', 'mac') }}>
                   Last ned gratis for Mac
                   <Arrow />
                 </a>
                 <p className={styles.downloadNote}>Apple-notarisert DMG, {M5P_SIZE_MB.mac} MB. macOS 11 eller nyere, Apple silicon eller Intel.</p>
               </div>
               <div className={styles.downloadOption}>
-                <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => track('Nedlasting', { plattform: 'windows' })}>
+                <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => { track('Nedlasting', { plattform: 'windows' }); metaNedlasting('mini5planner', 'windows') }}>
                   Last ned gratis for Windows
                   <Arrow />
                 </a>
@@ -528,7 +529,7 @@ export default function Mini5planner() {
                   <span className={styles.proAmount}>199 kr</span> – én maskin, engangskjøp, mva inkludert
                 </p>
                 <p className={styles.proPriceSmall}>Andre valutaer: €19 / $19 / £17</p>
-                <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Kjøp Pro')}>
+                <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => { track('Kjøp Pro'); metaKjop('mini5planner') }}>
                   Kjøp Pro
                   <Arrow />
                 </a>

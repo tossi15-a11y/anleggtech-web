@@ -1,16 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { lagreSamtykke, lesSamtykke, VIS_SAMTYKKE } from '../lib/samtykke'
 import styles from './CookieBanner.module.css'
-
-const STORAGE_KEY = 'anleggtech_cookie_consent'
-
-export function analyseAvslatt() {
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'necessary'
-  } catch {
-    return false
-  }
-}
 
 export default function CookieBanner() {
   const english = useLocation().pathname.startsWith('/en/')
@@ -18,16 +9,24 @@ export default function CookieBanner() {
   const [hiding, setHiding] = useState(false)
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (!stored) {
-      // Slight delay so it doesn't flash on load
-      const timer = setTimeout(() => setVisible(true), 600)
-      return () => clearTimeout(timer)
+    const vis = () => {
+      setHiding(false)
+      setVisible(true)
+    }
+    window.addEventListener(VIS_SAMTYKKE, vis)
+    const timer = lesSamtykke() ? undefined : setTimeout(vis, 600)
+    return () => {
+      window.removeEventListener(VIS_SAMTYKKE, vis)
+      clearTimeout(timer)
     }
   }, [])
 
-  const dismiss = (type: 'all' | 'necessary') => {
-    localStorage.setItem(STORAGE_KEY, type)
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-samtykke-apent', visible && !hiding)
+  }, [visible, hiding])
+
+  const velg = (valg: 'alle' | 'nodvendige') => {
+    lagreSamtykke(valg)
     setHiding(true)
     setTimeout(() => setVisible(false), 400)
   }
@@ -39,28 +38,22 @@ export default function CookieBanner() {
       <div className={styles.inner}>
         {english ? (
           <p className={styles.text}>
-            We don’t use cookies. We count visits anonymously with Vercel Web Analytics. Choose
-            “Necessary only” if you don’t want to be counted. See our{' '}
-            <Link to="/personvern" className={styles.link} hrefLang="nb">privacy policy</Link> (in Norwegian).
+            “Accept all” turns on the Meta pixel, which measures our ads (cookies, data sent to
+            Meta), and anonymous visit counting. “Necessary only” turns both off.{' '}
+            <Link to="/personvern" className={styles.link} hrefLang="nb">Privacy policy</Link> (Norwegian)
           </p>
         ) : (
           <p className={styles.text}>
-            Vi bruker ingen informasjonskapsler. Vi teller besøk anonymt med Vercel Web Analytics.
-            Velg «Kun nødvendige» hvis du ikke vil telles. Les mer i{' '}
-            <Link to="/personvern" className={styles.link}>personvernerklæringen</Link>.
+            «Godta alle» slår på Meta-pikselen, som måler annonsene våre (informasjonskapsler,
+            data til Meta), og anonym besøkstelling. «Kun nødvendige» slår av begge.{' '}
+            <Link to="/personvern" className={styles.link}>Personvern</Link>
           </p>
         )}
         <div className={styles.actions}>
-          <button
-            className={styles.btnSecondary}
-            onClick={() => dismiss('necessary')}
-          >
+          <button type="button" className={styles.btn} onClick={() => velg('nodvendige')}>
             {english ? 'Necessary only' : 'Kun nødvendige'}
           </button>
-          <button
-            className={styles.btnPrimary}
-            onClick={() => dismiss('all')}
-          >
+          <button type="button" className={styles.btn} onClick={() => velg('alle')}>
             {english ? 'Accept all' : 'Godta alle'}
           </button>
         </div>

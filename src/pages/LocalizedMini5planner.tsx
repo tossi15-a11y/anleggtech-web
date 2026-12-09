@@ -1,4 +1,5 @@
 import { track } from '@vercel/analytics'
+import { metaKjop, metaNedlasting } from '../lib/samtykke'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Seo, { BASE_URL } from '../components/Seo'
@@ -168,8 +169,8 @@ export default function LocalizedMini5planner({ language }: { language: Localize
             <h1 className={styles.title}>{copy.heading} <span className={styles.accent}>{copy.accent}</span></h1>
             <p className={styles.subtitle}>{copy.intro}</p>
             <div className={`${styles.heroCtas} ${styles.downloadCtas}`}>
-              <a href={DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={() => track('Nedlasting', { plattform: 'mac', language })}>{copy.mac}<Arrow /></a>
-              <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => track('Nedlasting', { plattform: 'windows', language })}>{copy.windows}<Arrow /></a>
+              <a href={DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={() => { track('Nedlasting', { plattform: 'mac', language }); metaNedlasting('mini5planner', 'mac') }}>{copy.mac}<Arrow /></a>
+              <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => { track('Nedlasting', { plattform: 'windows', language }); metaNedlasting('mini5planner', 'windows') }}>{copy.windows}<Arrow /></a>
               <a href="#pro" className={styles.ctaSecondary}>{copy.proLink}</a>
             </div>
             <p className={styles.heroSubnote}>{copy.free} <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
@@ -193,7 +194,7 @@ export default function LocalizedMini5planner({ language }: { language: Localize
             <div className={styles.productHeader}><span className={styles.productLabel}>{copy.proLabel}</span><h2 className={styles.productHeading}>{copy.proHeading}</h2><p className={styles.productLead}>{copy.proText}</p></div>
             <ul className={styles.useCasePoints}>{copy.proPoints.map((point) => <li key={point}><Check />{point}</li>)}</ul>
             <div className={styles.heroCtas}>
-              <a href={BUY_PRO_URL} className={styles.ctaPrimary} rel="nofollow" onClick={() => track('Kjop Pro', { language })}>{copy.buy}<Arrow /></a>
+              <a href={BUY_PRO_URL} className={styles.ctaPrimary} rel="nofollow" onClick={() => { track('Kjop Pro', { language }); metaKjop('mini5planner') }}>{copy.buy}<Arrow /></a>
               <a href={BUY_TEAM_PRO_URL} className={styles.ctaSecondary} rel="nofollow" onClick={() => track('Team licenses', { language })}>Team licenses: 5, 10 or 25 computers</a>
             </div>
             <p className={styles.heroSubnote}>{copy.lifetime}</p>

@@ -191,16 +191,34 @@
 /* Telefon: mindre luft øverst, så e-postfeltet ligger over samtykkelinja i Facebooks nettleser.
    Dobbel klasse fordi Programvare.module.css har samme vekt */
 @media (hover: none) and (pointer: coarse) and (max-width: 640px) {
+  /* Toppmenyen er rundt 64 px høy på telefon */
+  .mainMobil.mainMobil {
+    padding-top: 4rem;
+  }
+
   .heroMobil.heroMobil {
-    padding-top: 1rem;
+    padding-top: 0.5rem;
   }
 
   .heroMobil .backRowMobil.backRowMobil {
-    margin-bottom: 0.75rem;
+    justify-content: flex-end;
+    margin-bottom: 0.25rem;
+  }
+
+  /* Firmanavnet står alt i toppmenyen; språklenka blir stående */
+  .heroMobil .backRowMobil > :first-child {
+    display: none;
   }
 
   .heroMobil .tittelMobil.tittelMobil {
-    font-size: 1.75rem;
-    margin-bottom: 0.9rem;
+    font-size: 1.625rem;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+
+  .heroMobil .tagMobil.tagMobil {
+    font-size: 0.6875rem;
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 0.7rem;
   }
 }

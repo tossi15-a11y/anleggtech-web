@@ -85,6 +85,12 @@
   transition: color var(--transition);
 }
 
+.linkButton {
+  padding: 0;
+  text-align: left;
+  line-height: inherit;
+}
+
 .link:hover {
   color: var(--text-primary);
 }
