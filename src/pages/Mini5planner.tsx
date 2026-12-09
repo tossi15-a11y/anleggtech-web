@@ -525,7 +525,7 @@ export default function Mini5planner() {
 
               <div className={styles.proCard}>
                 <p className={styles.proPrice}>
-                  <span className={styles.proAmount}>199 kr</span> – engangskjøp, mva inkludert
+                  <span className={styles.proAmount}>199 kr</span> – én maskin, engangskjøp, mva inkludert
                 </p>
                 <p className={styles.proPriceSmall}>Andre valutaer: €19 / $19 / £17</p>
                 <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Kjøp Pro')}>
@@ -563,7 +563,7 @@ export default function Mini5planner() {
                   <span className={styles.howStep}>3</span>
                   <div>
                     <strong>Lim inn nøkkelen</strong>
-                    <p>Lim inn lisensnøkkelen og trykk «Aktiver». Maskinen må være på nett når du aktiverer. Etterpå virker Pro uten nett, på inntil tre maskiner per lisens.</p>
+                    <p>Lim inn lisensnøkkelen og trykk «Aktiver». Maskinen må være på nett når du aktiverer. Etterpå virker Pro uten nett. Lisensen gjelder én maskin, og «Fjern lisens» flytter den til en annen. Teamlisensene gjelder 5, 10 eller 25 maskiner.</p>
                   </div>
                 </li>
               </ol>

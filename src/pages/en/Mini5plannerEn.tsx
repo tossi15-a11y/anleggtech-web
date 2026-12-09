@@ -619,7 +619,7 @@ export default function Mini5plannerEn() {
 
               <div className={styles.proCard}>
                 <p className={styles.proPrice}>
-                  <span className={styles.proAmount}>$19 / €19 / £17</span> – one-time purchase, tax included
+                  <span className={styles.proAmount}>$19 / €19 / £17</span> – one computer, one-time purchase, tax included
                 </p>
                 <p className={styles.proPriceSmall}>In Norway: 199 NOK. Checkout picks the currency for your country.</p>
                 <a href={BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('Kjøp Pro')}>
@@ -658,7 +658,7 @@ export default function Mini5plannerEn() {
                   <span className={styles.howStep}>3</span>
                   <div>
                     <strong>Paste the key</strong>
-                    <p>Copy the key (or the whole email) and click “Paste”. The app finds the key and activates Pro right away. The “Activate in Mini5Planner” button on the receipt page does the same. The computer needs to be online to activate; after that Pro works offline, on up to three computers per license.</p>
+                    <p>Copy the key (or the whole email) and click “Paste”. The app finds the key and activates Pro right away. The “Activate in Mini5Planner” button on the receipt page does the same. The computer needs to be online to activate; after that Pro works offline. A license covers one computer, and “Remove license” moves it to another. Team licenses cover 5, 10 or 25 computers.</p>
                   </div>
                 </li>
               </ol>

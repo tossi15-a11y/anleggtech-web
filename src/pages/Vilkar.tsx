@@ -7,7 +7,7 @@ import { SV_EN_PATH, SV_NB_PATH } from '../lib/siteview360'
 import { ORG, REFUND_DAYS, TERMS_ALTERNATES, TERMS_EN_PATH, TERMS_NB_PATH } from '../lib/vilkar'
 import styles from './Privacy.module.css'
 
-const OPPDATERT = { nb: '30. november 2026', en: '30 November 2026' }
+const OPPDATERT = { nb: '10. desember 2026', en: '10 December 2026' }
 const NOTERT_VILKAR = 'https://notert.anleggtech.no/vilkar'
 
 function Norsk() {
@@ -63,8 +63,11 @@ function Norsk() {
             maskiner.
           </li>
           <li>
-            Nøkkelen aktiveres på nett og kan være aktiv på høyst tre maskiner om gangen. Med «Fjern
-            lisens» i programmet frigjør du en plass, så du kan flytte lisensen til en annen maskin.
+            Nøkkelen aktiveres på nett og kan være aktiv på et fast antall maskiner om gangen: én for
+            Mini5Planner Pro, 5, 10 eller 25 for en teamlisens til Mini5Planner Pro, og tre for
+            SiteView360 Pro. Mini5Planner Pro kjøpt før 10. desember 2026 gjelder fortsatt på tre
+            maskiner. Med «Fjern lisens» i programmet frigjør du en plass, så du kan flytte lisensen
+            til en annen maskin.
           </li>
           <li>
             Etter aktiveringen virker Pro også uten nett. Programmet fornyer aktiveringen når det er på
@@ -212,8 +215,11 @@ function English() {
           <li>The licence key is sent by email right after the purchase, and is also shown on the thank-you page.</li>
           <li>The licence is for the buyer: one person, or one company using it on its own computers.</li>
           <li>
-            The key is activated online and can be active on up to three computers at a time. “Remove
-            licence” in the app frees a place, so you can move the licence to another computer.
+            The key is activated online and can be active on a fixed number of computers at a time: one
+            for Mini5Planner Pro, 5, 10 or 25 for a Mini5Planner Pro team licence, and three for
+            SiteView360 Pro. Mini5Planner Pro bought before 10 December 2026 still covers three
+            computers. “Remove licence” in the app frees a place, so you can move the licence to
+            another computer.
           </li>
           <li>
             After activation, Pro also works offline. The app renews the activation when it is online.
@@ -308,8 +314,8 @@ export default function Vilkar({ lang = 'nb' }: { lang?: 'nb' | 'en' }) {
       <Seo
         title={en ? 'Terms of sale and licence – Mini5Planner Pro and SiteView360 Pro | AnleggTech AS' : 'Kjøps- og lisensvilkår – Mini5Planner Pro og SiteView360 Pro | AnleggTech AS'}
         description={en
-          ? 'One-time purchase, up to three computers, full refund within 14 days. Terms for Mini5Planner Pro and SiteView360 Pro from AnleggTech AS, Norway.'
-          : 'Engangskjøp, høyst tre maskiner og full refusjon i 14 dager. Vilkår for Mini5Planner Pro og SiteView360 Pro fra AnleggTech AS.'}
+          ? 'One-time purchase, a fixed number of computers per licence, full refund within 14 days. Terms for Mini5Planner Pro and SiteView360 Pro from AnleggTech AS, Norway.'
+          : 'Engangskjøp, fast antall maskiner per lisens og full refusjon i 14 dager. Vilkår for Mini5Planner Pro og SiteView360 Pro fra AnleggTech AS.'}
         path={en ? TERMS_EN_PATH : TERMS_NB_PATH}
         lang={lang}
         alternates={TERMS_ALTERNATES}

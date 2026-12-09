@@ -79,7 +79,7 @@ export default function Privacy() {
                 fingeravtrykk av maskinen (sha256 av maskinvare-ID-en, ikke selve ID-en) til
                 lisensserveren vår. Der lagres fingeravtrykket, en kode for kjøpet og tidspunktene
                 for første og siste aktivering, hos Vercel i Frankfurt. Det brukes bare til å gi
-                hver maskin én prøveperiode og begrense en lisens til tre maskiner. Prosjekter,
+                hver maskin én prøveperiode og begrense en lisens til det antallet maskiner den gjelder for. Prosjekter,
                 ruter, turer og bilder forlater aldri maskinen din.
               </p>
               <p>
