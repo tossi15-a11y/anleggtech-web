@@ -113,10 +113,9 @@ export function Telefonramme({ steg }: { steg: OmvisningSteg }) {
   return (
     <div className={styles.telefon}>
       <div className={styles.skjerm} style={steg.skjermfarge ? { background: steg.skjermfarge } : undefined}>
-        <div className={styles.status}>
-          <span className={styles.merke}>Eksempel</span>
-        </div>
+        <div className={styles.status} />
         {steg.klipp ? <Klipp steg={steg} klipp={steg.klipp} /> : <Skjermbilde steg={steg} />}
+        <span className={styles.merke}>Eksempel</span>
       </div>
     </div>
   )

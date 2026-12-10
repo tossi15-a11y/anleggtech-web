@@ -57,6 +57,10 @@ test('klippet er lite, lydløst i koden og har plakatbilde', async () => {
   for (const attr of ['muted', 'playsInline', 'loop', 'autoPlay={autoplay}', 'poster=', "prefers-reduced-motion: reduce"])
     assert.ok(kilde.includes(attr), `NotertOmvisning.tsx mangler ${attr}`)
   assert.match(kilde, />Eksempel</, 'telefonrammen skal merkes «Eksempel»')
+  // Merket står nede i skjermen, ikke i statuslinja ved kamerahullet
+  assert.match(kilde, /<div className=\{styles\.status\} \/>/)
+  const css = (await les('src/components/NotertOmvisning.module.css')).toString()
+  assert.match(css, /\.merke \{[^}]*bottom:/)
   assert.match(kilde, /loading="lazy"/)
 })
 
