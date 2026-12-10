@@ -199,6 +199,17 @@ const useCases = [
 
 const newFeatures = [
   {
+    id: 'find-my-drone',
+    title: 'Finn dronen',
+    description:
+      'Mistet du kontakten med dronen? Lim inn siste kjente posisjon fra DJI Fly, eller hent den fra et tidsstemplet flyspor (GPX).',
+    points: [
+      'Se siste posisjon sammen med den planlagte ruta, og del en kartlenke med dem som leter.',
+      'Se når flysporet slutter, og hvilken vei dronen fløy hvis målingene viser det.',
+      'Ved jevn nedstigning over flatt terreng kan du anslå et søkeområde ut fra høyde over bakken, synkefart og fart over bakken.',
+    ],
+  },
+  {
     title: 'Kalibrer / kontroller flyging',
     description:
       'Velg bildemappa etter flygingen. Appen leser EXIF-dataene i bildene og viser hvordan flygingen faktisk ble.',
@@ -339,7 +350,7 @@ export default function Mini5planner() {
             <p className={styles.heroSubnote}>
               Versjon {M5P_VERSION} fra {formatDate(M5P_RELEASE_DATE, 'nb')}.{' '}
               <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer">Endringslogg</a>.
-              Gratis å laste ned og bruke. Filene ligger også på{' '}
+              Gratisversjonen inkluderer <a href="#find-my-drone">Finn dronen</a>. Filene ligger også på{' '}
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('GitHub', { sprak: 'nb' })}>GitHub</a>.
             </p>
             <figure className={media.demo}>
@@ -387,12 +398,9 @@ export default function Mini5planner() {
 
             <div className={styles.audienceBlock}>
               <h2 className={styles.audienceHeading}>Nytt i appen – gratis for alle</h2>
-              <p className={styles.audienceLead}>
-                To nye verktøy som følger med gratisversjonen.
-              </p>
-              <div className={styles.audienceGrid}>
+              <div className={styles.useCases}>
                 {newFeatures.map((f) => (
-                  <div key={f.title} className={styles.audienceCard}>
+                  <div key={f.title} id={f.id} className={styles.audienceCard}>
                     <h3 className={styles.audienceCardTitle}>{f.title}</h3>
                     <p className={styles.audienceCardDesc}>{f.description}</p>
                     <ul className={`${styles.useCasePoints} ${styles.cardPoints}`}>
@@ -506,7 +514,7 @@ export default function Mini5planner() {
               <span className={styles.productLabel}>Mini5Planner Pro</span>
               <h2 className={styles.productHeading}>Pro: terrengfølging og batterideling</h2>
               <p className={styles.productLead}>
-                Gratisversjonen dekker det meste. Pro er for deg som flyr i kupert terreng
+                «Finn dronen» følger med gratisversjonen. Pro er for deg som flyr i kupert terreng
                 eller over store områder. Du betaler én gang.
               </p>
             </div>

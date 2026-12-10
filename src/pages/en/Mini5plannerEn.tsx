@@ -201,6 +201,17 @@ const useCases = [
 
 const freeTools = [
   {
+    id: 'find-my-drone',
+    title: 'Find my drone',
+    description:
+      'Paste the last known coordinates from DJI Fly or import a timestamped GPX flight track. See the last recorded position alongside your planned route.',
+    points: [
+      'Share a map link with the people helping you search.',
+      'See when the track ends and, if the readings are clear enough, which way the drone was flying.',
+      'If the drone was descending steadily over level ground, use its height above ground, descent rate and ground speed to estimate a search area.',
+    ],
+  },
+  {
     title: 'Calibrate / check flight',
     description:
       'Choose the photo folder after the flight. The app reads the EXIF metadata in the photos and shows how the flight actually went. Photos are not changed or sent anywhere.',
@@ -400,8 +411,8 @@ export default function Mini5plannerEn() {
             </div>
             <p className={styles.heroSubnote}>
               Version {M5P_VERSION}, released {formatDate(M5P_RELEASE_DATE, 'en')}.{' '}
-              <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer">Release notes</a>.
-              Free to download and use. The installers are also on{' '}
+              The free app includes <a href="#find-my-drone">Find my drone</a>.{' '}
+              <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer">Release notes</a>. The installers are also on{' '}
               <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('GitHub', { sprak: 'en' })}>GitHub</a>.
             </p>
             <figure className={media.demo}>
@@ -479,13 +490,10 @@ export default function Mini5plannerEn() {
             </div>
 
             <div className={styles.audienceBlock}>
-              <h2 className={styles.audienceHeading}>Included free: check the flight afterwards</h2>
-              <p className={styles.audienceLead}>
-                Two tools that come with the free version.
-              </p>
-              <div className={styles.audienceGrid}>
+              <h2 className={styles.audienceHeading}>Tools included in the free version</h2>
+              <div className={styles.useCases}>
                 {freeTools.map((f) => (
-                  <div key={f.title} className={styles.audienceCard}>
+                  <div key={f.title} id={f.id} className={styles.audienceCard}>
                     <h3 className={styles.audienceCardTitle}>{f.title}</h3>
                     <p className={styles.audienceCardDesc}>{f.description}</p>
                     <ul className={`${styles.useCasePoints} ${styles.cardPoints}`}>
@@ -600,7 +608,7 @@ export default function Mini5plannerEn() {
               <span className={styles.productLabel}>Mini5Planner Pro</span>
               <h2 className={styles.productHeading}>Pro: terrain following and battery split</h2>
               <p className={styles.productLead}>
-                The free version covers most jobs. Pro is for flying hilly terrain or large
+                Find my drone is included in the free version. Pro is for flying hilly terrain or large
                 areas. You pay once.
               </p>
             </div>
