@@ -4,6 +4,8 @@ import Navbar from '../components/Navbar'
 import Seo from '../components/Seo'
 import Footer from '../components/Footer'
 import Pricing, { type PricingTier } from '../components/Pricing'
+import NotertOmvisning from '../components/NotertOmvisning'
+import { BRAKKE, omvisningBilde } from '../lib/notertOmvisning'
 import styles from './Programvare.module.css'
 
 const PILOT_URL = 'https://notert.anleggtech.no/pilot'
@@ -66,6 +68,10 @@ const useCases = [
     ],
   },
 ]
+
+const brakkeSrcSet = (format: 'avif' | 'webp') =>
+  BRAKKE.bredder.map((b) => `${omvisningBilde(BRAKKE.navn, b, format)} ${b}w`).join(', ')
+const BRAKKE_SIZES = '(min-width: 961px) 400px, (min-width: 520px) 440px, calc(100vw - 2.5rem)'
 
 const notertTiers: PricingTier[] = [
   {
@@ -153,50 +159,66 @@ export default function NotertPage() {
       <Navbar cta={{ label: 'Prøv gratis', href: PILOT_URL, event: 'Notert pilot' }} />
       <main className={styles.main}>
         <section className={styles.hero}>
-          <div className={`container ${styles.heroInner}`}>
-            <div className={styles.backRow}>
-              <Link to="/" className={styles.backLink}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M11 4L7 8l4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-                Tilbake til AnleggTech
-              </Link>
+          <div className={`container ${styles.heroInner} ${styles.heroSplit}`}>
+            <div>
+              <div className={styles.backRow}>
+                <Link to="/" className={styles.backLink}>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M11 4L7 8l4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Tilbake til AnleggTech
+                </Link>
+              </div>
+              <span className={styles.tag}>AI-referent</span>
+              <h1 className={styles.title}>
+                En automatisk referent <span className={styles.accent}>som forstår byggeplassen</span>
+              </h1>
+              <p className={styles.subtitle}>
+                Notert er en automatisk referent bygget for anleggsbransjen. Live transkripsjon
+                av byggemøter, befaringer og vernerunder, med automatisk flagging av
+                kontraktsmessige forhold (NS 8405–8417), HMS-avvik og forskriftspunkter.
+                Den skriver mens dere snakker. Lyden lagres ikke, bare teksten.
+              </p>
+              <div className={styles.heroCtas}>
+                <a
+                  href={PILOT_URL}
+                  className={styles.ctaPrimary}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('Notert pilot', { kilde: 'topp' })}
+                >
+                  Prøv gratis i 90 dager
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </a>
+                <a href="#priser" className={styles.ctaSecondary}>
+                  Se priser
+                </a>
+                <a
+                  href="https://notert.anleggtech.no/last-ned"
+                  className={styles.ctaSecondary}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Last ned appen
+                </a>
+              </div>
             </div>
-            <span className={styles.tag}>AI-referent</span>
-            <h1 className={styles.title}>
-              En automatisk referent <span className={styles.accent}>som forstår byggeplassen</span>
-            </h1>
-            <p className={styles.subtitle}>
-              Notert er en automatisk referent bygget for anleggsbransjen. Live transkripsjon
-              av byggemøter, befaringer og vernerunder, med automatisk flagging av
-              kontraktsmessige forhold (NS 8405–8417), HMS-avvik og forskriftspunkter.
-              Den skriver mens dere snakker. Lyden lagres ikke, bare teksten.
-            </p>
-            <div className={styles.heroCtas}>
-              <a
-                href={PILOT_URL}
-                className={styles.ctaPrimary}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track('Notert pilot', { kilde: 'topp' })}
-              >
-                Prøv gratis i 90 dager
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </a>
-              <a href="#priser" className={styles.ctaSecondary}>
-                Se priser
-              </a>
-              <a
-                href="https://notert.anleggtech.no/last-ned"
-                className={styles.ctaSecondary}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Last ned appen
-              </a>
-            </div>
+            <figure className={styles.heroMedia}>
+              <picture>
+                <source type="image/avif" srcSet={brakkeSrcSet('avif')} sizes={BRAKKE_SIZES} />
+                <source type="image/webp" srcSet={brakkeSrcSet('webp')} sizes={BRAKKE_SIZES} />
+                <img
+                  src={omvisningBilde(BRAKKE.navn, 720, 'webp')}
+                  alt={BRAKKE.alt}
+                  width={BRAKKE.bredde}
+                  height={BRAKKE.hoyde}
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>{BRAKKE.tekst}</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -214,6 +236,8 @@ export default function NotertPage() {
                 av hva som krever oppfølging, få minutter etter at møtet er slutt.
               </p>
             </div>
+
+            <NotertOmvisning />
 
             <div className={styles.useCases}>
               {useCases.map((uc) => (
