@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Feltkart · Mini5Planner</title>
+  <link rel="icon" href="/logos/mini5planner.svg">
+  <link rel="stylesheet" href="./feltkart.css">
+  <script type="module" src="./feltkart.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="/logos/mini5planner.svg" width="30" height="30" alt=""> Mini5Planner</div>
+      <h1 id="title">Feltkart</h1>
+    </header>
+    <noscript>Åpne feltkartet med JavaScript aktivert. Enable JavaScript to view the search map.</noscript>
+    <p id="invalid" class="notice" role="status" hidden></p>
+    <div id="field" hidden>
+      <div class="map-frame">
+        <canvas id="map" role="img" hidden></canvas>
+        <p class="credits" id="credits" hidden><span id="osm-credit"><a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">© OpenStreetMap</a> · </span><a id="source" rel="noopener noreferrer" target="_blank"></a></p>
+        <div class="map-state" id="map-state">
+          <p id="map-message" role="status" aria-live="polite"></p>
+          <button type="button" class="retry" id="retry" hidden></button>
+        </div>
+      </div>
+      <section class="details" aria-labelledby="position-title">
+        <h2 id="position-title"><span class="key key-point" aria-hidden="true"></span><span id="position-label"></span></h2>
+        <p id="coords" dir="ltr"></p>
+        <dl id="observations"></dl>
+        <p id="estimate-note" class="muted" hidden></p>
+      </section>
+      <div class="actions" id="actions" hidden>
+        <a class="save" id="save" download></a>
+        <a class="direct" id="download" download hidden></a>
+        <p class="muted" id="save-hint"></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

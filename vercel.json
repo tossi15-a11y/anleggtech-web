@@ -13,6 +13,13 @@
       ]
     },
     {
+      "source": "/mini5planner/feltkart.html",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://ows.terrestris.de https://wms.geonorge.no; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'none'" }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
