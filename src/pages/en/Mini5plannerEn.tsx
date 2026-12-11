@@ -206,7 +206,7 @@ const freeTools = [
     description:
       'Paste the last known coordinates from DJI Fly or import a timestamped GPX flight track. See the last recorded position alongside your planned route.',
     points: [
-      'Share a map link with the people helping you search.',
+      'Scan the QR code or share the link. Save the map image on your phone before you head out to use it offline.',
       'See when the track ends and, if the readings are clear enough, which way the drone was flying.',
       'If the drone was descending steadily over level ground, use its height above ground, descent rate and ground speed to estimate a search area.',
     ],

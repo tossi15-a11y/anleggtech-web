@@ -205,6 +205,7 @@ const newFeatures = [
       'Mistet du kontakten med dronen? Lim inn siste kjente posisjon fra DJI Fly, eller hent den fra et tidsstemplet flyspor (GPX).',
     points: [
       'Se siste posisjon sammen med den planlagte ruta, og del en kartlenke med dem som leter.',
+      'Skann QR-koden med mobilen. Lagre kartbildet før du går ut, så har du det også uten dekning.',
       'Se når flysporet slutter, og hvilken vei dronen fløy hvis målingene viser det.',
       'Ved jevn nedstigning over flatt terreng kan du anslå et søkeområde ut fra høyde over bakken, synkefart og fart over bakken.',
     ],
