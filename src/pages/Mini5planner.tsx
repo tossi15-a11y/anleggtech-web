@@ -7,6 +7,7 @@ import Seo, { M5P_IMAGE_NB } from '../components/Seo'
 import Footer from '../components/Footer'
 import Trygghet from '../components/Trygghet'
 import LangSwitch from '../components/LangSwitch'
+import { Mini5plannerDemo, Mini5plannerWorkflow } from '../components/Mini5plannerDemo'
 import DemoVideo from '../components/DemoVideo'
 import { Arrow, Check } from '../components/Icons'
 import {
@@ -40,7 +41,7 @@ const faq: { q: string; a: string; id?: string; body?: ReactNode }[] = [
   },
   {
     q: 'Er det virkelig gratis?',
-    a: 'Ja. Appen er gratis å laste ned og bruke, også kommersielt, og alle 7 droner er med. Terrengfølging og batterideling krever Pro, som er et engangskjøp.',
+    a: 'Ja. Appen er gratis å laste ned og bruke, også kommersielt, og alle droneprofiler er med. Du kan prøve én full Pro-eksport gratis per maskin uten betalingskort. Videre eksport med terrengfølging eller batterideling krever Pro, som er et engangskjøp.',
   },
   {
     q: 'Mac eller Windows?',
@@ -348,6 +349,7 @@ export default function Mini5planner() {
                 Se Mini5Planner Pro
               </a>
             </div>
+            <Mini5plannerDemo language="nb" />
             <p className={styles.heroSubnote}>
               Versjon {M5P_VERSION} fra {formatDate(M5P_RELEASE_DATE, 'nb')}.{' '}
               <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer">Endringslogg</a>.
@@ -362,6 +364,7 @@ export default function Mini5planner() {
               />
               <figcaption>Tegn området, velg oppdragstype eller mal, og kopier KMZ-fila over til DJI RC 2.</figcaption>
             </figure>
+            <Mini5plannerWorkflow language="nb" />
           </div>
         </section>
 

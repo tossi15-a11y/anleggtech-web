@@ -7,6 +7,7 @@ import Seo, { BASE_URL, M5P_IMAGE_EN } from '../../components/Seo'
 import Footer from '../../components/Footer'
 import Trygghet from '../../components/Trygghet'
 import LangSwitch from '../../components/LangSwitch'
+import { Mini5plannerDemo, Mini5plannerWorkflow } from '../../components/Mini5plannerDemo'
 import DemoVideo from '../../components/DemoVideo'
 import { Arrow, Check } from '../../components/Icons'
 import {
@@ -59,7 +60,7 @@ const faq: { q: string; a: string; id?: string; body?: ReactNode }[] = [
   },
   {
     q: 'Is it really free?',
-    a: 'Yes. The app is free to download and use, also commercially, and all drones are included. Terrain following and battery split require Pro, which is a one-time purchase.',
+    a: 'Yes. The app is free to download and use, also commercially, and all drones are included. You can try one full Pro export free per computer without a payment card. Further exports with terrain following or battery split require Pro, a one-time purchase.',
   },
   {
     q: 'Mac or Windows?',
@@ -409,6 +410,7 @@ export default function Mini5plannerEn() {
                 See Mini5Planner Pro
               </a>
             </div>
+            <Mini5plannerDemo language="en" />
             <p className={styles.heroSubnote}>
               Version {M5P_VERSION}, released {formatDate(M5P_RELEASE_DATE, 'en')}.{' '}
               The free app includes <a href="#find-my-drone">Find my drone</a>.{' '}
@@ -423,6 +425,7 @@ export default function Mini5plannerEn() {
               />
               <figcaption>Draw the area, pick a mission type or template, then copy the KMZ to the DJI RC 2.</figcaption>
             </figure>
+            <Mini5plannerWorkflow language="en" />
           </div>
         </section>
 
@@ -437,9 +440,9 @@ export default function Mini5plannerEn() {
               <p className={styles.productLead}>
                 DJI Fly has waypoints, but no grid generator and no overlap calculator, so
                 every point has to be placed by hand. Mini5Planner builds the grid for you.
-                It makes the flight route only: the photos are stitched into an orthophoto,
-                point cloud or 3D model afterwards in software such as WebODM, or you can
-                send them to us.
+                After the flight, check the photos against the plan in Mini5Planner.
+                For an orthophoto, point cloud or 3D model, process the photos in software
+                such as WebODM or send them to us.
               </p>
             </div>
 

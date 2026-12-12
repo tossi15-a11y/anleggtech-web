@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Seo, { BASE_URL } from '../components/Seo'
 import LangSwitch from '../components/LangSwitch'
+import { Mini5plannerDemo, Mini5plannerWorkflow } from '../components/Mini5plannerDemo'
 import DemoVideo from '../components/DemoVideo'
 import { Arrow, Check } from '../components/Icons'
 import {
@@ -11,6 +12,8 @@ import {
   DOWNLOAD_MAC_URL,
   DOWNLOAD_WINDOWS_URL,
   LANDING_ALTERNATES,
+  M5P_VERSION,
+  CHANGELOG_URL,
   MINI5PLANNER_PATHS,
   RELEASES_URL,
   type Mini5plannerLanguage,
@@ -171,6 +174,7 @@ export default function LocalizedMini5planner({ language }: { language: Localize
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Mini5Planner',
     applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS, Windows',
     inLanguage: language, url: `${BASE_URL}${path}`, downloadUrl: RELEASES_URL,
+    softwareVersion: M5P_VERSION, releaseNotes: CHANGELOG_URL,
     description: copy.description,
   }
   return (
@@ -191,13 +195,16 @@ export default function LocalizedMini5planner({ language }: { language: Localize
               <a href={DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={() => { track('Nedlasting', { plattform: 'windows', language }); metaNedlasting('mini5planner', 'windows') }}>{copy.windows}<Arrow /></a>
               <a href="#pro" className={styles.ctaSecondary}>{copy.proLink}</a>
             </div>
+            <Mini5plannerDemo language={language} />
             <p className={styles.heroSubnote}>
+              <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer">Mini5Planner {M5P_VERSION}</a> ·{' '}
               <a href="#find-my-drone">{copy.rescueHeading}</a> · {copy.free} <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.
             </p>
             <figure className={media.demo}>
               <DemoVideo src="/videos/mini5planner-demo.mp4" poster="/images/mini5planner/1-single-grid.jpg" label={copy.demoCaption} />
               <figcaption>{copy.demoCaption}</figcaption>
             </figure>
+            <Mini5plannerWorkflow language={language} />
           </div>
         </section>
         <section id="features" className={styles.product}>
