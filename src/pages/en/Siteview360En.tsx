@@ -658,7 +658,7 @@ export default function Siteview360En() {
               <span className={styles.productLabel}>System requirements</span>
               <h2 className={styles.productHeading}>What you need</h2>
               <p className={styles.productLead}>
-                SiteView360 {SV_VERSION}, released November 2026. It works from the exported 360
+                SiteView360 {SV_VERSION}, released December 2026. It works from the exported 360
                 video from a 360 camera, or from ordinary video from a phone.
               </p>
             </div>

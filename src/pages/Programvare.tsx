@@ -517,7 +517,7 @@ export default function Programvare() {
             <div className={styles.productHeader}>
               <span className={styles.productLabel}>Systemkrav</span>
               <h2 className={styles.productHeading}>Dette trenger du</h2>
-              <p className={styles.productLead}>SiteView360 {SV_VERSION}, november 2026.</p>
+              <p className={styles.productLead}>SiteView360 {SV_VERSION}, desember 2026.</p>
             </div>
             <div className={styles.audienceGrid}>
               {krav.map((r) => (
