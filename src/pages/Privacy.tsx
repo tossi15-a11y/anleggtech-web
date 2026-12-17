@@ -29,7 +29,7 @@ export default function Privacy() {
           <header className={styles.header}>
             <span className={styles.tag}>Juridisk</span>
             <h1 className={styles.title}>Personvernerklæring</h1>
-            <p className={styles.subtitle}>Sist oppdatert: 9. desember 2026</p>
+            <p className={styles.subtitle}>Sist oppdatert 17. desember 2026</p>
           </header>
 
           <div className={styles.content}>
@@ -80,8 +80,15 @@ export default function Privacy() {
                 fingeravtrykk av maskinen (sha256 av maskinvare-ID-en, ikke selve ID-en) til
                 lisensserveren vår. Der lagres fingeravtrykket, en kode for kjøpet og tidspunktene
                 for første og siste aktivering, hos Vercel i Frankfurt. Det brukes bare til å gi
-                hver maskin én prøveperiode og begrense en lisens til det antallet maskiner den gjelder for. Prosjekter,
-                ruter, turer og bilder forlater aldri maskinen din.
+                hver maskin én prøveperiode og begrense en lisens til det antallet maskiner den gjelder for.
+                Lisensserveren mottar ingen prosjekter, ruter, turer eller bilder.
+              </p>
+              <p>
+                <strong>Deling i SiteView360.</strong> Du velger selv om du vil dele prosjektet.
+                QR-koden gir tilgang på samme lokale nett. Velger du en ekstern lenke i Pro,
+                går trafikken via Cloudflare Tunnel. Alle med lenken kan se hele prosjektet
+                med kundesynlige merknader mens appen er åpen og delingen er aktiv.
+                Det gjelder også lenker som åpner én bestemt merknad.
               </p>
               <p>
                 <strong>Nedlastingslenke på e-post (SiteView360).</strong> Ber du om å få

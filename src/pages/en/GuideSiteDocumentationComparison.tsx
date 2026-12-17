@@ -24,12 +24,12 @@ const READ = '24 November 2026'
 const tools: Tool[] = [
   {
     name: 'SiteView360',
-    price: 'Free edition: one tour, up to 60 images. 14-day Pro trial for new users. Pro €89 / $99 / £79 one-time, tax included',
-    runs: 'Desktop app for Mac and Windows. Data stays on your computer',
+    price: 'Free for one tour at a time, up to 60 images. 14-day Pro trial for new users. Pro €89 / $99 / £79 one-time, tax included',
+    runs: 'Desktop app for Mac and Windows. Projects are stored locally',
     capture: 'Stitched 360 video (MP4, 2:1) exported from the 360 camera’s app, or ordinary video from a phone (no look-around)',
     placement: 'On a map from a GPS track (GPX). No floor plans',
     compare: 'Two tours side by side (Pro). No BIM, no AI',
-    offline: 'Yes. Map tiles, starting the trial and activating Pro need the internet',
+    offline: 'Yes. Map tiles, external links, starting the trial and activating Pro need the internet',
     account: 'No account. Shared tours open in a browser',
     suits:
       'You want a record of a site you can click through, made on your own computer, without an account, a subscription or uploading anything. Images are placed on a map from a GPS track; there are no floor plans, no BIM, no AI and no shared workspace.',
@@ -219,7 +219,7 @@ export default function GuideSiteDocumentationComparison() {
       title="Street View-style site documentation tools compared (November 2026)"
       description="SiteView360, OpenSpace, Matterport, Kuula, CloudPano, HoloBuilder (FARO Sphere XG) and Cupix: price, how they run, capture, floor plans, BIM, offline use and accounts."
       datePublished="2026-11-24"
-      dateModified="2026-11-29"
+      dateModified="2026-12-17"
       related={svRelated('openspaceAlt', 'documentSite', 'insta360', 'phone')}
       lead={
         <>
@@ -229,7 +229,7 @@ export default function GuideSiteDocumentationComparison() {
             images. Here are seven of them side by side, as of November 2026.
           </p>
           <p>
-            We make SiteView360, so read our row with that in mind. Every other row is based
+            We make SiteView360 and updated our row for version 1.3.5 in December. Every other row is based
             on the maker’s own pages, linked below, which we read on {READ}. Where a page
             doesn’t say, we write “not stated”. That doesn’t mean the feature is missing.
           </p>
@@ -320,7 +320,8 @@ export default function GuideSiteDocumentationComparison() {
       <ul>
         <li>No floor plans and no indoor positioning. Images are placed on a map from a GPS track, or shown as a sequence without one.</li>
         <li>No BIM comparison, no AI and no automatic progress tracking.</li>
-        <li>No cloud, no shared workspace and no mobile app. You share a tour with a QR code on the local Wi‑Fi, as an HTML folder for any web host, or as a PDF report.</li>
+        <li>No shared editing workspace or mobile app. The free edition includes local QR sharing and basic PDFs.
+          Pro adds HTML export, handover packages and temporary links to the whole project while sharing is active.</li>
         <li>No face blurring.</li>
         <li>
           It works from video files only. The input is a stitched 360 video in MP4, 2:1,

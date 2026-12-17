@@ -94,14 +94,14 @@ const tools: Tool[] = [
   },
   {
     name: 'SiteView360 (ours)',
-    price: 'Free edition: one tour, up to 60 images. Pro €89 / $99 / £79 (990 NOK), one-time, tax included',
-    trial: '14 days of Pro for new users, from the first time you open the app. No key, card or account',
-    runs: 'Desktop app for Mac and Windows. Everything stays on your computer',
+    price: 'Free for one tour at a time, up to 60 images. Pro €89 / $99 / £79 (990 NOK), one-time, tax included',
+    trial: 'One 14-day Pro trial per computer from first online use. No key, card or account',
+    runs: 'Desktop app for Mac and Windows. Projects are stored locally',
     capture:
       'Video from a 360 camera (stitched MP4, 2:1, for example from Insta360 Studio) or ordinary video from a phone. GPX track optional',
     placement: 'On a map from the GPS track. No floor plans',
-    sharing: 'QR code for phones on the same Wi‑Fi, HTML folder you put on your own web host, or PDF report. No cloud link',
-    offline: 'Works without internet. Map tiles, starting the trial and activating Pro use the internet',
+    sharing: 'Local QR sharing and basic PDF. Pro adds temporary external links, HTML export and handover packages with photo reports',
+    offline: 'Work offline. Map tiles, external links, starting the trial and activating Pro require internet access',
     sources: [{ label: 'SiteView360', url: SV_EN_PATH }],
   },
 ]
@@ -124,7 +124,7 @@ export default function GuideOpenSpaceAlternative() {
       title={SV_GUIDES.openspaceAlt.title}
       description="OpenSpace, FARO Sphere XG (HoloBuilder) and DroneDeploy Ground on price, trials, capture and sharing, from their own pages, and when a one-time desktop app is enough instead."
       datePublished="2026-11-28"
-      dateModified="2026-11-29"
+      dateModified="2026-12-17"
       related={svRelated('comparison', 'insta360', 'phone', 'documentSite')}
       lead={
         <>
@@ -138,8 +138,8 @@ export default function GuideOpenSpaceAlternative() {
           <p>
             Below is what OpenSpace, FARO Sphere XG (the new name for HoloBuilder) and
             DroneDeploy Ground say on their own pages about price, trials, capture and
-            sharing, read on {READ}, and where our own app, SiteView360, fits. We make
-            SiteView360, so read its row with that in mind. Where a page doesn’t say, we write
+            sharing, read on {READ}, and where our own app, SiteView360, fits. We updated
+            the SiteView360 row for version 1.3.5 in December. Where a page doesn’t say, we write
             “not stated”. That doesn’t mean the feature is missing.
           </p>
         </>
@@ -208,7 +208,7 @@ export default function GuideOpenSpaceAlternative() {
           roads, plots and earthworks, where GPS works and floor plans don’t exist.
         </li>
         <li>
-          Everything happens on your own computer. No account, no cloud, no annual contract.
+          Build the tour on your own computer without an account or annual contract.
           Pro is €89 / $99 / £79 (990 NOK) once, and new users get 14 days of Pro free.
         </li>
         <li>
@@ -222,8 +222,9 @@ export default function GuideOpenSpaceAlternative() {
         <li>No floor plans and no indoor positioning. Indoors without GPS, a tour is a sequence of images you step through.</li>
         <li>No BIM comparison, no AI, no automatic progress tracking.</li>
         <li>
-          No cloud and no shared workspace. You share with a QR code on the same Wi‑Fi, as an
-          HTML folder you upload to your own web host, or as a PDF report.
+          No shared editing workspace. With Pro, a temporary link shows the whole project
+          while the app is open and sharing is active. For a lasting copy, export an
+          HTML tour or a handover package.
         </li>
         <li>No integrations with Procore, Autodesk or other project tools.</li>
         <li>No face blurring and no automatic detection of people.</li>
@@ -234,7 +235,7 @@ export default function GuideOpenSpaceAlternative() {
         <li>
           Download SiteView360 for Mac or Windows from the{' '}
           <Link to={SV_EN_PATH}>SiteView360 page</Link>. The 14-day Pro trial starts the first
-          time you open it.
+          time the app connects to the licence server on your computer.
         </li>
         <li>
           Record a walk. With an Insta360 camera, follow{' '}
@@ -242,7 +243,7 @@ export default function GuideOpenSpaceAlternative() {
           With a phone, follow{' '}
           <Link to={SV_GUIDE_PHONE_PATH}>How to make a virtual tour of a site from phone video</Link>.
         </li>
-        <li>Make the tour, add notes, and send it to the client as an HTML folder or a PDF report.</li>
+        <li>Make the tour and add notes. Send a basic PDF or use Pro to deliver the interactive tour and photo report together.</li>
       </ol>
       <p>
         Matterport, Kuula, CloudPano and Cupix are in our{' '}

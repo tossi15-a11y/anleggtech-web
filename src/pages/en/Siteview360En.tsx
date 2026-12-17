@@ -34,7 +34,7 @@ import media from '../Mini5plannerMedia.module.css'
 import own from './Siteview360En.module.css'
 
 const PRO_DESCRIPTION =
-  'One-time purchase: unlimited tours and images, before/after comparison, your company name and logo on shared tours, exports and reports, and all 1.x updates. Tax included.'
+  'Pro includes unlimited tours and images, before/after comparison, external sharing and handover packages with interactive HTML tours and branded PDF reports. The one-time price includes tax and all 1.x updates.'
 
 const FLOW = ['Film a quick walk', 'The tour is made automatically', 'A Street View-style tour', 'Ready as documentation']
 
@@ -84,11 +84,11 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Does anything leave my computer?',
-    a: 'Your projects, tours and images do not. They are stored on your own computer, with no account and no cloud. The app only contacts the licence server to start the trial and activate Pro, and sends nothing but the licence key and a fingerprint of the computer. Shared tours and exports load nothing from the internet except the map tiles from OpenStreetMap.',
+    a: 'Projects are stored on your computer. You choose when to share them. With Pro, anyone with an external link can view the whole project and its client-facing notes, even if the link opens at a specific note. The link works through Cloudflare while the app is open and sharing is active.',
   },
   {
     q: 'How do other people see a tour?',
-    a: 'Three ways. A QR code opens the tour on a phone that is on the same Wi‑Fi as your computer. The HTML export is a folder with the whole tour that you can upload to any static web host; the demo on this page is one. Or make a PDF report.',
+    a: 'Everyone can share over the same Wi‑Fi using a QR code or create a basic PDF without images. With Pro, you can also send a temporary link or deliver a handover folder with an interactive HTML tour, a PDF with images and viewing instructions. Clients open the tour in their browser.',
   },
   {
     q: 'Does SiteView360 place images on a floor plan?',
@@ -106,7 +106,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Can several people work on the same project?',
-    a: 'Not inside the app. SiteView360 runs on one computer and has no shared workspace. You share the result as a QR code, an HTML folder or a PDF report.',
+    a: 'SiteView360 has no shared editing workspace. Others can view the project in a browser when you share it.',
   },
   {
     q: 'Does it blur faces?',
@@ -114,7 +114,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Can I try Pro before I buy?',
-    a: 'Yes. New users get 14 days of Pro free. The trial starts the first time you open SiteView360 (version 1.3.1 or later) without a license key, and needs no key, card or account. During the trial everything in Pro is open: unlimited tours and images, the before/after comparison, and your company name and logo. When it ends, the free edition’s limits apply again, and the tours you made stay on your computer.',
+    a: 'Yes. The full 14-day Pro trial starts when SiteView360 first connects to the licence server on your computer. You need no key, card or account. When the trial ends, you can still open your existing tours and use your exported files.',
   },
   {
     q: 'Is Pro a subscription?',
@@ -198,22 +198,22 @@ const features = [
     title: 'Projects, tours and a map',
     tagline: 'Before, during and after',
     description:
-      'A project can hold several tours of the same site, for example before, during and after the work. The map page shows all your projects.',
+      'Search for a note across projects. With Pro, record the same site on each visit and see what has changed.',
     points: [
-      'Several tours in each project',
-      'A map page with every project',
-      'Before/after: two tours side by side (Pro)',
+      'All your projects on one map',
+      'Several tours in each project (Pro)',
+      'Compare two tours side by side (Pro)',
     ],
   },
   {
-    title: 'Share without a cloud',
-    tagline: 'QR code, HTML folder or PDF',
+    title: 'Hand over the site record',
+    tagline: 'From a site walk to client documentation',
     description:
-      'The app uploads nothing. You decide how a tour leaves your computer.',
+      'Show exactly where a valve sits before you backfill the trench. Your client can open the tour in a browser.',
     points: [
-      'QR code for phones on the same Wi‑Fi',
-      'HTML export: a folder you can put on any static web host',
-      'PDF report',
+      'Local QR sharing and a basic PDF',
+      'A temporary link to the project (Pro)',
+      'An interactive tour, PDF with images and instructions in one folder (Pro)',
     ],
   },
 ]
@@ -282,14 +282,20 @@ const requirements = [
 ]
 
 const freePoints = [
-  'One tour with up to 60 images: about five minutes of walking with 5 seconds between images',
-  'Every feature except the Pro ones, including the map, notes, QR code, HTML export and PDF report',
-  'Shared tours, exports and reports are marked “Made with SiteView360”',
+  'One tour of your own at a time across all projects, up to 60 images per new import',
+  'The Sandsli demo tour is separate from your own tour',
+  'Map, notes, search and QR sharing on the same Wi‑Fi',
+  'Basic PDF with text and available coordinates, without images',
+  'SiteView360 branding on shared tours and reports',
 ]
 
 const proPoints = [
   'Unlimited tours and images',
-  'Before/after comparison of two tours side by side',
+  'Compare two site visits side by side',
+  'Share the whole project with a temporary external link',
+  'Export an interactive HTML tour that clients can open locally',
+  'Create PDFs with photos, views from 360° footage and a sketch of the route when GPS is available',
+  'Deliver an HTML tour, PDF and instructions in one handover package',
   'Your company name and logo on shared tours, exports and reports',
   'Your logo on the patch that hides the pole and the person recording in 360 images',
   'All 1.x updates',
@@ -399,7 +405,7 @@ export default function Siteview360En() {
               step from place to place, with a 360 camera you can look in every direction, and
               with a GPS track you see on a map where each image was taken. Use it to record the condition before work starts, show
               progress to the client and keep a record at handover. It is a desktop app for
-              Mac and Windows, and everything stays on your own computer.
+              Mac and Windows and stores projects locally.
             </p>
             <ol className={own.flyt} aria-label="How it works">
               {FLOW.map((step, i) => (
@@ -434,7 +440,7 @@ export default function Siteview360En() {
             </div>
             <p className={styles.heroSubnote}>
               Free to download. New users get 14 days of <a href="#pro">Pro</a> free, with no key,
-              card or account. After that, the free edition makes one tour with up to 60 images,
+              card or account. After that, the free edition allows one tour at a time with up to 60 images,
               and Pro is a one-time purchase. Release notes are on{' '}
               <a href={SV_RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.
             </p>
@@ -447,10 +453,10 @@ export default function Siteview360En() {
               <span className={styles.productLabel}>Demo</span>
               <h2 className={styles.productHeading}>Walk through a real tour</h2>
               <p className={styles.productLead}>
-                This tour was made in SiteView360 and exported with its HTML export. It has 13
+                This sample HTML tour from SiteView360 Pro has 13
                 images from a short walk through a garden, recorded with an Insta360 camera
-                and a GPS track on 13 November 2026. Faces were blurred before we published
-                it; SiteView360 does not blur faces.
+                and a GPS track on 13 November 2026. We blurred faces before publishing.
+                SiteView360 does not blur faces.
               </p>
             </div>
             <Demo />
@@ -465,7 +471,7 @@ export default function Siteview360En() {
               <h2 className={styles.productHeading}>Record → import → share</h2>
               <p className={styles.productLead}>
                 You need a 360 camera whose app can export a stitched 360 video, or a phone
-                that records ordinary video. The rest happens on your computer, without an account or a cloud service.
+                that records ordinary video. SiteView360 builds the tour on your computer without an account.
               </p>
             </div>
 
@@ -499,9 +505,9 @@ export default function Siteview360En() {
                   <div>
                     <strong>Walk through and share</strong>
                     <p>
-                      Click through the tour and pin notes to things in the images. Share it
-                      with a QR code on the local Wi‑Fi, as an HTML folder for any web host,
-                      or as a PDF report.
+                      Pin notes to the images. Share on the same Wi‑Fi with a QR code or create
+                      a basic PDF. With Pro, deliver an interactive tour and a photo report
+                      in the same folder.
                     </p>
                   </div>
                 </li>
@@ -533,21 +539,21 @@ export default function Siteview360En() {
             </div>
 
             <div className={styles.audienceBlock}>
-              <h2 className={styles.audienceHeading}>Local: no account, no cloud</h2>
+              <h2 className={styles.audienceHeading}>Keep projects local and choose what to share</h2>
               <p className={styles.audienceLead}>
-                Projects, tours and images are stored on your own computer. There is no
-                account and no cloud, and the app uploads none of your projects. You choose what to share
-                and with whom.
+                You need no account. When you share an external link in Pro, anyone with the link
+                can see the whole project while sharing is active. Review the images and client-facing
+                notes before you share.
               </p>
               <ul className={`${styles.useCasePoints} ${shared.blockList}`}>
                 <li>
                   <Check />
-                  Works without an internet connection once the trial or Pro is activated. Shared tours and exports load
-                  nothing from the internet except the map tiles from OpenStreetMap.
+                  You can work offline. Loading map tiles, starting the trial, activating Pro
+                  and sharing externally require an internet connection.
                 </li>
                 <li>
                   <Check />
-                  The Pro license key is activated online once, on up to three computers. After that, Pro also works offline.
+                  Activate Pro on up to three computers and work offline for up to 60 days at a time.
                 </li>
                 <li>
                   <Check />
@@ -603,10 +609,9 @@ export default function Siteview360En() {
               <span className={styles.productLabel}>Free and Pro</span>
               <h2 className={styles.productHeading}>Try Pro for 14 days. Pay once if you need it.</h2>
               <p className={styles.productLead}>
-                New users get 14 days of Pro free. The trial starts the first time you open
-                SiteView360, with no key, card or account. When it ends, the free edition’s
-                limits apply again, and the tours you made stay on your computer. The free
-                edition has every feature except the Pro ones.
+                Each computer gets one full Pro trial, starting when the app first connects to the licence
+                server. You need no key, card or account. You can still open all your tours after the trial.
+                With Pro, you can add the next visit and keep the earlier ones.
               </p>
             </div>
 
@@ -637,7 +642,7 @@ export default function Siteview360En() {
                   <span className={styles.proAmount}>€89 / $99 / £79</span> – one-time purchase, tax included
                 </p>
                 <p className={styles.proPriceSmall}>In Norway: 990 NOK. Checkout picks the currency for your country.</p>
-                <p className={styles.proPriceSmall}>Try it first: the 14-day Pro trial starts the first time you open the app.</p>
+                <p className={styles.proPriceSmall}>The 14-day trial starts when the app first connects to the licence server.</p>
                 <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => { track('SiteView360 kjøp Pro', { annonse: annonsekilde() }); metaKjop('siteview360') }}>
                   Buy Pro
                   <Arrow />

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import GuideLayout from './GuideLayout'
+import SiteviewSharing from './SiteviewSharing'
 import Ext from './ExternalLink'
 import {
   SV_EN_PATH,
@@ -30,7 +31,7 @@ export default function GuideInsta360Tour() {
       title={SV_GUIDES.insta360.title}
       description="Record a site walk with an Insta360 X5 or X4, export a 2:1 360 MP4 and a GPX track from Insta360 Studio, and make a tour you click through on your own computer. One-time price."
       datePublished="2026-11-28"
-      dateModified="2026-11-29"
+      dateModified="2026-12-17"
       related={svRelated('phone', 'documentSite', 'openspaceAlt', 'comparison')}
       lead={
         <>
@@ -206,40 +207,23 @@ export default function GuideInsta360Tour() {
       </figure>
 
       <h2>Step 6: Share it</h2>
-      <p>
-        SiteView360 does not host tours and uploads none of your footage. There is no cloud link. You
-        choose one of these:
-      </p>
-      <ul>
-        <li>
-          <strong>QR code</strong> for phones on the same Wi‑Fi as your computer.
-        </li>
-        <li>
-          <strong>HTML export</strong>: a folder with the whole tour. Put it on your own
-          website or any static web host, and send that link. It loads nothing from the
-          internet except map tiles from OpenStreetMap. The{' '}
-          <Link to={`${SV_EN_PATH}#demo`}>demo tour</Link> is such an export.
-        </li>
-        <li>
-          <strong>PDF report</strong> for the project file.
-        </li>
-      </ul>
+      <SiteviewSharing />
 
       <h2>What it costs</h2>
       <ul>
         <li>
-          New users get 14 days of Pro free. The trial starts the first time you open
-          SiteView360 and needs no key, card or account.
+          The 14-day Pro trial starts when SiteView360 first connects to the licence server
+          on your computer. You need no key, card or account.
         </li>
         <li>
-          After that, the free edition makes one tour with up to 60 images, about five minutes
-          of walking at 5 seconds between images. Shared tours and exports are marked “Made
-          with SiteView360”.
+          After that, the free edition allows one tour at a time with up to 60 images,
+          about five minutes at five seconds between images. Shared tours and basic
+          PDFs carry SiteView360 branding.
         </li>
         <li>
-          Pro is €89 / $99 / £79 (990 NOK in Norway), tax included, paid once: unlimited tours
-          and images, before/after comparison, your company name and logo on shared tours,
-          exports and reports, and your logo on the patch below the camera.
+          Pro is €89 / $99 / £79 (990 NOK in Norway), tax included, paid once.
+          Keep unlimited tours and images, compare visits and add your company name and logo
+          to shared tours, exports and reports.
         </li>
       </ul>
 

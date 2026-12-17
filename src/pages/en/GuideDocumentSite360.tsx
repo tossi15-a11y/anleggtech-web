@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import GuideLayout from './GuideLayout'
+import SiteviewSharing from './SiteviewSharing'
 import Ext from './ExternalLink'
 import { SV_EN_PATH, SV_GUIDE_DOCUMENT_SITE_PATH, SV_GUIDE_INSTA360_PATH, SV_GUIDE_PHONE_PATH, svRelated } from '../../lib/siteview360'
 import styles from './Guide.module.css'
@@ -14,7 +15,7 @@ export default function GuideDocumentSite360() {
       title="How to document a construction site with a 360 camera"
       description="Step by step: plan the walk, record with a 360 camera, export a stitched 2:1 MP4 and a GPX track from the camera’s app, import into SiteView360, add notes and share."
       datePublished="2026-11-24"
-      dateModified="2026-11-28"
+      dateModified="2026-12-17"
       related={svRelated('insta360', 'phone', 'openspaceAlt', 'comparison')}
       lead={
         <>
@@ -49,7 +50,7 @@ export default function GuideDocumentSite360() {
         <li>
           A Mac with macOS 13 or later, or a 64-bit Windows 10 or 11 PC, with{' '}
           <Link to={SV_EN_PATH}>SiteView360</Link>. New users get 14 days of Pro free. After
-          that, the free edition makes one tour with up to 60 images.
+          that, the free edition allows one tour at a time with up to 60 images.
         </li>
         <li>Optional: a GPS track of the walk as a GPX file.</li>
       </ul>
@@ -200,34 +201,14 @@ export default function GuideDocumentSite360() {
       </figure>
 
       <h2>Step 6: Share the tour</h2>
-      <p>The app uploads nothing by itself. You choose how the tour leaves your computer:</p>
-      <ul>
-        <li>
-          <strong>QR code.</strong> <strong>Share by QR</strong> shows a code that opens the
-          tour in the browser on a phone that is on the same Wi‑Fi as your computer.
-        </li>
-        <li>
-          <strong>HTML export.</strong> <strong>Export</strong> saves the tour as a folder you
-          can upload to any static web host, for example your own website, and then send the
-          link. The exported tour loads nothing from the internet except the map tiles from
-          OpenStreetMap. The demo on the{' '}
-          <Link to={`${SV_EN_PATH}#demo`}>SiteView360 page</Link> is such an export.
-        </li>
-        <li>
-          <strong>PDF report.</strong> To keep with the other project documents.
-        </li>
-      </ul>
-      <p>
-        In the free edition, shared tours, exports and reports are marked “Made with
-        SiteView360”. With Pro, they carry your company name and logo instead.
-      </p>
+      <SiteviewSharing />
 
       <h2>Step 7: Come back and compare</h2>
       <p>
         On the next visit, record a new tour and add it to the same project, so one project
         holds the site before, during and after the work. The free edition has room for one
-        tour; Pro (and the 14-day trial) has no limit and shows two tours side by side for a
-        before/after comparison. The map page shows all your projects.
+        tour at a time. Pro and the 14-day trial let you keep as many tours as you like
+        and compare two visits side by side. The map page shows all your projects.
       </p>
 
       <h2>Good to know</h2>

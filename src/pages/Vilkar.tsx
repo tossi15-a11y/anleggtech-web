@@ -7,7 +7,7 @@ import { SV_EN_PATH, SV_NB_PATH } from '../lib/siteview360'
 import { ORG, REFUND_DAYS, TERMS_ALTERNATES, TERMS_EN_PATH, TERMS_NB_PATH } from '../lib/vilkar'
 import styles from './Privacy.module.css'
 
-const OPPDATERT = { nb: '10. desember 2026', en: '10 December 2026' }
+const OPPDATERT = { nb: '17. desember 2026', en: '17 December 2026' }
 const NOTERT_VILKAR = 'https://notert.anleggtech.no/vilkar'
 
 function Norsk() {
@@ -44,7 +44,8 @@ function Norsk() {
           <li><strong>Mini5Planner Pro:</strong> terrengfølging og batterideling i Mini5Planner.</li>
           <li>
             <strong>SiteView360 Pro:</strong> ubegrenset antall turer og bilder, før/etter-sammenligning,
-            og eget firmanavn og logo på deling, eksport og rapport.
+            midlertidige eksterne lenker, HTML-eksport, PDF med bilder og overleveringspakker.
+            Du kan bruke eget firmanavn og logo på delte turer, eksporter og rapporter.
           </li>
         </ul>
         <p>
@@ -198,8 +199,9 @@ function English() {
         <ul>
           <li><strong>Mini5Planner Pro:</strong> terrain following and battery split in Mini5Planner.</li>
           <li>
-            <strong>SiteView360 Pro:</strong> unlimited tours and images, before/after comparison, and
-            your company name and logo on shared tours, exports and reports.
+            <strong>SiteView360 Pro:</strong> unlimited tours and images, before/after comparison,
+            temporary external links, HTML export, PDF reports with images and handover packages.
+            You can use your company name and logo on shared tours, exports and reports.
           </li>
         </ul>
         <p>

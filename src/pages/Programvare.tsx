@@ -33,7 +33,7 @@ const nedlasting = (plattform: string) => () => {
 }
 
 const PRO_BESKRIVELSE =
-  'Engangskjøp: ubegrenset antall turer og bilder, før/etter-sammenligning, eget firmanavn og logo på deling, eksport og rapport, og alle 1.x-oppdateringer. Mva inkludert.'
+  'Pro gir ubegrenset antall turer og bilder, før/etter-sammenligning, ekstern deling og overleveringspakker med interaktiv HTML-tur og PDF med firmaprofil. Engangskjøpet inkluderer mva og alle 1.x-oppdateringer.'
 
 // a er ren tekst til FAQPage i strukturert data; body vises på siden når svaret trenger lenker
 const faq: { q: string; a: string; body?: ReactNode }[] = [
@@ -55,11 +55,11 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Forlater noe maskinen min?',
-    a: 'Prosjektene, turene og bildene dine gjør ikke det. De lagres på din egen maskin, uten konto og uten sky. Programmet kontakter bare lisensserveren vår for å starte prøven og aktivere Pro, og sender da bare lisensnøkkelen og et fingeravtrykk av maskinen. Delte turer og eksporter henter ingenting fra nettet utenom kartbildene fra OpenStreetMap.',
+    a: 'SiteView360 lagrer prosjektene på maskinen din. Du velger selv når du vil dele dem. Med en ekstern lenke i Pro får alle som har lenken, se hele prosjektet med kundesynlige merknader, også når lenken åpner én bestemt merknad. Lenken går via Cloudflare og virker mens appen er åpen og delingen er aktiv.',
   },
   {
     q: 'Hvordan ser andre turen?',
-    a: 'På tre måter. En QR-kode åpner turen på en telefon som er på samme trådløse nett som maskinen din. HTML-eksporten er en mappe med hele turen som du kan legge på et vanlig nettsted; demoen på denne siden er laget slik. Eller du lager en PDF-rapport.',
+    a: 'Alle kan dele med QR-kode på samme trådløse nett eller lage en enkel PDF uten bilder. Med Pro kan du også sende en midlertidig lenke eller gi kunden en overleveringsmappe med interaktiv HTML-tur, PDF med bilder og en veiledning. Kunden åpner turen i nettleseren.',
   },
   {
     q: 'Sladder programmet ansikter?',
@@ -67,7 +67,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Kan jeg prøve Pro før jeg kjøper?',
-    a: 'Ja. Nye brukere får Pro gratis i 14 dager. Prøven starter første gang du åpner SiteView360 uten lisensnøkkel, og krever verken nøkkel, kort eller konto, bare nett første gang. I prøven er alt i Pro åpent. Når den er over, gjelder gratisgrensene igjen, og turene du har laget, blir liggende på maskinen.',
+    a: 'Ja. Du får prøve hele Pro i 14 dager fra første gang SiteView360 kobler seg til lisensserveren på maskinen. Du trenger verken kort, nøkkel eller konto. Når prøven er over, kan du fortsatt åpne turene du har laget. Eksporterte filer blir liggende som før.',
   },
   {
     q: 'Er Pro et abonnement?',
@@ -133,14 +133,14 @@ const features = [
     title: 'Prosjekter, turer og kart',
     tagline: 'Før, under og etter',
     description:
-      'Et prosjekt kan ha flere turer av samme plass, for eksempel før, under og etter arbeidet. Kartsiden viser alle prosjektene dine.',
-    points: ['Flere turer i hvert prosjekt', 'Kartside med alle prosjekter', 'Før/etter: to turer side om side (Pro)'],
+      'Finn igjen en merknad på tvers av prosjekter. Med Pro kan du dokumentere samme sted flere ganger og se hva som har endret seg.',
+    points: ['Kartside med alle prosjekter', 'Flere turer i hvert prosjekt (Pro)', 'To turer side om side (Pro)'],
   },
   {
-    title: 'Del uten sky',
-    tagline: 'QR-kode, HTML-mappe eller PDF',
-    description: 'Programmet laster ikke opp noe. Du bestemmer selv hvordan turen forlater maskinen.',
-    points: ['QR-kode til telefoner på samme trådløse nett', 'HTML-eksport: en mappe du kan legge på et vanlig nettsted', 'PDF-rapport'],
+    title: 'Lever til byggherren',
+    tagline: 'Fra befaring til ferdig dokumentasjon',
+    description: 'Vis hvor ventilen ligger før grøfta fylles igjen. Kunden kan åpne turen i en nettleser.',
+    points: ['Lokal QR-deling og enkel PDF', 'Midlertidig lenke til prosjektet (Pro)', 'Interaktiv tur, PDF med bilder og veiledning i én mappe (Pro)'],
   },
 ]
 
@@ -171,14 +171,20 @@ const krav = [
 ]
 
 const gratis = [
-  'Én tur med inntil 60 bilder: rundt fem minutter gåtur med 5 sekunder mellom bildene',
-  'Alt utenom Pro-funksjonene, også kart, merknader, QR-kode, HTML-eksport og PDF-rapport',
-  'Delte turer, eksporter og rapporter merkes «Made with SiteView360»',
+  'Én egen tur om gangen på tvers av prosjekter, inntil 60 bilder ved ny import',
+  'Prøveturen på Sandsli kommer i tillegg',
+  'Kart, merknader, søk og QR-deling på samme trådløse nett',
+  'Enkel PDF med tekst og tilgjengelige koordinater, uten bilder',
+  'Delte turer og rapporter merkes med SiteView360',
 ]
 
 const pro = [
   'Ubegrenset antall turer og bilder',
-  'Før/etter-sammenligning av to turer side om side',
+  'Sammenlign to befaringer side om side',
+  'Del hele prosjektet med en midlertidig ekstern lenke',
+  'Eksporter en interaktiv HTML-tur som kunden kan åpne lokalt',
+  'Lag PDF med bilder, 360°-utsnitt og en skisse av ruten når du har GPS-spor',
+  'Samle HTML-tur, PDF og veiledning i én overleveringspakke',
   'Eget firmanavn og logo på delte turer, eksporter og rapporter',
   'Egen logo på lappen som skjuler stang og fotograf i 360-bildene',
   'Alle 1.x-oppdateringer',
@@ -274,8 +280,8 @@ export default function Programvare() {
               SiteView360 gjør videoen fra en gåtur om til en tur du klikker deg gjennom, som i Street
               View. Med 360-kamera ser du deg rundt i hvert bilde, og med GPS-spor ser du på kartet hvor
               hvert bilde er tatt. Bruk den som dokumentasjon før dere graver, sprenger eller river, som
-              framdrift til byggherren og ved overlevering. Programmet kjører på Mac og Windows, og alt
-              blir liggende på din egen maskin.
+              framdrift til byggherren og ved overlevering. Programmet kjører på Mac og Windows og
+              lagrer prosjektene lokalt.
             </p>
             <ol className={own.flyt} aria-label="Slik virker det">
               {flyt.map((steg, i) => (
@@ -308,7 +314,7 @@ export default function Programvare() {
             </div>
             <p className={styles.heroSubnote}>
               Gratis å laste ned. Nye brukere får <a href="#pro">Pro</a> gratis i 14 dager, uten nøkkel,
-              kort eller konto. Etterpå lager gratisutgaven én tur med inntil 60 bilder, og Pro er et
+              kort eller konto. Etterpå får du én egen tur om gangen med inntil 60 bilder. Pro er et
               engangskjøp på 990 kr.
             </p>
           </div>
@@ -320,9 +326,9 @@ export default function Programvare() {
               <span className={styles.productLabel}>Demo</span>
               <h2 className={styles.productHeading}>Gå gjennom en ekte tur</h2>
               <p className={styles.productLead}>
-                Turen er laget i SiteView360 og eksportert med HTML-eksporten. Den har 13 bilder fra en
+                Slik ser en HTML-tur fra SiteView360 Pro ut. Her ser du 13 bilder fra en
                 kort runde i en hage, filmet med Insta360-kamera og GPS-spor 13. november 2026.
-                Ansiktene er sladdet før vi la den ut; SiteView360 sladder ikke ansikter.
+                Vi sladdet ansiktene før publisering. SiteView360 sladder ikke ansikter.
               </p>
             </div>
             <Demo />
@@ -336,7 +342,7 @@ export default function Programvare() {
               <h2 className={styles.productHeading}>Film → slipp inn → del</h2>
               <p className={styles.productLead}>
                 Du trenger et 360-kamera der appen kan eksportere ferdig 360-video, eller en telefon som
-                filmer vanlig video. Resten skjer på maskinen din, uten konto og uten skytjeneste.
+                filmer vanlig video. SiteView360 lager turen på maskinen din uten at du trenger konto.
               </p>
             </div>
 
@@ -369,8 +375,8 @@ export default function Programvare() {
                   <div>
                     <strong>Gå gjennom, merk og del</strong>
                     <p>
-                      Klikk deg gjennom turen og fest merknader til ting i bildene. Del med QR-kode på
-                      samme trådløse nett, som HTML-mappe du kan legge på et nettsted, eller som PDF-rapport.
+                      Fest merknader i bildene. Del med QR-kode på samme trådløse nett eller lag en enkel PDF.
+                      Med Pro kan du levere en interaktiv tur og en bilderapport i samme mappe.
                     </p>
                   </div>
                 </li>
@@ -400,24 +406,24 @@ export default function Programvare() {
             </div>
 
             <div className={styles.audienceBlock}>
-              <h2 className={styles.audienceHeading}>Lokalt: ingen konto, ingen sky</h2>
+              <h2 className={styles.audienceHeading}>Lagre lokalt og velg selv hva du deler</h2>
               <p className={styles.audienceLead}>
-                Prosjekter, turer og bilder lagres på din egen maskin. Du har ingen konto, og programmet
-                laster ikke opp prosjektene dine. Du bestemmer hva som deles, og med hvem.
+                Du trenger ingen konto. Når du deler en ekstern lenke i Pro, kan alle med lenken se
+                hele prosjektet mens delingen er aktiv. Sjekk bilder og kundesynlige merknader før du deler.
               </p>
               <ul className={`${styles.useCasePoints} ${shared.blockList}`}>
                 <li>
                   <Check />
-                  Virker uten nett når prøven eller Pro er aktivert. Delte turer og eksporter henter
-                  ingenting fra nettet utenom kartbildene fra OpenStreetMap.
+                  Du kan jobbe lokalt uten nett. Du trenger nett for å hente kartbilder, starte
+                  prøven, aktivere Pro og dele eksternt.
                 </li>
                 <li>
                   <Check />
-                  Pro-nøkkelen aktiveres på nett én gang, på høyst tre maskiner. Etterpå virker Pro også uten nett.
+                  Du kan aktivere Pro på opptil tre maskiner og bruke det uten nett i opptil 60 dager om gangen.
                 </li>
                 <li>
                   <Check />
-                  Pro betales én gang. Ingen abonnement.
+                  Du betaler én gang for Pro, uten abonnement.
                 </li>
               </ul>
             </div>
@@ -466,9 +472,9 @@ export default function Programvare() {
               <span className={styles.productLabel}>Gratis og Pro</span>
               <h2 className={styles.productHeading}>Prøv Pro i 14 dager. Betal én gang hvis du trenger det.</h2>
               <p className={styles.productLead}>
-                Nye brukere får Pro gratis i 14 dager. Prøven starter første gang du åpner SiteView360,
-                uten nøkkel, kort eller konto. Når den er over, gjelder gratisgrensene igjen, og turene du
-                har laget, blir liggende på maskinen.
+                Hver maskin får én prøveperiode med alle Pro-funksjonene fra første gang appen kobler seg
+                til lisensserveren. Du trenger verken nøkkel, kort eller konto. Når prøven er over, kan
+                du fortsatt åpne alle turene dine. Med Pro kan du legge til neste befaring og beholde de forrige.
               </p>
             </div>
 
@@ -498,7 +504,7 @@ export default function Programvare() {
                 <p className={styles.proPrice}>
                   <span className={styles.proAmount}>990 kr</span> – engangskjøp, mva inkludert
                 </p>
-                <p className={styles.proPriceSmall}>Ingen abonnement og ingen fornyelse. Lisensen gjelder på høyst tre maskiner.</p>
+                <p className={styles.proPriceSmall}>Ingen automatisk fornyelse. Lisensen gjelder på opptil tre maskiner.</p>
                 <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => { track('SiteView360 kjøp Pro', { annonse: annonsekilde() }); metaKjop('siteview360') }}>
                   Kjøp Pro
                   <Arrow />

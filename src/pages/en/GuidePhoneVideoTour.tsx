@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import GuideLayout from './GuideLayout'
+import SiteviewSharing from './SiteviewSharing'
 import Ext from './ExternalLink'
 import {
   SV_EN_PATH,
@@ -23,7 +24,8 @@ const differences = [
   },
   { what: 'Images on the map', phone: 'With a GPX track', camera: 'With a GPX track' },
   { what: 'Patch that hides the person recording', phone: 'No', camera: 'Yes' },
-  { what: 'Notes, QR code and HTML export', phone: 'Yes', camera: 'Yes' },
+  { what: 'Notes, QR code and basic PDF', phone: 'Yes', camera: 'Yes' },
+  { what: 'HTML export and handover package', phone: 'Pro', camera: 'Pro' },
 ]
 
 export default function GuidePhoneVideoTour() {
@@ -34,7 +36,7 @@ export default function GuidePhoneVideoTour() {
       title={SV_GUIDES.phone.title}
       description="Film a site walk with an ordinary phone, record a GPS track if you want the images on a map, and turn the video into a tour you step through on your own computer."
       datePublished="2026-11-28"
-      dateModified="2026-11-29"
+      dateModified="2026-12-17"
       related={svRelated('insta360', 'documentSite', 'openspaceAlt', 'comparison')}
       lead={
         <>
@@ -95,8 +97,8 @@ export default function GuidePhoneVideoTour() {
         </li>
         <li>
           <Link to={SV_EN_PATH}>SiteView360</Link> on a Mac with macOS 13 or later, or a 64-bit
-          Windows 10 or 11 PC. New users get 14 days of Pro free; after that, the free
-          edition makes one tour with up to 60 images.
+          Windows 10 or 11 PC. New users get 14 days of Pro free. After that, the free
+          edition allows one tour at a time with up to 60 images.
         </li>
       </ul>
 
@@ -182,15 +184,7 @@ export default function GuidePhoneVideoTour() {
         arrow keys. With a GPS track, the minimap shows the route and where you are.{' '}
         <strong>Note</strong> pins a note to a point in the image.
       </p>
-      <p>SiteView360 uploads none of your video or images and has no cloud link. You share the tour as:</p>
-      <ul>
-        <li>a QR code for phones on the same Wi‑Fi as your computer</li>
-        <li>
-          an HTML folder you upload to your own website or any static web host, and send the
-          link to
-        </li>
-        <li>a PDF report</li>
-      </ul>
+      <SiteviewSharing />
 
       <h2>Good to know</h2>
       <ul>

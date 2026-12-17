@@ -62,7 +62,7 @@ const PRODUCTS: Record<GuideProduct, ProductInfo> = {
     path: SV_EN_PATH,
     ctaTitle: 'Turn your next site walk into a tour with SiteView360',
     ctaText:
-      'For Mac and Windows. Import video from a 360 camera or a phone and click through the site image by image. Everything stays on your computer. New users get 14 days of Pro free; after that, the free edition makes one tour with up to 60 images.',
+      'Import 360 or phone video on Mac or Windows. Try all Pro features for 14 days, including handover packages. After that, the free edition allows one tour at a time with up to 60 images.',
     downloads: [
       { label: 'Download for Mac', href: SV_DOWNLOAD_MAC_URL, onClick: () => { track('SiteView360 nedlasting', { plattform: 'mac', annonse: annonsekilde() }); metaNedlasting('siteview360', 'mac') } },
       { label: 'Download for Windows', href: SV_DOWNLOAD_WINDOWS_URL, onClick: () => { track('SiteView360 nedlasting', { plattform: 'windows', annonse: annonsekilde() }); metaNedlasting('siteview360', 'windows') } },
