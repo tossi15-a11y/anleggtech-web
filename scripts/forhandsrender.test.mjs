@@ -93,3 +93,20 @@ test('guidenes lastmod i sitemap.xml er lik dateModified (eller datePublished)',
     assert.equal(lastmod, dato, `${fil}: sitemap ${lastmod}, siden ${dato}`)
   }
 })
+
+test('SiteView360 har norsk og engelsk eksempelrapport, to sider og en tur i ZIP', async () => {
+  for (const sprak of ['nb', 'en']) {
+    const rot = new URL('../public/demo/siteview360/eksempel/sandsli-' + sprak, import.meta.url)
+    const fil = (endelse) => readFile(new URL(rot.href + endelse))
+    const rapport = await fil('.pdf')
+    assert.equal(rapport.toString('ascii', 0, 5), '%PDF-')
+    for (const side of [1, 2]) {
+      const bilde = await fil('-' + side + '.webp')
+      assert.equal(bilde.toString('ascii', 8, 12), 'WEBP')
+    }
+    const pakke = await fil('.zip')
+    assert.equal(pakke.readUInt32LE(), 0x04034b50)
+    assert.ok(pakke.includes('/index.html'))
+    assert.ok(pakke.includes('.pdf'))
+  }
+})

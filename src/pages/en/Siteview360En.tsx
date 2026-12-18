@@ -1,29 +1,23 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Navbar from '../../components/Navbar'
 import Seo, { BASE_URL } from '../../components/Seo'
 import Footer from '../../components/Footer'
-import SendLenke from '../../components/SendLenke'
-import TurBilde from '../../components/TurBilde'
+import SiteviewStart from '../../components/SiteviewStart'
 import Trygghet from '../../components/Trygghet'
 import { annonsekilde } from '../../lib/annonsekilde'
-import { metaKjop, metaNedlasting } from '../../lib/samtykke'
+import { metaKjop } from '../../lib/samtykke'
 import { Arrow, Check } from '../../components/Icons'
 import {
   SV_ALTERNATES,
   SV_BUY_PRO_URL,
-  SV_DEMO_URL,
-  SV_DOWNLOAD_MAC_URL,
-  SV_DOWNLOAD_WINDOWS_URL,
   SV_EN_PATH,
   SV_GUIDE_COMPARISON_PATH,
   SV_GUIDE_DOCUMENT_SITE_PATH,
   SV_GUIDE_INSTA360_PATH,
   SV_GUIDE_PHONE_PATH,
   SV_GUIDES,
-  SV_NB_PATH,
-  SV_RELEASES_URL,
   SV_TRADEMARK,
   SV_VERSION,
 } from '../../lib/siteview360'
@@ -35,13 +29,6 @@ import own from './Siteview360En.module.css'
 
 const PRO_DESCRIPTION =
   'Pro includes unlimited tours and images, before/after comparison, external sharing and handover packages with interactive HTML tours and branded PDF reports. The one-time price includes tax and all 1.x updates.'
-
-const FLOW = ['Film a quick walk', 'The tour is made automatically', 'A Street View-style tour', 'Ready as documentation']
-
-const downloadEvent = (plattform: string) => () => {
-  track('SiteView360 nedlasting', { plattform, annonse: annonsekilde() })
-  metaNedlasting('siteview360', plattform)
-}
 
 // a er ren tekst til FAQPage i strukturert data; body vises på siden når svaret trenger lenker
 const faq: { q: string; a: string; body?: ReactNode }[] = [
@@ -321,57 +308,6 @@ const SCREENSHOTS = [
   },
 ]
 
-function Demo() {
-  const [open, setOpen] = useState(false)
-  return (
-    <figure className={own.demo}>
-      <div className={`${own.demoFrame} ${open ? own.demoFrameOpen : ''}`}>
-        {open ? (
-          <iframe src={SV_DEMO_URL} title="SiteView360 demo tour" allow="fullscreen" allowFullScreen />
-        ) : (
-          <a
-            href={SV_DEMO_URL}
-            className={own.demoPoster}
-            onClick={(e) => {
-              e.preventDefault()
-              setOpen(true)
-              track('SiteView360 demo', { visning: 'innebygd', annonse: annonsekilde() })
-            }}
-          >
-            <img
-              src="/images/siteview360/viewer.webp"
-              alt="The tour viewer in SiteView360 with an arrow to the next image, a minimap with the track and a compass"
-              width={1400}
-              height={868}
-              loading="lazy"
-            />
-            <span className={own.demoPlay}>
-              Walk through the demo
-              <Arrow />
-            </span>
-          </a>
-        )}
-      </div>
-      <div className={own.demoBar}>
-        <figcaption>
-          {open
-            ? 'Drag to look around. Click the arrow in the image, or use Previous and Next. Each image is about 1 MB and loads when you get to it.'
-            : 'The viewer in SiteView360: an arrow to the next image, a minimap with the track, a compass and a timeline. Click to load the exported demo tour here.'}
-        </figcaption>
-        <a
-          href={SV_DEMO_URL}
-          target="_blank"
-          rel="noopener"
-          className={own.demoLink}
-          onClick={() => track('SiteView360 demo', { visning: 'ny fane', annonse: annonsekilde() })}
-        >
-          Open the demo in a new tab <Arrow />
-        </a>
-      </div>
-    </figure>
-  )
-}
-
 export default function Siteview360En() {
   return (
     <>
@@ -385,83 +321,7 @@ export default function Siteview360En() {
       />
       <Navbar lang="en" basePath={SV_EN_PATH} />
       <main className={`${styles.main} ${own.mainMobil}`}>
-
-        <section id="download" className={`${styles.hero} ${own.heroMobil}`}>
-          <div className={`container ${styles.heroInner}`}>
-            <div className={`${styles.backRow} ${styles.backRowSplit} ${own.backRowMobil}`}>
-              <span className={shared.maker}>By AnleggTech AS, Norway</span>
-              <Link to={SV_NB_PATH} className={styles.backLink} hrefLang="nb" lang="nb">
-                På norsk
-              </Link>
-            </div>
-            <span className={`${styles.tag} ${own.tagMobil}`}>360° site documentation</span>
-            <h1 className={`${styles.title} ${own.tittelMobil}`}>
-              Film the site with a 360 camera or your phone. <span className={styles.accent}>Get a tour you can click through.</span>
-            </h1>
-            <TurBilde sprak="en" />
-            <SendLenke sprak="en" />
-            <p className={styles.subtitle}>
-              SiteView360 turns a video of a site walk into a Street View-style tour. You
-              step from place to place, with a 360 camera you can look in every direction, and
-              with a GPS track you see on a map where each image was taken. Use it to record the condition before work starts, show
-              progress to the client and keep a record at handover. It is a desktop app for
-              Mac and Windows and stores projects locally.
-            </p>
-            <ol className={own.flyt} aria-label="How it works">
-              {FLOW.map((step, i) => (
-                <li key={step}>
-                  <span className={own.flytNr}>{i + 1}</span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-            <div className={`${styles.heroCtas} ${styles.downloadCtas}`}>
-              <div className={styles.downloadOption}>
-                <a href={SV_DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={downloadEvent('mac')}>
-                  Download for Mac
-                  <Arrow />
-                </a>
-                <p className={styles.downloadNote}>
-                  macOS 13 or later, Apple silicon and Intel. Signed and notarized by Apple.
-                </p>
-              </div>
-              <div className={styles.downloadOption}>
-                <a href={SV_DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={downloadEvent('windows')}>
-                  Download for Windows
-                  <Arrow />
-                </a>
-                <p className={styles.downloadNote}>
-                  Windows 10 or 11, 64-bit. Digitally signed by Anleggtech AS.
-                </p>
-              </div>
-              <a href="#demo" className={styles.ctaSecondary}>
-                Walk through the demo
-              </a>
-            </div>
-            <p className={styles.heroSubnote}>
-              Free to download. New users get 14 days of <a href="#pro">Pro</a> free, with no key,
-              card or account. After that, the free edition allows one tour at a time with up to 60 images,
-              and Pro is a one-time purchase. Release notes are on{' '}
-              <a href={SV_RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.
-            </p>
-          </div>
-        </section>
-
-        <section id="demo" className={styles.product}>
-          <div className={`container ${styles.productInner}`}>
-            <div className={styles.productHeader}>
-              <span className={styles.productLabel}>Demo</span>
-              <h2 className={styles.productHeading}>Walk through a real tour</h2>
-              <p className={styles.productLead}>
-                This sample HTML tour from SiteView360 Pro has 13
-                images from a short walk through a garden, recorded with an Insta360 camera
-                and a GPS track on 13 November 2026. We blurred faces before publishing.
-                SiteView360 does not blur faces.
-              </p>
-            </div>
-            <Demo />
-          </div>
-        </section>
+        <SiteviewStart sprak="en" />
 
         <section id="features" className={styles.product}>
           <div className={`container ${styles.productInner}`}>

@@ -15,7 +15,7 @@ test('sikkerhetshoder på alle svar', () => {
 })
 
 test('SiteView360-demoen kan vises i en iframe på eget nettsted, men ikke hos andre', async () => {
-  const side = await readFile(new URL('../src/pages/en/Siteview360En.tsx', import.meta.url), 'utf8')
+  const side = await readFile(new URL('../src/components/TurBilde.tsx', import.meta.url), 'utf8')
   assert.match(side, /<iframe src=\{SV_DEMO_URL\}/)
   for (const nokkel of ['Content-Security-Policy', 'Content-Security-Policy-Report-Only']) {
     const csp = hodeFor('/(.*)', nokkel)

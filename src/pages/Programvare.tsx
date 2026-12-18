@@ -1,22 +1,17 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Navbar from '../components/Navbar'
 import Seo, { BASE_URL } from '../components/Seo'
 import Footer from '../components/Footer'
-import SendLenke from '../components/SendLenke'
-import TurBilde from '../components/TurBilde'
+import SiteviewStart from '../components/SiteviewStart'
 import Trygghet from '../components/Trygghet'
 import { Arrow, Check } from '../components/Icons'
 import { annonsekilde } from '../lib/annonsekilde'
-import { metaKjop, metaNedlasting } from '../lib/samtykke'
+import { metaKjop } from '../lib/samtykke'
 import {
   SV_ALTERNATES,
   SV_BUY_PRO_URL,
-  SV_DEMO_URL,
-  SV_DOWNLOAD_MAC_URL,
-  SV_DOWNLOAD_WINDOWS_URL,
-  SV_EN_PATH,
   SV_GUIDES,
   SV_NB_PATH,
   SV_TRADEMARK_NB,
@@ -26,11 +21,6 @@ import styles from './Programvare.module.css'
 import shared from './en/Mini5plannerEn.module.css'
 import media from './Mini5plannerMedia.module.css'
 import own from './en/Siteview360En.module.css'
-
-const nedlasting = (plattform: string) => () => {
-  track('SiteView360 nedlasting', { plattform, annonse: annonsekilde() })
-  metaNedlasting('siteview360', plattform)
-}
 
 const PRO_BESKRIVELSE =
   'Pro gir ubegrenset antall turer og bilder, før/etter-sammenligning, ekstern deling og overleveringspakker med interaktiv HTML-tur og PDF med firmaprofil. Engangskjøpet inkluderer mva og alle 1.x-oppdateringer.'
@@ -119,8 +109,6 @@ const jsonLd = {
   ],
 }
 
-const flyt = ['Film en rask runde', 'Turen lages automatisk', 'Tur som i Street View', 'Klar som dokumentasjon']
-
 const features = [
   {
     title: 'En tur du klikker deg gjennom',
@@ -198,57 +186,6 @@ const SKJERMBILDER = [
 
 const veiledninger = [SV_GUIDES.insta360, SV_GUIDES.phone, SV_GUIDES.documentSite, SV_GUIDES.openspaceAlt]
 
-function Demo() {
-  const [open, setOpen] = useState(false)
-  return (
-    <figure className={own.demo}>
-      <div className={`${own.demoFrame} ${open ? own.demoFrameOpen : ''}`}>
-        {open ? (
-          <iframe src={SV_DEMO_URL} title="Demotur i SiteView360" allow="fullscreen" allowFullScreen />
-        ) : (
-          <a
-            href={SV_DEMO_URL}
-            className={own.demoPoster}
-            onClick={(e) => {
-              e.preventDefault()
-              setOpen(true)
-              track('SiteView360 demo', { visning: 'innebygd', annonse: annonsekilde() })
-            }}
-          >
-            <img
-              src="/images/siteview360/viewer.webp"
-              alt="Turvisningen i SiteView360 med pil til neste bilde, minikart med sporet og kompass"
-              width={1400}
-              height={868}
-              loading="lazy"
-            />
-            <span className={own.demoPlay}>
-              Gå gjennom demoturen
-              <Arrow />
-            </span>
-          </a>
-        )}
-      </div>
-      <div className={own.demoBar}>
-        <figcaption>
-          {open
-            ? 'Dra for å se deg rundt. Trykk på pilen i bildet, eller bruk Forrige og Neste. Hvert bilde er rundt 1 MB og lastes når du kommer dit.'
-            : 'Visningen i SiteView360: pil til neste bilde, minikart med sporet, kompass og tidslinje. Trykk for å laste den eksporterte demoturen her. Brukerflaten i demoen er på engelsk.'}
-        </figcaption>
-        <a
-          href={SV_DEMO_URL}
-          target="_blank"
-          rel="noopener"
-          className={own.demoLink}
-          onClick={() => track('SiteView360 demo', { visning: 'ny fane', annonse: annonsekilde() })}
-        >
-          Åpne demoen i ny fane <Arrow />
-        </a>
-      </div>
-    </figure>
-  )
-}
-
 export default function Programvare() {
   return (
     <>
@@ -261,79 +198,7 @@ export default function Programvare() {
       />
       <Navbar />
       <main className={`${styles.main} ${own.mainMobil}`}>
-
-        <section id="siteview360" className={`${styles.hero} ${own.heroMobil}`}>
-          <div className={`container ${styles.heroInner}`}>
-            <div className={`${styles.backRow} ${styles.backRowSplit} ${own.backRowMobil}`}>
-              <span className={shared.maker}>Fra AnleggTech AS, Norge</span>
-              <Link to={SV_EN_PATH} className={styles.backLink} hrefLang="en" lang="en">
-                In English
-              </Link>
-            </div>
-            <span className={`${styles.tag} ${own.tagMobil}`}>360°-dokumentasjon av byggeplassen</span>
-            <h1 className={`${styles.title} ${own.tittelMobil}`}>
-              Film en rask runde over plassen. <span className={styles.accent}>Turen lages automatisk.</span>
-            </h1>
-            <TurBilde sprak="nb" />
-            <SendLenke sprak="nb" />
-            <p className={styles.subtitle}>
-              SiteView360 gjør videoen fra en gåtur om til en tur du klikker deg gjennom, som i Street
-              View. Med 360-kamera ser du deg rundt i hvert bilde, og med GPS-spor ser du på kartet hvor
-              hvert bilde er tatt. Bruk den som dokumentasjon før dere graver, sprenger eller river, som
-              framdrift til byggherren og ved overlevering. Programmet kjører på Mac og Windows og
-              lagrer prosjektene lokalt.
-            </p>
-            <ol className={own.flyt} aria-label="Slik virker det">
-              {flyt.map((steg, i) => (
-                <li key={steg}>
-                  <span className={own.flytNr}>{i + 1}</span>
-                  {steg}
-                </li>
-              ))}
-            </ol>
-            <div id="last-ned" className={`${styles.heroCtas} ${styles.downloadCtas}`}>
-              <div className={styles.downloadOption}>
-                <a href={SV_DOWNLOAD_MAC_URL} className={styles.ctaPrimary} onClick={nedlasting('mac')}>
-                  Last ned for Mac
-                  <Arrow />
-                </a>
-                <p className={styles.downloadNote}>macOS 13 eller nyere, Apple silicon og Intel. Signert og godkjent av Apple.</p>
-              </div>
-              <div className={styles.downloadOption}>
-                <a href={SV_DOWNLOAD_WINDOWS_URL} className={styles.ctaPrimary} onClick={nedlasting('windows')}>
-                  Last ned for Windows
-                  <Arrow />
-                </a>
-                <p className={styles.downloadNote}>
-                  Windows 10 eller 11, 64-bit. Digitalt signert med Anleggtech AS som utgiver.
-                </p>
-              </div>
-              <a href="#demo" className={styles.ctaSecondary}>
-                Gå gjennom demoturen
-              </a>
-            </div>
-            <p className={styles.heroSubnote}>
-              Gratis å laste ned. Nye brukere får <a href="#pro">Pro</a> gratis i 14 dager, uten nøkkel,
-              kort eller konto. Etterpå får du én egen tur om gangen med inntil 60 bilder. Pro er et
-              engangskjøp på 990 kr.
-            </p>
-          </div>
-        </section>
-
-        <section id="demo" className={styles.product}>
-          <div className={`container ${styles.productInner}`}>
-            <div className={styles.productHeader}>
-              <span className={styles.productLabel}>Demo</span>
-              <h2 className={styles.productHeading}>Gå gjennom en ekte tur</h2>
-              <p className={styles.productLead}>
-                Slik ser en HTML-tur fra SiteView360 Pro ut. Her ser du 13 bilder fra en
-                kort runde i en hage, filmet med Insta360-kamera og GPS-spor 13. november 2026.
-                Vi sladdet ansiktene før publisering. SiteView360 sladder ikke ansikter.
-              </p>
-            </div>
-            <Demo />
-          </div>
-        </section>
+        <SiteviewStart sprak="nb" />
 
         <section id="slik-virker-det" className={styles.product}>
           <div className={`container ${styles.productInner}`}>
