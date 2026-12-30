@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import GuideLayout from './GuideLayout'
 import Ext from './ExternalLink'
@@ -18,7 +19,7 @@ type Source = { label: string; url: string; quote?: string }
 
 type Tool = {
   name: string
-  price: string
+  price: ReactNode
   trial: string
   runs: string
   capture: string
@@ -94,7 +95,12 @@ const tools: Tool[] = [
   },
   {
     name: 'SiteView360 (ours)',
-    price: 'Free for one tour at a time, up to 60 images. Pro €89 / $99 / £79 (990 NOK), one-time, tax included',
+    price: (
+      <>
+        Free for one tour at a time, up to 60 images.{' '}
+        <Link to={SV_EN_PATH + '#pro'}>See the one-time Pro price</Link>.
+      </>
+    ),
     trial: 'One 14-day Pro trial per computer from first online use. No key, card or account',
     runs: 'Desktop app for Mac and Windows. Projects are stored locally',
     capture:
@@ -124,7 +130,7 @@ export default function GuideOpenSpaceAlternative() {
       title={SV_GUIDES.openspaceAlt.title}
       description="OpenSpace, FARO Sphere XG (HoloBuilder) and DroneDeploy Ground on price, trials, capture and sharing, from their own pages, and when a one-time desktop app is enough instead."
       datePublished="2026-11-28"
-      dateModified="2026-12-17"
+      dateModified="2026-12-30"
       related={svRelated('comparison', 'insta360', 'phone', 'documentSite')}
       lead={
         <>
@@ -209,7 +215,7 @@ export default function GuideOpenSpaceAlternative() {
         </li>
         <li>
           Build the tour on your own computer without an account or annual contract.
-          Pro is €89 / $99 / £79 (990 NOK) once, and new users get 14 days of Pro free.
+          You pay once for Pro. New users can try it free for 14 days.
         </li>
         <li>
           Several tours of the same site in one project, and two tours side by side for

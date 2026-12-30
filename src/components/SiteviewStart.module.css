@@ -76,6 +76,9 @@
   line-height: 1.55;
   text-wrap: pretty;
 }
+.price { display: block; margin-top: .35rem; }
+.hero .price a.january { color: var(--amber); font-weight: 750; font-size: 1.05rem; }
+
 .help {
   background: var(--bg-card);
   padding: .8rem 1rem;

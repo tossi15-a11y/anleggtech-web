@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import GuideLayout from './GuideLayout'
 import Ext from './ExternalLink'
@@ -8,7 +9,7 @@ type Source = { label: string; url: string; quote?: string }
 
 type Tool = {
   name: string
-  price: string
+  price: ReactNode
   runs: string
   capture: string
   placement: string
@@ -24,7 +25,12 @@ const READ = '24 November 2026'
 const tools: Tool[] = [
   {
     name: 'SiteView360',
-    price: 'Free for one tour at a time, up to 60 images. 14-day Pro trial for new users. Pro €89 / $99 / £79 one-time, tax included',
+    price: (
+      <>
+        Free for one tour at a time, up to 60 images. 14-day Pro trial for new users.{' '}
+        <Link to={SV_EN_PATH + '#pro'}>See the one-time Pro price</Link>.
+      </>
+    ),
     runs: 'Desktop app for Mac and Windows. Projects are stored locally',
     capture: 'Stitched 360 video (MP4, 2:1) exported from the 360 camera’s app, or ordinary video from a phone (no look-around)',
     placement: 'On a map from a GPS track (GPX). No floor plans',
@@ -219,7 +225,7 @@ export default function GuideSiteDocumentationComparison() {
       title="Street View-style site documentation tools compared (November 2026)"
       description="SiteView360, OpenSpace, Matterport, Kuula, CloudPano, HoloBuilder (FARO Sphere XG) and Cupix: price, how they run, capture, floor plans, BIM, offline use and accounts."
       datePublished="2026-11-24"
-      dateModified="2026-12-17"
+      dateModified="2026-12-30"
       related={svRelated('openspaceAlt', 'documentSite', 'insta360', 'phone')}
       lead={
         <>

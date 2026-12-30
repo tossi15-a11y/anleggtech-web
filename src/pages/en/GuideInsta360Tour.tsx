@@ -31,7 +31,7 @@ export default function GuideInsta360Tour() {
       title={SV_GUIDES.insta360.title}
       description="Record a site walk with an Insta360 X5 or X4, export a 2:1 360 MP4 and a GPX track from Insta360 Studio, and make a tour you click through on your own computer. One-time price."
       datePublished="2026-11-28"
-      dateModified="2026-12-17"
+      dateModified="2026-12-30"
       related={svRelated('phone', 'documentSite', 'openspaceAlt', 'comparison')}
       lead={
         <>
@@ -221,7 +221,7 @@ export default function GuideInsta360Tour() {
           PDFs carry SiteView360 branding.
         </li>
         <li>
-          Pro is €89 / $99 / £79 (990 NOK in Norway), tax included, paid once.
+          Pro is a <Link to={SV_EN_PATH + '#pro'}>one-time purchase</Link> including tax.
           Keep unlimited tours and images, compare visits and add your company name and logo
           to shared tours, exports and reports.
         </li>

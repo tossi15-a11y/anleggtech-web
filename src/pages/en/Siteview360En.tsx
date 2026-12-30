@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import useSiteviewPriser from '../../hooks/useSiteviewPriser'
+import { januarFrist, proPris, proTilbud, type SiteviewPriser } from '../../lib/siteviewPriser'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Navbar from '../../components/Navbar'
@@ -105,7 +107,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Is Pro a subscription?',
-    a: 'No. Pro is a one-time purchase: €89, $99, £79 or 990 NOK, tax included, with all 1.x updates. The license key comes by email. You activate it online once, on up to three computers. After that, Pro also works offline and renews the activation when you are online.',
+    a: 'No. You pay once for Pro. The price includes tax and all 1.x updates. The license key comes by email. You activate it online once, on up to three computers. After that, Pro also works offline and renews the activation when you are online.',
   },
   {
     q: 'What if I change my mind?',
@@ -125,7 +127,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
 ]
 
-const jsonLd = {
+const jsonLd = (pris: SiteviewPriser | null) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -142,19 +144,7 @@ const jsonLd = {
         'Desktop app for Mac and Windows that turns a 360 video of a site walk into a Street View-style tour for construction site documentation. Runs locally, with no account and no cloud. Pro is a one-time purchase.',
       offers: [
         { '@type': 'Offer', name: 'SiteView360 free edition', price: '0', priceCurrency: 'USD' },
-        ...[
-          ['99', 'USD'],
-          ['89', 'EUR'],
-          ['79', 'GBP'],
-          ['990', 'NOK'],
-        ].map(([price, priceCurrency]) => ({
-          '@type': 'Offer',
-          name: 'SiteView360 Pro',
-          description: PRO_DESCRIPTION,
-          price,
-          priceCurrency,
-          url: `${BASE_URL}${SV_EN_PATH}#pro`,
-        })),
+        ...proTilbud(pris, 'en', PRO_DESCRIPTION, BASE_URL + SV_EN_PATH + '#pro'),
       ],
       publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: BASE_URL },
     },
@@ -167,7 +157,7 @@ const jsonLd = {
       })),
     },
   ],
-}
+})
 
 const features = [
   {
@@ -309,6 +299,7 @@ const SCREENSHOTS = [
 ]
 
 export default function Siteview360En() {
+  const pris = useSiteviewPriser()
   return (
     <>
       <Seo
@@ -317,11 +308,11 @@ export default function Siteview360En() {
         path={SV_EN_PATH}
         lang="en"
         alternates={SV_ALTERNATES}
-        jsonLd={jsonLd}
+        jsonLd={jsonLd(pris)}
       />
       <Navbar lang="en" basePath={SV_EN_PATH} />
       <main className={`${styles.main} ${own.mainMobil}`}>
-        <SiteviewStart sprak="en" />
+        <SiteviewStart pris={pris} sprak="en" />
 
         <section id="features" className={styles.product}>
           <div className={`container ${styles.productInner}`}>
@@ -499,9 +490,14 @@ export default function Siteview360En() {
 
               <div className={styles.proCard}>
                 <p className={styles.proPrice}>
-                  <span className={styles.proAmount}>€89 / $99 / £79</span> – one-time purchase, tax included
+                  {pris && <><span className={styles.proAmount}>{proPris(pris, 'en')}</span><br /></>}
+                  One-time purchase, tax included.
                 </p>
-                <p className={styles.proPriceSmall}>In Norway: 990 NOK. Checkout picks the currency for your country.</p>
+                <p className={styles.proPriceSmall}>
+                  {pris ? 'In Norway you pay ' + pris.priser.nok / 100 + ' NOK. ' : ''}
+                  Checkout shows the price in your currency before you pay.
+                </p>
+                {pris?.januar && <p className={styles.proPriceSmall}>{januarFrist.en}</p>}
                 <p className={styles.proPriceSmall}>The 14-day trial starts when the app first connects to the licence server.</p>
                 <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => { track('SiteView360 kjøp Pro', { annonse: annonsekilde() }); metaKjop('siteview360') }}>
                   Buy Pro

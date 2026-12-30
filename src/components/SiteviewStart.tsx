@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import { annonsekilde } from '../lib/annonsekilde'
+import { januarFrist, proPris, type SiteviewPriser } from '../lib/siteviewPriser'
 import { metaNedlasting } from '../lib/samtykke'
 import {
   SV_DOWNLOAD_MAC_URL,
@@ -20,7 +21,7 @@ const INSTALLER = {
   mac: { url: SV_DOWNLOAD_MAC_URL, label: 'Mac' },
 }
 type Plattform = keyof typeof INSTALLER
-type Sprak = 'nb' | 'en'
+type StartProps = { sprak: 'nb' | 'en'; pris: SiteviewPriser | null }
 
 const TEKST = {
   nb: {
@@ -32,7 +33,8 @@ const TEKST = {
     download: 'Last ned for ',
     trial: ' dager gratis Pro uten kort eller konto.',
     free: 'Deretter er én tur med opptil 60 bilder gratis.',
-    price: 'Pro koster 990 kr én gang.',
+    price: 'Se SiteView360 Pro.',
+    once: 'Engangskjøp inkl. mva.',
     mac: 'Åpne .dmg-filen, dra SiteView360 til Programmer og åpne appen derfra.',
     windows: 'Åpne .exe-filen fra Nedlastinger, fullfør installasjonen og start SiteView360.',
     activation: 'Prøveperioden starter når appen får kontakt med lisensserveren. Sørg for at du er på nett.',
@@ -54,7 +56,8 @@ const TEKST = {
     download: 'Download for ',
     trial: ' days of Pro free. No card or account needed.',
     free: 'After that, keep one tour with up to 60 images for free.',
-    price: 'See one-time Pro pricing.',
+    price: 'Explore SiteView360 Pro.',
+    once: 'One-time purchase, tax included.',
     mac: 'Open the .dmg file, drag SiteView360 to Applications, then open it from there.',
     windows: 'Open the .exe file in Downloads, finish the installation and launch SiteView360.',
     activation: 'Connect to the internet on first launch to activate your trial.',
@@ -69,7 +72,7 @@ const TEKST = {
   },
 } as const
 
-function Nedlasting({ sprak }: { sprak: Sprak }) {
+function Nedlasting({ sprak, pris }: StartProps) {
   const t = TEKST[sprak]
   const [anbefalt, setAnbefalt] = useState<Plattform>()
   const [valgt, setValgt] = useState<Plattform>()
@@ -110,12 +113,21 @@ function Nedlasting({ sprak }: { sprak: Sprak }) {
           </p>
         )}
       </div>
-      <p className={styles.small}>{t.free} <a href="#pro">{t.price}</a></p>
+      <p className={styles.small}>
+        {t.free}
+        <span className={styles.price}>
+          <a href="#pro" className={pris?.januar ? styles.january : undefined}>
+            {pris ? 'Pro · ' + proPris(pris, sprak) : t.price}
+          </a>{' '}
+          {pris ? '– ' + t.once.charAt(0).toLowerCase() + t.once.slice(1) : t.once}
+        </span>
+        {pris?.januar && januarFrist[sprak]}
+      </p>
     </div>
   )
 }
 
-export default function SiteviewStart({ sprak }: { sprak: Sprak }) {
+export default function SiteviewStart({ sprak, pris }: StartProps) {
   const t = TEKST[sprak]
   const nb = sprak === 'nb'
   const base = '/demo/siteview360/eksempel/sandsli-' + sprak
@@ -145,7 +157,7 @@ export default function SiteviewStart({ sprak }: { sprak: Sprak }) {
               <a {...pdf} onClick={() => eksempel('pdf', 'demo')}>{t.report} ↗</a>
             </figcaption>
           </figure>
-          <Nedlasting sprak={sprak} />
+          <Nedlasting sprak={sprak} pris={pris} />
         </div>
       </section>
 

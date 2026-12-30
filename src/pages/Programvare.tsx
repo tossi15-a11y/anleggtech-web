@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import useSiteviewPriser from '../hooks/useSiteviewPriser'
+import { januarFrist, proPris, proTilbud, type SiteviewPriser } from '../lib/siteviewPriser'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Navbar from '../components/Navbar'
@@ -61,7 +63,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
   {
     q: 'Er Pro et abonnement?',
-    a: 'Nei. Pro er et engangskjøp på 990 kr inkludert mva, med alle 1.x-oppdateringer. Lisensnøkkelen kommer på e-post. Du aktiverer den på nett én gang, på høyst tre maskiner, og etterpå virker Pro også uten nett.',
+    a: 'Nei. Du betaler én gang for Pro. Prisen inkluderer mva og alle 1.x-oppdateringer. Lisensnøkkelen kommer på e-post. Du aktiverer den på nett én gang, på høyst tre maskiner, og etterpå virker Pro også uten nett.',
   },
   {
     q: 'Hva om jeg angrer?',
@@ -81,7 +83,7 @@ const faq: { q: string; a: string; body?: ReactNode }[] = [
   },
 ]
 
-const jsonLd = {
+const jsonLd = (pris: SiteviewPriser | null) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -98,7 +100,7 @@ const jsonLd = {
         'Program for Mac og Windows som gjør video fra en gåtur over byggeplassen om til en tur du klikker deg gjennom, som i Street View. Kjører lokalt, uten konto og uten sky. Pro er et engangskjøp.',
       offers: [
         { '@type': 'Offer', name: 'SiteView360 gratisutgave', price: '0', priceCurrency: 'NOK' },
-        { '@type': 'Offer', name: 'SiteView360 Pro', description: PRO_BESKRIVELSE, price: '990', priceCurrency: 'NOK', url: `${BASE_URL}${SV_NB_PATH}#pro` },
+        ...proTilbud(pris, 'nb', PRO_BESKRIVELSE, BASE_URL + SV_NB_PATH + '#pro'),
       ],
       publisher: { '@type': 'Organization', name: 'AnleggTech AS', url: BASE_URL },
     },
@@ -107,7 +109,7 @@ const jsonLd = {
       mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ],
-}
+})
 
 const features = [
   {
@@ -187,6 +189,7 @@ const SKJERMBILDER = [
 const veiledninger = [SV_GUIDES.insta360, SV_GUIDES.phone, SV_GUIDES.documentSite, SV_GUIDES.openspaceAlt]
 
 export default function Programvare() {
+  const pris = useSiteviewPriser()
   return (
     <>
       <Seo
@@ -194,11 +197,11 @@ export default function Programvare() {
         description="Film en rask runde med 360-kamera eller telefon, så lager SiteView360 turen automatisk: som i Street View, klar som dokumentasjon. For Mac og Windows. Pro er et engangskjøp."
         path={SV_NB_PATH}
         alternates={SV_ALTERNATES}
-        jsonLd={jsonLd}
+        jsonLd={jsonLd(pris)}
       />
       <Navbar />
       <main className={`${styles.main} ${own.mainMobil}`}>
-        <SiteviewStart sprak="nb" />
+        <SiteviewStart pris={pris} sprak="nb" />
 
         <section id="slik-virker-det" className={styles.product}>
           <div className={`container ${styles.productInner}`}>
@@ -367,8 +370,11 @@ export default function Programvare() {
 
               <div className={styles.proCard}>
                 <p className={styles.proPrice}>
-                  <span className={styles.proAmount}>990 kr</span> – engangskjøp, mva inkludert
+                  {pris && <><span className={styles.proAmount}>{proPris(pris, 'nb')}</span><br /></>}
+                  Engangskjøp med mva inkludert.
                 </p>
+                {pris?.januar && <p className={styles.proPriceSmall}>{januarFrist.nb}</p>}
+                {!pris && <p className={styles.proPriceSmall}>Du ser prisen i kassen før du betaler.</p>}
                 <p className={styles.proPriceSmall}>Ingen automatisk fornyelse. Lisensen gjelder på opptil tre maskiner.</p>
                 <a href={SV_BUY_PRO_URL} className={styles.ctaPrimary} target="_blank" rel="noopener noreferrer" onClick={() => { track('SiteView360 kjøp Pro', { annonse: annonsekilde() }); metaKjop('siteview360') }}>
                   Kjøp Pro
